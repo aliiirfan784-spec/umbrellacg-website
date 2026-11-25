@@ -1,0 +1,79 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Tax & Compliance',
+  description: 'Corporate tax, sales tax, VAT, withholding, Pillar Two and e-invoicing compliance in Pakistan, Qatar, the UAE and Saudi Arabia, from registration to returns, notices and appeals.',
+  crumb: 'Tax & Compliance', parent: { href: '/services.html', t: 'Services' },
+  eyebrow: 'Tax & Regulatory Compliance',
+  h1: 'Tax done right, <em class="shine">on time, every time.</em>',
+  lead: 'Rules change every budget and every Gulf ministerial decision. We keep track so you don’t have to: registrations, monthly filings, annual returns, notices and planning in Pakistan and across the GCC.',
+  cta1: { href: '/contact.html', t: 'Talk to a tax adviser' }, cta2: { href: '/free-check.html', t: 'Try the free tax check' },
+  glance: { t: 'What clients hand to us', icon: 'Receipt', items: [
+    { icon: 'CalendarCheck', t: 'A filing calendar', d: 'Every deadline tracked, with reminders before it is due.' },
+    { icon: 'Percent', t: 'Monthly and annual returns', d: 'Sales tax, VAT, withholding and income tax.' },
+    { icon: 'ScrollText', t: 'Notices and audits', d: 'Replies, hearings and appeals handled for you.' },
+    { icon: 'Compass', t: 'Planning', d: 'Structures and decisions reviewed before they cost you.' }
+  ] },
+  strip: ['FBR · IRIS', 'PRA · SRB · KPRA · BRA', 'SECP', 'Qatar GTA · Dhareeba', 'Pillar Two · DMTT', 'UAE Corporate Tax', 'UAE e-invoicing', 'ZATCA · Fatoora', 'Zakat', 'US 1040 · 1120-S · 1065'],
+  intro: {
+    eyebrow: 'Our approach',
+    h: 'Compliance first. <em class="gold">Then savings.</em>',
+    body: [
+      'Most tax problems start with a missed deadline or a return filed from incomplete records. We fix the foundations first: correct registrations, clean ledgers and a calendar that nobody has to remember.',
+      'Once compliance is under control, we look for legitimate savings: reliefs you are entitled to, better structuring of payments and contracts, and fewer withholding surprises.'
+    ],
+    points: ['One team for Pakistan and the Gulf', 'Working papers that stand up to a tax audit', 'Plain-English advice, with the law cited']
+  },
+  markets: {
+    eyebrow: 'By jurisdiction',
+    h: 'Local rules, <em class="gold">one adviser</em>',
+    items: [
+      { flag: '🇵🇰', t: 'Pakistan', h: 'Federal and provincial taxes', d: 'Income tax and sales tax on goods are administered by the FBR. Sales tax on services is collected by the provincial authorities, and by the FBR for Islamabad.', b: ['NTN and sales tax registration, and IRIS profile updates', 'Corporate, AOP and individual income tax returns', 'Monthly sales tax returns with the FBR, PRA, SRB, KPRA and BRA', 'Withholding statements and annual reconciliations', 'Replies to notices, tax audits and appeals', 'SECP annual returns and corporate filings'] },
+      { flag: '🇶🇦', t: 'Qatar', h: 'Corporate income tax and Pillar Two', d: 'Qatar levies corporate income tax at 10% on profits attributable to foreign ownership, and withholding tax on certain payments to non-residents. There is no VAT yet.', b: ['Tax card and Dhareeba portal registration', 'Annual corporate income tax returns', 'Withholding tax on payments to non-residents', 'Pillar Two registration, DMTT and IIR for large groups', 'Tax clearance for contracts and company closures', 'Transfer pricing and related-party reviews'], note: 'Qatar’s global minimum tax rules apply to large multinational groups from financial years starting 1 January 2025.' },
+      { flag: '🇦🇪', t: 'UAE', h: 'Corporate tax, VAT and e-invoicing', d: 'UAE corporate tax is 9% on taxable income above AED 375,000, alongside 5% VAT. Small Business Relief is available to companies with revenue up to AED 3 million.', b: ['Corporate tax registration and annual returns', 'Small Business Relief elections', 'VAT registration and quarterly returns', 'E-invoicing readiness and choosing an Accredited Service Provider', 'Free-zone qualifying income reviews', 'Transfer pricing documentation'], note: 'E-invoicing goes live on 1 January 2027 for businesses with revenue of AED 50 million or more, and on 1 July 2027 for everyone else.' },
+      { flag: '🇸🇦', t: 'Saudi Arabia', h: 'VAT, Zakat and e-invoicing', d: 'Saudi Arabia applies 15% VAT, Zakat for Saudi and GCC owners, and corporate income tax on foreign ownership. ZATCA keeps widening its Phase 2 e-invoicing rollout.', b: ['VAT registration and returns', 'Zakat and income tax declarations', 'Phase 2 (Fatoora) integration through Umbrella ERP', 'Withholding tax on cross-border payments', 'ZATCA queries and assessments'], note: 'Wave 25 brings in taxpayers with VAT-subject revenue above SAR 187,500, with integration due by 1 February 2027.' },
+      { flag: '🇺🇸', t: 'United States', h: 'Back-office prep for CPA firms', d: 'For US CPA firms, we prepare first-draft returns and workpapers for your review and signature.', b: ['Form 1040 individual returns', 'Forms 1120 and 1120-S corporate returns', 'Form 1065 partnership returns', 'Payroll filings, W-2s and 1099s', 'Signed Section 7216 consent before any work starts'] }
+    ]
+  },
+  process: {
+    h: 'How we take over <em class="shine">your tax compliance</em>',
+    steps: [
+      { t: 'Health check', d: 'We review your registrations, past returns and open notices.' },
+      { t: 'Fix the gaps', d: 'Late filings, wrong registrations and reconciliation differences put right.' },
+      { t: 'Calendar', d: 'Every deadline set up with owners and reminders.' },
+      { t: 'File and confirm', d: 'Returns prepared, reviewed, approved by you and filed, with proof.' },
+      { t: 'Plan ahead', d: 'Quarterly reviews of budget changes and new rules that affect you.' }
+    ]
+  },
+  deliver: {
+    h: 'What you can <em class="gold">expect from us</em>',
+    items: ['A named adviser who knows your file', 'Returns shared for approval before filing', 'Filing receipts and acknowledgements kept on record', 'Alerts when a law change affects your business', 'Representation before the tax authorities'],
+    why: [
+      { icon: 'Clock', t: 'No missed deadlines', d: 'Our compliance calendar tracks every filing across every jurisdiction you operate in.' },
+      { icon: 'BookOpen', t: 'Advice with the law cited', d: 'Every opinion references the section, rule or decision it relies on.' },
+      { icon: 'Lock', t: 'Secure handling', d: 'Portal credentials and documents are kept secure and access is restricted.' },
+      { icon: 'Globe', t: 'Cross-border view', d: 'We see both sides of Pakistan–Gulf transactions, so nothing falls between two advisers.' }
+    ]
+  },
+  faqs: [
+    { q: 'I received a notice from the FBR. What should I do?', a: 'Don’t ignore it, and don’t reply without checking the records it refers to. Send us the notice and your return for that year. We will tell you what it means, what the deadline is and how to respond.' },
+    { q: 'Does Qatar have VAT?', a: 'Not yet. Qatar has signed the GCC VAT framework but has not introduced VAT. Companies pay corporate income tax on profits attributable to foreign ownership, and withholding tax applies to some payments to non-residents.' },
+    { q: 'Do I qualify for UAE Small Business Relief?', a: 'Resident companies with revenue up to AED 3 million in each relevant tax period can elect for the relief, subject to conditions. Use our free tax check for a quick view, then talk to us before you file.' },
+    { q: 'Can you integrate us with ZATCA’s e-invoicing platform?', a: 'Yes. Umbrella ERP includes e-invoicing built for GCC requirements, and we can also advise if you are using another system.' },
+    { q: 'Do you handle tax for individuals?', a: 'Yes, for business owners, directors and expatriates with income in Pakistan, including wealth statements and foreign-income questions.' }
+  ],
+  related: [
+    { k: 'Qatar', href: '/insights/qatar-pillar-two-registration.html', t: 'Qatar Pillar Two registration', d: 'What large groups need to do on the Dhareeba portal.' },
+    { k: 'UAE', href: '/insights/uae-small-business-relief-2029.html', t: 'UAE Small Business Relief', d: 'Who qualifies and how long it runs.' },
+    { k: 'Tool', href: '/free-check.html', t: 'Free tax check', d: 'Three quick calculators for the US, UAE and Qatar.' }
+  ],
+  sources: [
+    { t: 'PwC: Qatar corporate tax', u: 'https://taxsummaries.pwc.com/qatar/corporate' },
+    { t: 'Deloitte: Qatar Pillar Two decisions', u: 'https://www.deloitte.com/middle-east/en/services/tax/perspectives/qatar-pillar-2-new-decisions-issued-in-the-official-gazette-on-27-august-2026.html' },
+    { t: 'KPMG: UAE e-invoicing timeline', u: 'https://kpmg.com/us/en/taxnewsflash/news/2026/07/tnf-uae-phased-implementation-of-e-invoicing-beginning-january-1-2027.html' },
+    { t: 'KPMG: ZATCA wave 25', u: 'https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html' }
+  ],
+  cta: { title: 'Get your tax <em class="gold">under control</em>', text: 'Book a free 30-minute tax health check. Bring your last return and any notices.' }
+};
+---
+<ServicePage p={p} />

@@ -1,0 +1,74 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Business Advisory',
+  description: 'Company setup in Pakistan and Qatar, feasibility studies, business plans, outsourced CFO, due diligence, restructuring and governance from Umbrella Consulting Group.',
+  crumb: 'Business Advisory', parent: { href: '/services.html', t: 'Services' },
+  eyebrow: 'Business Advisory & Consulting',
+  h1: 'Better decisions, <em class="shine">backed by numbers.</em>',
+  lead: 'Starting a company, raising finance, buying a business or fixing one that is struggling: we bring the financial rigour of chartered accountants to the decisions that shape your business.',
+  cta1: { href: '/contact.html', t: 'Discuss your plans' }, cta2: { href: '#services', t: 'See advisory services' },
+  glance: { t: 'Where we help most', icon: 'Compass', items: [
+    { icon: 'Rocket', t: 'Starting up', d: 'Setup in Pakistan or Qatar, done right the first time.' },
+    { icon: 'TrendingUp', t: 'Growing', d: 'Plans and models that lenders and investors trust.' },
+    { icon: 'Handshake', t: 'Buying or partnering', d: 'Due diligence before you sign.' },
+    { icon: 'Wallet', t: 'Running finance', d: 'A part-time CFO without the full-time cost.' }
+  ] },
+  intro: {
+    eyebrow: 'How we think',
+    h: 'Advice is only useful if you <em class="gold">can act on it.</em>',
+    body: [
+      'We don’t deliver thick reports that sit on a shelf. Every piece of advisory work ends with clear options, the numbers behind them, and a recommendation we are prepared to defend.',
+      'Because the same firm handles your audit, tax and accounting, our advice takes the whole picture into account: the tax cost of a structure, the controls a new process needs, and the reporting a lender will ask for.'
+    ],
+    points: ['Financial models built and checked by chartered accountants', 'Knowledge of both Pakistani and Gulf regulations', 'Hands-on support through implementation']
+  },
+  offerings: {
+    h: 'Advisory for every <em class="gold">stage of growth</em>',
+    items: [
+      { icon: 'Building2', t: 'Company setup', d: 'Choosing the right structure and getting registered, banked and tax-ready.', b: ['SECP incorporation in Pakistan', 'Commercial registration in Qatar', 'Tax, sales tax and chamber registrations', 'Bank account and payroll setup'] },
+      { icon: 'LineChart', t: 'Feasibility studies', d: 'An honest view of whether a project will work, before you commit capital.', b: ['Market and demand analysis', 'Capex and operating cost models', 'Payback, NPV and IRR', 'Sensitivity and risk analysis'] },
+      { icon: 'FileText', t: 'Business plans and financing', d: 'Plans and projections that banks, development funds and investors can rely on.', b: ['Bank and DFI loan applications', 'Grant and programme applications', 'Investor decks and financial models', 'Lender reporting packs'] },
+      { icon: 'Wallet', t: 'Outsourced CFO', d: 'Senior finance leadership, a few days a month.', b: ['Budgets, forecasts and cash flow', 'Board and investor reporting', 'Pricing and margin analysis', 'Banking relationships'] },
+      { icon: 'Search', t: 'Due diligence', d: 'Know exactly what you are buying, investing in or partnering with.', b: ['Financial and tax due diligence', 'Quality of earnings', 'Working capital and debt review', 'Red-flag reports'] },
+      { icon: 'Recycle', t: 'Restructuring', d: 'Practical turnaround plans when cash is tight or a business has outgrown its structure.', b: ['13-week cash flow forecasts', 'Cost reduction programmes', 'Debt and creditor negotiations', 'Group reorganisations'] },
+      { icon: 'Landmark', t: 'Governance and controls', d: 'Board, policy and control frameworks for family businesses and institutions.', b: ['Board charters and committees', 'Delegation of authority', 'Policies and SOP manuals', 'Internal control design'] },
+      { icon: 'Workflow', t: 'Process improvement', d: 'Faster, cheaper finance processes with fewer errors.', b: ['Order-to-cash and procure-to-pay', 'Month-end close redesign', 'Automation opportunities', 'KPI dashboards'] },
+      { icon: 'Award', t: 'Training and skills', d: 'Finance, tax and ERP training for your team, from our dedicated training centre.', b: ['Finance for non-finance managers', 'Tax updates after each budget', 'ERP end-user training', 'Trainee and graduate programmes'] }
+    ]
+  },
+  process: {
+    h: 'A simple way <em class="shine">to work together</em>',
+    steps: [
+      { t: 'Understand', d: 'A conversation about your goals, constraints and timeline.' },
+      { t: 'Scope', d: 'A short proposal with deliverables, timing and a fixed fee.' },
+      { t: 'Analyse', d: 'Data gathering, modelling and testing of the options.' },
+      { t: 'Recommend', d: 'A clear recommendation, presented to you and your board.' },
+      { t: 'Implement', d: 'We stay involved to make the plan happen.' }
+    ]
+  },
+  deliver: {
+    h: 'Why clients <em class="gold">come back to us</em>',
+    items: ['Financial models you can update yourself', 'Board-ready presentations', 'Implementation plans with owners and dates', 'Follow-up reviews after 90 days'],
+    why: [
+      { icon: 'Calculator', t: 'Accountants, not generalists', d: 'Every number is built by people who audit numbers for a living.' },
+      { icon: 'Globe', t: 'Two markets', d: 'Offices in Doha and Pakistan, with first-hand knowledge of both.' },
+      { icon: 'Layers', t: 'Joined-up', d: 'Tax, audit and ERP implications are considered in every recommendation.' },
+      { icon: 'Handshake', t: 'Partner-led', d: 'You deal directly with a senior adviser, not a junior team.' }
+    ]
+  },
+  faqs: [
+    { q: 'Can you set up a company for us in Qatar?', a: 'Yes. Our Doha office, Umbrella for Business Consultancy W.L.L., helps with commercial registration, licences, tax card registration and getting your accounting and payroll ready from day one.' },
+    { q: 'How much does a feasibility study cost?', a: 'It depends on the size of the project and how much market research is needed. We quote a fixed fee after a scoping call, and the study is usually delivered in two to six weeks.' },
+    { q: 'What does an outsourced CFO actually do?', a: 'Typically budgets and forecasts, monthly management reporting, cash management, bank relationships and board meetings, for a set number of days each month.' },
+    { q: 'Can you help with a loan or grant application?', a: 'Yes. We prepare the business plan, financial projections and supporting documents that banks, development finance institutions and funding programmes ask for.' }
+  ],
+  related: [
+    { k: 'Service', href: '/accounting.html', t: 'Accounting & ERP', d: 'The finance function behind your growth.' },
+    { k: 'Service', href: '/tax.html', t: 'Tax & Compliance', d: 'Structure decisions with the tax cost in view.' },
+    { k: 'Service', href: '/digital.html', t: 'Digital & FinTech', d: 'Process intelligence, analytics and FinTech advice.' }
+  ],
+  cta: { title: 'Have a decision <em class="gold">to make?</em>', text: 'Book a free 30-minute consultation and we will tell you honestly how we can help.' }
+};
+---
+<ServicePage p={p} />

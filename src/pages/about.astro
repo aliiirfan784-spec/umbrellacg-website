@@ -1,58 +1,103 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CTA from '../components/CTA.astro';
-const values = [
-  ['Integrity', 'Candid advice, even when it is not what you want to hear.'],
-  ['Technical excellence', 'Work aligned with IFRS, IAS, ISA and ISO frameworks.'],
-  ['Genuine partnership', 'We work alongside your team, not over it.'],
-  ['Responsiveness', 'Deadlines and turnaround commitments are kept.'],
-  ['International mindset', 'We know both the Pakistani and the Gulf markets.'],
-  ['Integrated thinking', 'Audit, tax, ERP and strategy, connected.']
-];
-const affiliations = [['ICAP', 'Approved Practice (through Ali Irfan & Co.)'], ['IATA', 'Accredited travel division'], ['PIPFA', 'Member'], ['IAASB', 'ISA-compliant audit work'], ['IFRS / IAS', 'Compliant financial reporting'], ['ISO', 'Quality processes aligned to ISO']];
+import ServicePage from '../components/ServicePage.astro';
+import Icon from '../components/Icon.astro';
+const p = {
+  title: 'About',
+  description: 'Umbrella Consulting Group: one firm for audit, tax, accounting, ERP and advisory across Pakistan, Qatar and the GCC, led by Ali Irfan, ACA.',
+  crumb: 'About',
+  eyebrow: 'About UCG',
+  h1: 'One firm. <em class="shine">Every need.</em>',
+  lead: 'We started Umbrella Consulting Group so that growing businesses would not have to coordinate four separate advisers for audit, tax, accounting and strategy.',
+  cta1: { href: '/contact.html', t: 'Meet us' }, cta2: { href: '/services.html', t: 'Our services' },
+  glance: { t: 'UCG at a glance', icon: 'Building2', items: [
+    { icon: 'Award', t: 'Seven years in practice', d: 'Serving businesses in Pakistan and the Gulf.' },
+    { icon: 'ShieldCheck', t: 'ICAP Approved Practice', d: 'Audit and assurance through Ali Irfan & Co.' },
+    { icon: 'MapPin', t: 'Islamabad and Doha', d: 'Offices in Pakistan and Qatar.' },
+    { icon: 'GraduationCap', t: 'ICAP training organisation', d: 'Developing the next generation of accountants.' }
+  ] },
+  intro: {
+    eyebrow: 'Our story',
+    h: 'Built for <em class="gold">growing businesses</em>',
+    body: [
+      'UCG was set up to fill a gap in professional services for growing businesses that needed joined-up advice across audit, tax, accounting and strategy. Audit and assurance are delivered through Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice. The wider team covers tax, ERP, advisory, ESG, digital and travel.',
+      'We serve clients from our delivery centre in Islamabad and from Doha, where we operate as Umbrella for Business Consultancy W.L.L. We also work as the back office for CPA firms in the United States.'
+    ],
+    points: ['Led by qualified chartered accountants', 'Work aligned with IFRS, IAS, ISA and ISO frameworks', 'Our own ERP and audit software, built in-house']
+  },
+  offerings: {
+    eyebrow: 'Our values',
+    h: 'How we <em class="gold">work</em>',
+    items: [
+      { icon: 'Scale', t: 'Integrity', d: 'Candid advice, even when it is not what you want to hear.' },
+      { icon: 'Award', t: 'Technical excellence', d: 'Work aligned with IFRS, IAS, ISA and ISO frameworks.' },
+      { icon: 'Handshake', t: 'Genuine partnership', d: 'We work alongside your team, not over it.' },
+      { icon: 'Clock', t: 'Responsiveness', d: 'Deadlines and turnaround commitments are kept.' },
+      { icon: 'Globe', t: 'International mindset', d: 'We know both the Pakistani and the Gulf markets.' },
+      { icon: 'Layers', t: 'Integrated thinking', d: 'Audit, tax, ERP and strategy, connected.' }
+    ]
+  },
+  deliver: {
+    eyebrow: 'Our delivery centre',
+    h: 'A dedicated home for <em class="gold">our team</em>',
+    lead: 'Our Pakistan team works from a dedicated six-storey building in Bahria Town, Islamabad, designed for secure, focused client work and training.',
+    items: ['Dedicated workstations for client delivery', 'Secure, access-controlled working environment', 'Training rooms for staff and client workshops', 'A skills development programme run with NAVTTC'],
+    why: [
+      { icon: 'GraduationCap', t: 'Growing talent', d: 'As an ICAP-authorised training organisation, we train chartered accountancy students in-house.' },
+      { icon: 'Users', t: 'Building skills', d: 'Our skills development programme with NAVTTC trains young professionals in finance and technology.' },
+      { icon: 'Landmark', t: 'Serving industry', d: 'Our CEO chairs committees at the Rawalpindi Chamber of Commerce & Industry, working on skills and industrial compliance.' }
+    ]
+  },
+  sectors: {
+    eyebrow: 'Affiliations and standards',
+    h: 'Standards <em class="gold">we work to</em>',
+    items: [
+      { icon: 'ShieldCheck', t: 'ICAP', d: 'Approved Practice, through Ali Irfan & Co.' },
+      { icon: 'GraduationCap', t: 'ICAP training', d: 'Authorised training organisation.' },
+      { icon: 'Plane', t: 'IATA', d: 'Accredited travel division.' },
+      { icon: 'Award', t: 'PIPFA', d: 'Member.' },
+      { icon: 'BookOpen', t: 'IAASB', d: 'Audits to International Standards on Auditing.' },
+      { icon: 'FileText', t: 'IFRS', d: 'Compliant financial reporting.' },
+      { icon: 'Settings', t: 'ISO', d: 'Quality processes aligned to ISO.' },
+      { icon: 'Landmark', t: 'RCCI', d: 'Committee leadership at the Rawalpindi Chamber.' }
+    ]
+  },
+  related: [
+    { k: 'Services', href: '/services.html', t: 'What we do', d: 'Audit, tax, advisory, accounting, ESG and digital.' },
+    { k: 'Software', href: '/erp.html', t: 'Umbrella ERP', d: 'The ERP and audit software we built.' },
+    { k: 'Contact', href: '/contact.html', t: 'Visit us', d: 'Offices in Islamabad and Doha.' }
+  ],
+  cta: { title: 'Let’s work <em class="gold">together</em>', text: 'Book a free 30-minute consultation with our team.' }
+};
 ---
-<Base title="About" description="Umbrella Consulting Group: one firm for audit, tax, accounting, ERP and advisory across Pakistan, Qatar and the GCC.">
-  <PageHero crumb="About" title='One firm. <em class="gold">Every need.</em>' lead="We started Umbrella Consulting Group so that growing businesses would not have to coordinate four separate advisers for audit, tax, accounting and strategy." />
-
-  <section class="section">
-    <div class="wrap grid g2">
+<ServicePage p={p}>
+  <section class="section dark leader">
+    <div class="wrap grid g2" style="align-items:center">
       <div>
-        <span class="eyebrow">Our story</span>
-        <h2>Built for growing businesses</h2>
-        <p>UCG was set up to fill a gap in professional services for SMEs that needed joined-up advice across audit, tax, accounting and strategy. Audit and assurance are delivered through Ali Irfan &amp; Co. Chartered Accountants, an ICAP Approved Practice. The wider team covers tax, ERP, advisory and travel.</p>
-        <p>We serve clients from offices in Pakistan and in Doha, where we operate as Umbrella for Business Consultancy W.L.L., and we support CPA firms in the United States as their back office.</p>
-      </div>
-      <div class="card">
         <span class="eyebrow">Leadership</span>
-        <h3>Ali Irfan, ACA</h3>
-        <p>Founding Partner and CEO. A chartered accountant with experience across audit, tax, financial advisory, ERP implementation and CFO-level engagements in Pakistan and the Gulf. Committee Chairman at the Rawalpindi Chamber of Commerce &amp; Industry.</p>
-        <h3 style="margin-top:18px">Our teams</h3>
-        <ul>
-          <li><b>Audit &amp; Assurance</b>: statutory, internal and donor audits</li>
-          <li><b>Tax &amp; Compliance</b>: income tax, sales tax, VAT, withholding and SECP</li>
-          <li><b>Advisory &amp; ERP</b>: company setup, feasibility studies, Odoo and QuickBooks</li>
-          <li><b>US delivery</b>: bookkeeping, payroll and return prep for CPA firms</li>
-          <li><b>Travel</b>: IATA-accredited corporate travel, Hajj and Umrah</li>
+        <h2>Ali Irfan, <em class="shine">ACA</em></h2>
+        <p class="lead">Founding Partner and CEO</p>
+        <p>A chartered accountant with experience across audit, tax, financial advisory, ERP implementation and CFO-level engagements in Pakistan and the Gulf. Ali founded Ali Irfan &amp; Co. Chartered Accountants and Umbrella Consulting Group, and leads the firm’s work in Qatar through Umbrella for Business Consultancy W.L.L.</p>
+        <p>He serves as a Committee Chairman at the Rawalpindi Chamber of Commerce &amp; Industry and sits on the governing body of an education group.</p>
+        <div class="btns"><a class="btn btn-gold" href="/contact.html">Book a call with Ali</a></div>
+      </div>
+      <div class="card teams">
+        <h3>Our teams</h3>
+        <ul class="tl">
+          <li><Icon name="ShieldCheck" size={20} /><span><b>Audit &amp; Assurance</b> Statutory, internal and donor audits</span></li>
+          <li><Icon name="Receipt" size={20} /><span><b>Tax &amp; Compliance</b> Income tax, sales tax, VAT, withholding and SECP</span></li>
+          <li><Icon name="Compass" size={20} /><span><b>Advisory</b> Company setup, feasibility, CFO and due diligence</span></li>
+          <li><Icon name="Server" size={20} /><span><b>Accounting &amp; ERP</b> Bookkeeping, payroll and Umbrella ERP</span></li>
+          <li><Icon name="Moon" size={20} /><span><b>US delivery</b> Bookkeeping, payroll and return prep for CPA firms</span></li>
+          <li><Icon name="Plane" size={20} /><span><b>Travel</b> IATA-accredited corporate travel, Hajj and Umrah</span></li>
         </ul>
       </div>
     </div>
   </section>
-
-  <section class="section alt">
-    <div class="wrap">
-      <span class="eyebrow">Our values</span>
-      <h2>How we work</h2>
-      <div class="grid g3" style="margin-top:24px">{values.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">Affiliations</span>
-      <h2>Standards we work to</h2>
-      <div class="grid g3" style="margin-top:24px">{affiliations.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
-    </div>
-  </section>
-  <CTA />
-</Base>
+</ServicePage>
+<style>
+  .tl { list-style: none; padding: 0; margin: 0; }
+  .tl li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .tl li:last-child { border: 0; }
+  .tl :global(.ico) { flex: none; color: var(--gold-l); margin-top: 3px; }
+  .tl b { display: block; color: #fff; }
+</style>

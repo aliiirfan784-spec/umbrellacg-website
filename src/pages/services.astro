@@ -2,29 +2,77 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
 const services = [
-  { id: 'audit', n: '01', t: 'Audit & Assurance', d: 'Audits that give boards, donors, lenders and investors confidence, delivered through Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice, to ISA and IFRS.', items: ['Financial statement audit', 'Internal audit and risk advisory', 'NGO and donor audit', 'Agreed-upon procedures', 'Compliance and ISO assurance reviews'] },
-  { id: 'tax', n: '02', t: 'Taxation & Regulatory Compliance', d: 'Registration, monthly filings, audit representation and planning, so you can focus on running the business.', items: ['Corporate income tax', 'Sales tax and VAT', 'Withholding tax management', 'FBR registration and e-filing', 'SECP and corporate compliance', 'GCC corporate tax, VAT and Pillar Two'] },
-  { id: 'advisory', n: '03', t: 'Business Advisory & Consulting', d: 'Practical advice from company formation to transactions and restructuring.', items: ['Company registration and setup', 'Feasibility studies and business plans', 'Outsourced CFO services', 'Due diligence and transaction support', 'Restructuring'] },
-  { id: 'accounting', n: '04', t: 'Accounting & ERP Solutions', d: 'Systems, processes and reporting, from monthly bookkeeping to a full ERP rollout.', items: ['Bookkeeping and month-end close', 'Payroll and WPS', 'Financial reporting and MIS', 'Accounting clean-up', 'Umbrella ERP on Odoo, QuickBooks and Xero'] },
-  { id: 'travel', n: '05', t: 'Travels & Tours', d: 'An IATA-accredited travel division with a Pakistan–Qatar presence for Gulf business travel.', items: ['Corporate travel management', 'Hajj and Umrah packages', 'International tour packages', 'Visa and immigration support'] }
+  { id: 'audit', href: '/audit.html', icon: 'ShieldCheck', n: '01', t: 'Audit & Assurance', d: 'Statutory, internal, donor and special-purpose audits to ISA and IFRS, through our ICAP Approved Practice, plus audit readiness across the GCC.', b: ['Statutory audit', 'Internal audit', 'Donor and project audits', 'Agreed-upon procedures'] },
+  { id: 'tax', href: '/tax.html', icon: 'Receipt', n: '02', t: 'Tax & Compliance', d: 'Income tax, sales tax, VAT, withholding, Pillar Two and e-invoicing in Pakistan, Qatar, the UAE and Saudi Arabia.', b: ['Returns and registrations', 'Notices and appeals', 'Pillar Two', 'E-invoicing readiness'] },
+  { id: 'advisory', href: '/advisory.html', icon: 'Compass', n: '03', t: 'Business Advisory', d: 'Company setup, feasibility studies, business plans, outsourced CFO, due diligence and restructuring.', b: ['Company setup', 'Feasibility studies', 'Outsourced CFO', 'Due diligence'] },
+  { id: 'accounting', href: '/accounting.html', icon: 'BookOpen', n: '04', t: 'Accounting & ERP', d: 'Bookkeeping, month-end close, payroll and WPS, IFRS financial statements and Umbrella ERP.', b: ['Bookkeeping and close', 'Management reporting', 'Payroll and WPS', 'ERP implementation'] },
+  { id: 'esg', href: '/esg.html', icon: 'Leaf', n: '05', t: 'ESG & Sustainability', d: 'ESG strategy, IFRS S1 and S2 reporting, carbon accounting and ISAE 3000 assurance.', b: ['Readiness assessments', 'Sustainability reports', 'Carbon footprinting', 'ESG assurance'] },
+  { id: 'digital', href: '/digital.html', icon: 'Zap', n: '06', t: 'Digital & FinTech', d: 'Process intelligence, finance automation, data and AI analytics, and FinTech advisory.', b: ['Process mining', 'Automation', 'Dashboards and AI', 'AML and KYC'] }
 ];
 ---
-<Base title="Services" description="Audit, taxation, business advisory, accounting and ERP, and travel services from Umbrella Consulting Group.">
-  <PageHero crumb="Services" title='Everything your business needs, <em class="gold">under one roof.</em>' lead="Five integrated service pillars, from audit and tax to ERP systems and corporate travel." />
-  {services.map((s, i) => (
-    <section id={s.id} class={`section ${i % 2 ? 'alt' : ''}`}>
-      <div class="wrap grid g2" style="align-items:start">
-        <div><div class="num" style="font-family:var(--serif);color:var(--gold);font-weight:700">{s.n}</div><h2>{s.t}</h2><p class="lead">{s.d}</p></div>
-        <div class="card"><ul>{s.items.map((it) => <li>{it}</li>)}</ul></div>
+<Base title="Services" description="Audit, tax, advisory, accounting and ERP, ESG, digital and FinTech, and back-office support for US CPA firms from Umbrella Consulting Group.">
+  <PageHero crumb="Services" title='Everything your business needs, <em class="shine">under one roof.</em>' lead="Six integrated practices, our own ERP software, a US back-office team and an IATA-accredited travel division, all under one umbrella." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3 svc">
+        {services.map((s) => (
+          <a class="card svc-card" id={s.id} href={s.href}>
+            <div class="svc-top"><span class="si"><Icon name={s.icon} size={28} /></span><span class="sn">{s.n}</span></div>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <ul>{s.b.map((x) => <li>{x}</li>)}</ul>
+            <span class="go">Explore {s.t} <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
       </div>
-    </section>
-  ))}
-  <section class="section dark">
-    <div class="wrap grid g2">
-      <div class="card"><h3>For US CPA firms</h3><p>Back-office bookkeeping, payroll, return prep and workpapers, under your review.</p><a class="more" style="color:var(--gold-l)" href="/us-cpa-firms.html">Learn more →</a></div>
-      <div class="card"><h3>ESG and Digital &amp; FinTech</h3><p>Sustainability reporting and assurance, process intelligence, analytics and FinTech advisory.</p><a class="more" style="color:var(--gold-l)" href="/esg.html">ESG →</a> &nbsp;<a class="more" style="color:var(--gold-l)" href="/digital.html">Digital →</a></div>
     </div>
   </section>
-  <CTA title="Not sure which service you need?" text="Book a free 30-minute consultation and we will point you to the right team." />
+
+  <section class="section dark">
+    <div class="wrap grid g2">
+      <a class="card big" href="/us-cpa-firms.html">
+        <span class="si"><Icon name="Moon" size={28} /></span>
+        <h3>For US CPA firms</h3>
+        <p>First-draft 1040, 1120, 1120-S and 1065 returns, bookkeeping, payroll and workpapers, prepared overnight for your review. Start with one free trial file.</p>
+        <span class="go">How it works →</span>
+      </a>
+      <a class="card big" href="/erp.html">
+        <span class="si"><Icon name="Server" size={28} /></span>
+        <h3>Umbrella ERP and UCG Audit</h3>
+        <p>Odoo with our own modules for audit firms, GCC e-invoicing, HR and payroll, compliance, franchises and construction.</p>
+        <span class="go">See the software →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section alt" id="travel">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <span class="eyebrow">Travels &amp; Tours</span>
+        <h2>Corporate travel, <em class="gold">handled.</em></h2>
+        <p class="lead">An IATA-accredited travel division with a Pakistan–Qatar presence, for business travel, pilgrimages and visas.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card"><Icon name="Briefcase" /><h3>Corporate travel</h3><p>Flights, hotels and itineraries for teams.</p></div>
+        <div class="card"><Icon name="Moon" /><h3>Hajj and Umrah</h3><p>Packages planned end to end.</p></div>
+        <div class="card"><Icon name="Globe" /><h3>Tours</h3><p>International tour packages.</p></div>
+        <div class="card"><Icon name="ScrollText" /><h3>Visas</h3><p>Visa and immigration support.</p></div>
+      </div>
+    </div>
+  </section>
+  <CTA title="Not sure which service <em class='gold'>you need?</em>" text="Book a free 30-minute consultation and we will point you to the right team." />
 </Base>
+<style>
+  .svc-card, .big { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+  .svc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .si { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(145deg, var(--gold), var(--orange)); color: #fff; transition: transform .4s; }
+  .svc-card:hover .si, .big:hover .si { transform: rotate(-8deg) scale(1.08); }
+  .sn { font-family: var(--serif); font-size: 40px; font-weight: 700; color: #ece6d8; }
+  .svc-card ul { font-size: 15px; color: var(--mute); }
+  .go { margin-top: auto; padding-top: 14px; font-weight: 700; color: var(--navy-3); }
+  .big .si { margin-bottom: 16px; } .big .go { color: var(--gold-l); }
+  #travel .card :global(.ico) { color: var(--gold); }
+</style>

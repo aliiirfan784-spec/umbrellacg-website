@@ -1,23 +1,72 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CTA from '../components/CTA.astro';
-const areas = [
-  ['Process intelligence', 'Process mining shows the gap between how work is supposed to flow and how it actually does. We find bottlenecks, redesign the process and automate it.', ['Discovery', 'Bottleneck analysis', 'Redesign', 'Automation and implementation', 'Continuous monitoring']],
-  ['FinTech advisory', 'Strategy and compliance for digital finance, from Raast and open banking to digital lending rules.', ['Digital banking and payments strategy', 'Startup advisory', 'AML/CFT, KYC and KYB compliance', 'Embedded finance and API strategy']],
-  ['Data & AI analytics', 'Turning financial and operational data into decisions.', ['Financial dashboards', 'AI-assisted financial analysis', 'Audit data analytics', 'Business intelligence strategy']],
-  ['Digital risk & cybersecurity', 'IT governance, data protection and fraud risk, reviewed by people who understand the finance function.', ['IT governance reviews', 'Data protection', 'Fraud risk assessment']]
-];
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Digital & FinTech',
+  description: 'Process intelligence, finance automation, data and AI analytics, FinTech advisory and digital risk for businesses in Pakistan and the Gulf.',
+  crumb: 'Digital & FinTech',
+  eyebrow: 'Digital & FinTech',
+  h1: 'Finance that runs on <em class="shine">data, not guesswork.</em>',
+  lead: 'We help finance teams see how their processes really work, automate the repetitive parts and turn their data into decisions, with the controls an auditor would expect.',
+  cta1: { href: '/contact.html', t: 'Start a conversation' }, cta2: { href: '#services', t: 'What we do' },
+  glance: { t: 'Typical outcomes', icon: 'Zap', items: [
+    { icon: 'Clock', t: 'Faster close', d: 'Fewer manual steps between transaction and report.' },
+    { icon: 'Eye', t: 'Real-time visibility', d: 'Dashboards owners actually open.' },
+    { icon: 'Brain', t: 'AI where it helps', d: 'Automated review of large data sets.' },
+    { icon: 'Lock', t: 'Controls built in', d: 'Automation that still passes an audit.' }
+  ] },
+  strip: ['Process mining', 'Automation', 'Power BI', 'Odoo', 'AI analytics', 'Raast', 'Open banking', 'AML / CFT', 'KYC · KYB', 'Data protection'],
+  intro: {
+    eyebrow: 'Our view',
+    h: 'Digital transformation <em class="gold">starts in finance.</em>',
+    body: [
+      'Finance touches every transaction in a business, so it is where inefficiency shows first: rekeyed invoices, spreadsheets passed around by email, approvals stuck in someone’s inbox.',
+      'We combine accounting expertise with modern tools. We map the process as it actually runs, fix it, automate it and give management the dashboards to keep it on track.'
+    ],
+    points: ['Accountants who understand both controls and code', 'Built on tools you already own wherever possible', 'Measured before and after, so the gains are visible']
+  },
+  offerings: {
+    h: 'Four ways we <em class="gold">modernise finance</em>',
+    items: [
+      { icon: 'Workflow', t: 'Process intelligence', d: 'See the gap between how work should flow and how it actually does.', b: ['Process discovery and mapping', 'Bottleneck and rework analysis', 'Process redesign', 'Continuous monitoring'] },
+      { icon: 'Zap', t: 'Finance automation', d: 'Remove manual work from the processes you run every month.', b: ['Invoice capture and matching', 'Bank reconciliation rules', 'Approval workflows', 'Automated reporting'] },
+      { icon: 'LineChart', t: 'Data and AI analytics', d: 'Turn financial and operational data into decisions.', b: ['Management dashboards', 'AI-assisted financial analysis', 'Audit data analytics', 'Forecasting models'] },
+      { icon: 'Wallet', t: 'FinTech advisory', d: 'Strategy and compliance for digital finance businesses.', b: ['Digital payments and Raast strategy', 'Licensing and regulatory readiness', 'Embedded finance and APIs', 'Financial models for startups'] },
+      { icon: 'KeyRound', t: 'AML, KYC and KYB', d: 'Compliance frameworks for regulated and reporting entities.', b: ['Risk assessments', 'Customer due diligence procedures', 'Transaction monitoring rules', 'Staff training'] },
+      { icon: 'Lock', t: 'Digital risk and cybersecurity', d: 'IT governance and data protection, reviewed by people who understand finance.', b: ['IT general controls reviews', 'Access and segregation of duties', 'Data protection policies', 'Fraud risk assessment'] }
+    ]
+  },
+  process: {
+    h: 'From process map to <em class="shine">measurable results</em>',
+    steps: [
+      { t: 'Discover', d: 'Interviews and system data show how work really flows.' },
+      { t: 'Diagnose', d: 'Bottlenecks, rework and control gaps, quantified.' },
+      { t: 'Design', d: 'A simpler future process, agreed with your team.' },
+      { t: 'Build', d: 'Automation, integrations and dashboards delivered.' },
+      { t: 'Monitor', d: 'KPIs tracked so the gains last.' }
+    ]
+  },
+  deliver: {
+    h: 'What makes our <em class="gold">approach different</em>',
+    items: ['Control-aware automation that passes audit', 'Dashboards built on reconciled data', 'Training so your team owns the result', 'No lock-in: documentation for everything we build'],
+    why: [
+      { icon: 'Calculator', t: 'Finance first', d: 'We start from the accounting, not the technology.' },
+      { icon: 'Server', t: 'ERP expertise', d: 'We built Umbrella ERP, so we know how data should flow.' },
+      { icon: 'ShieldCheck', t: 'Auditor’s eye', d: 'Every automation is designed with controls and evidence.' },
+      { icon: 'Sparkles', t: 'Practical AI', d: 'AI used where it saves time, with a human reviewing the output.' }
+    ]
+  },
+  faqs: [
+    { q: 'What is process mining?', a: 'It uses the event logs in your systems to reconstruct how a process actually runs, step by step. It shows delays, rework and exceptions that interviews alone usually miss.' },
+    { q: 'Do we need a new system to automate?', a: 'Usually not. Most of the gains come from configuring the systems you already own properly and connecting them. We recommend new software only when it clearly pays for itself.' },
+    { q: 'Can you help a FinTech startup prepare for licensing?', a: 'Yes. We prepare business plans, financial projections, AML/CFT frameworks and the policies regulators expect to see in an application.' },
+    { q: 'How do you use AI?', a: 'For tasks such as reviewing large volumes of transactions, classifying documents and drafting analysis. A qualified accountant always reviews the output.' }
+  ],
+  related: [
+    { k: 'Software', href: '/erp.html', t: 'Umbrella ERP', d: 'The platform behind much of our automation work.' },
+    { k: 'Service', href: '/accounting.html', t: 'Accounting & ERP', d: 'A finance function that closes on time.' },
+    { k: 'Service', href: '/esg.html', t: 'ESG & Sustainability', d: 'ESG data systems and reporting.' }
+  ],
+  cta: { title: 'Which process <em class="gold">slows you down?</em>', text: 'Tell us about it. We will tell you honestly whether it can be fixed, and how.' }
+};
 ---
-<Base title="Digital & FinTech" description="Process intelligence, FinTech advisory, data and AI analytics, and digital risk for businesses in Pakistan and the Gulf.">
-  <PageHero crumb="Digital & FinTech" title='The future of business is <em class="gold">intelligent.</em>' lead="Process intelligence, AI-driven analytics, FinTech advisory and digital risk for Pakistani and Gulf businesses." />
-  {areas.map(([t, d, items], i) => (
-    <section class={`section ${i % 2 ? 'alt' : ''}`}>
-      <div class="wrap grid g2" style="align-items:start">
-        <div><h2>{t}</h2><p class="lead">{d}</p></div>
-        <div class="card"><ul>{items.map((x) => <li>{x}</li>)}</ul></div>
-      </div>
-    </section>
-  ))}
-  <CTA title="Start a conversation" text="Tell us about the process, system or regulation you are dealing with." />
-</Base>
+<ServicePage p={p} />

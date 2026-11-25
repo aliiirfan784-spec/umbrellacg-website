@@ -1,62 +1,72 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CTA from '../components/CTA.astro';
-const steps = [
-  ['Talk', 'A 15-minute call about your clients, software and season peaks.'],
-  ['Trial', 'We prepare one client file free of charge, and you review it as you would in-house.'],
-  ['Set up', 'Signed Section 7216 consents, access to your portal and software, and a review checklist.'],
-  ['Deliver', 'Files and workpapers ready for your review on agreed turnaround times.']
-];
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Back-office support for US CPA firms',
+  description: 'Bookkeeping, payroll, 1040/1120/1120-S/1065 return prep, workpapers and month-end close for US CPA firms, prepared by chartered accountants under your review and your brand.',
+  crumb: 'For US CPA firms',
+  eyebrow: 'For US CPA firms',
+  h1: 'Your back office, <em class="shine">ready for tax season.</em>',
+  lead: 'Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice working under the brand Umbrella Consulting Group, prepares the work. Your firm reviews, signs and keeps the client relationship.',
+  cta1: { href: '/contact.html', t: 'Book a 15-minute call' }, cta2: { href: '/free-check.html', t: 'Capacity calculator' },
+  glance: { t: 'How firms use us', icon: 'Moon', items: [
+    { icon: 'Moon', t: 'Overnight turnaround', d: 'We work while your office is closed.' },
+    { icon: 'FileText', t: 'First-draft returns', d: '1040, 1120, 1120-S and 1065, with tied-out workpapers.' },
+    { icon: 'BookOpen', t: 'Monthly bookkeeping', d: 'QuickBooks and Xero, closed and reconciled.' },
+    { icon: 'BadgeCheck', t: 'One free trial file', d: 'Judge the quality before you commit.' }
+  ] },
+  strip: ['Form 1040', 'Form 1120', 'Form 1120-S', 'Form 1065', 'W-2 · 1099', 'QuickBooks', 'Xero', 'Section 7216', 'Month-end close', 'Workpapers'],
+  intro: {
+    eyebrow: 'The capacity problem',
+    h: 'Fewer accountants, <em class="gold">more returns.</em>',
+    body: [
+      'The US profession has fewer new CPAs each year while client work keeps growing. Most firms feel it every February to April: partners preparing returns at midnight and work turned away.',
+      'We give you trained capacity that scales with the season. Our chartered accountants prepare the work in your software, to your checklists, ready for your review. You keep the signature, the brand and the client.'
+    ],
+    points: ['Work done in your own software and portal', 'Your review checklist, your standards', 'Scale up for the season, down after it']
+  },
+  offerings: {
+    h: 'Work you can <em class="gold">hand off with confidence</em>',
+    items: [
+      { icon: 'FileText', t: 'Tax return preparation', d: 'First-draft individual and business returns with supporting workpapers.', b: ['1040 with schedules C, D and E', '1120 and 1120-S', '1065 and K-1s', 'Organiser and source-document review'] },
+      { icon: 'BookOpen', t: 'Bookkeeping and close', d: 'Monthly bookkeeping and reconciliations for your client base.', b: ['QuickBooks Online and Xero', 'Bank and card reconciliations', 'Month-end and year-end close'] },
+      { icon: 'Users', t: 'Payroll', d: 'Payroll processing and year-end forms.', b: ['Payroll runs and reports', 'W-2 and 1099 preparation', '1099 vendor review'] },
+      { icon: 'ClipboardCheck', t: 'Audit and review support', d: 'Workpapers and testing within your methodology.', b: ['Lead sheets and tie-outs', 'Controls testing', 'Financial statement drafts'] },
+      { icon: 'Recycle', t: 'Clean-up and catch-up', d: 'Backlogged or messy books brought up to date before the return is prepared.', b: ['Historical reconstruction', 'Reconciliation of prior periods', 'Chart of accounts clean-up'] },
+      { icon: 'LineChart', t: 'Advisory support', d: 'Reports and analysis for your fractional CFO and advisory clients.', b: ['Monthly reporting packs', 'Budgets and forecasts', 'Quality-of-earnings data preparation'] }
+    ]
+  },
+  process: {
+    h: 'Start with <em class="shine">one free file</em>',
+    steps: [
+      { t: 'Talk', d: 'A 15-minute call about your clients, software and season peaks.' },
+      { t: 'Trial', d: 'We prepare one client file free of charge. You review it as you would in-house.' },
+      { t: 'Set up', d: 'Signed Section 7216 consents, access to your software and a review checklist.' },
+      { t: 'Deliver', d: 'Files ready for review on agreed turnaround times, all season.' }
+    ]
+  },
+  deliver: {
+    h: 'Security and compliance, <em class="gold">done properly</em>',
+    items: ['Signed Section 7216 consent before any return information leaves the US', 'SSNs handled only with the right consent wording, otherwise masked', 'Work done inside your systems and portal wherever possible', 'Access limited to the named team on your account', 'Your firm keeps review, signature and the client relationship'],
+    why: [
+      { icon: 'Moon', t: 'Time-zone advantage', d: 'Pakistan is 10 or more hours ahead of US time zones, so work sent in the evening is ready by morning.' },
+      { icon: 'Award', t: 'Qualified team', d: 'Chartered accountants and ACCA-qualified staff, reviewed by a partner.' },
+      { icon: 'ShieldCheck', t: 'Regulated firm', d: 'Ali Irfan & Co. is an ICAP Approved Practice with its own quality standards.' },
+      { icon: 'Handshake', t: 'No long contracts', d: 'Start with one free file. Scale as you see the quality.' }
+    ]
+  },
+  faqs: [
+    { q: 'Who will actually do the work?', a: 'A dedicated team at Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice in Pakistan, working under the brand Umbrella Consulting Group. A senior reviewer checks every file before it comes back to you.' },
+    { q: 'How do you handle Section 7216?', a: 'We will not start on return information until your firm has obtained the client consents Section 7216 requires for disclosure outside the US. We can share consent wording we have seen firms use, for your own review.' },
+    { q: 'Which software do you work in?', a: 'Yours. We log in to your tax software, document management and accounting systems remotely, so the work never leaves your environment.' },
+    { q: 'How is pricing set?', a: 'Per return or per hour, depending on complexity and volume. You get a quote after the trial file, when we both know the work.' },
+    { q: 'Is the trial file really free?', a: 'Yes. One client file, prepared and returned for your review, with no obligation.' }
+  ],
+  related: [
+    { k: 'US', href: '/insights/us-cpa-offshore-teams.html', t: 'Using an offshore team?', d: 'Three things US CPA firms must get right.' },
+    { k: 'US', href: '/insights/us-1099-threshold-2000.html', t: 'The 1099 threshold is now $2,000', d: 'What changes for your clients’ vendor reporting.' },
+    { k: 'US', href: '/insights/us-year-end-tax-moves-2026.html', t: 'Five year-end tax moves for 2026', d: 'Planning ideas for your clients before 31 December.' }
+  ],
+  cta: { title: 'Add capacity <em class="gold">before</em> the season starts', text: 'Send us one client file as a free trial and judge the work for yourself.' }
+};
 ---
-<Base title="Back-office support for US CPA firms" description="Bookkeeping, payroll, 1040/1120-S/1065 prep, workpapers and month-end close for US CPA firms, under your review and your brand.">
-  <PageHero crumb="For US CPA firms" title='Your back office, <em class="gold">ready for tax season.</em>' lead="Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice working under the brand Umbrella Consulting Group, prepares the work. Your firm reviews and signs.">
-    <div class="btns"><a class="btn btn-primary" href="/contact.html">Book a 15-minute call</a><a class="btn btn-ghost" href="/free-check.html">Capacity calculator</a></div>
-  </PageHero>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">What we prepare</span>
-      <h2>Work you can hand off</h2>
-      <div class="grid g3" style="margin-top:24px">
-        <div class="card"><h3>Bookkeeping &amp; close</h3><p>Monthly bookkeeping, reconciliations and month-end close in QuickBooks and Xero.</p></div>
-        <div class="card"><h3>Tax return prep</h3><p>First-draft 1040, 1120, 1120-S and 1065 returns with tied-out workpapers.</p></div>
-        <div class="card"><h3>Payroll</h3><p>Payroll processing and year-end W-2 and 1099 preparation.</p></div>
-        <div class="card"><h3>Audit support</h3><p>Workpapers, controls testing and financial statement drafts within your methodology.</p></div>
-        <div class="card"><h3>QoE &amp; clean-up</h3><p>Data preparation for quality-of-earnings work and catch-up bookkeeping.</p></div>
-        <div class="card"><h3>Reporting packs</h3><p>Monthly management reports for your fractional CFO clients.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="wrap">
-      <span class="eyebrow">How it works</span>
-      <h2>Four steps, starting with a free trial file</h2>
-      <div class="grid g4" style="margin-top:24px">{steps.map(([t, d], i) => <div class="card"><div class="num">0{i + 1}</div><h3>{t}</h3><p>{d}</p></div>)}</div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap grid g2">
-      <div>
-        <span class="eyebrow">Security and compliance</span>
-        <h2>Done properly, from day one</h2>
-        <ul class="list">
-          <li>Signed Section 7216 consent before any return information leaves the US</li>
-          <li>SSNs handled only with the right consent wording, otherwise masked</li>
-          <li>Work done inside your own systems and portal wherever possible</li>
-          <li>Your firm keeps review, sign-off and the client relationship</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Read more</h3>
-        <p><a href="/insights/us-cpa-offshore-teams.html">Using an offshore team? Three things US CPA firms must get right →</a></p>
-        <p><a href="/insights/us-1099-threshold-2000.html">The 1099 threshold is now $2,000 →</a></p>
-        <p><a href="/insights/us-year-end-tax-moves-2026.html">Five year-end tax moves for 2026 →</a></p>
-      </div>
-    </div>
-  </section>
-  <CTA title='Add capacity <em class="gold">before</em> the season starts' text="Send us one client file as a free trial and judge the work for yourself." />
-</Base>
-<style>.list { padding-left: 20px; } .list li { margin: 8px 0; }</style>
+<ServicePage p={p} />

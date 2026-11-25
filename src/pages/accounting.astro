@@ -1,0 +1,70 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Accounting & ERP',
+  description: 'Bookkeeping, month-end close, payroll and WPS, IFRS financial statements, management reporting and ERP implementation on Umbrella ERP (Odoo), QuickBooks and Xero.',
+  crumb: 'Accounting & ERP', parent: { href: '/services.html', t: 'Services' },
+  eyebrow: 'Accounting & ERP Solutions',
+  h1: 'Books you can trust, <em class="shine">every single month.</em>',
+  lead: 'From daily bookkeeping to a full ERP rollout, we give growing businesses a finance function that closes on time, reports clearly and is always ready for the auditor and the tax office.',
+  cta1: { href: '/contact.html', t: 'Get a quote' }, cta2: { href: '/erp.html', t: 'See Umbrella ERP' },
+  glance: { t: 'Your monthly finance pack', icon: 'FileSpreadsheet', items: [
+    { icon: 'CalendarCheck', t: 'Books closed on schedule', d: 'Reconciled and reviewed every month.' },
+    { icon: 'LineChart', t: 'Management accounts', d: 'P&L, balance sheet, cash flow and KPIs.' },
+    { icon: 'Banknote', t: 'Payroll processed', d: 'Including WPS for Gulf companies.' },
+    { icon: 'Receipt', t: 'Tax-ready ledgers', d: 'Sales tax, VAT and withholding reconciled.' }
+  ] },
+  strip: ['Umbrella ERP', 'Odoo', 'QuickBooks', 'Xero', 'IFRS', 'IFRS for SMEs', 'WPS', 'Month-end close', 'Management reporting'],
+  intro: {
+    eyebrow: 'The problem we solve',
+    h: 'Most businesses don’t have an accounting problem. <em class="gold">They have a timing problem.</em>',
+    body: [
+      'Books that are three months behind mean decisions made on guesswork, tax returns filed from estimates and an audit that drags on for weeks.',
+      'We set up a monthly rhythm: transactions recorded weekly, reconciliations done monthly, and a management pack in your inbox soon after month-end. Our team works in your system or in Umbrella ERP, and a chartered accountant reviews the numbers.'
+    ],
+    points: ['A dedicated accountant who knows your business', 'Reviewed by a qualified chartered accountant', 'Fixed monthly fee based on transaction volume']
+  },
+  offerings: {
+    h: 'A complete <em class="gold">finance function</em>',
+    items: [
+      { icon: 'BookOpen', t: 'Bookkeeping', d: 'Accurate day-to-day recording of sales, purchases, expenses and bank transactions.', b: ['Invoices and bills', 'Bank and card reconciliations', 'Receivables and payables'] },
+      { icon: 'CalendarCheck', t: 'Month-end close', d: 'A disciplined close with accruals, prepayments and reviews.', b: ['Close checklist and timetable', 'Balance sheet reconciliations', 'Inter-company and group entries'] },
+      { icon: 'LineChart', t: 'Management reporting', d: 'Reports that tell you how the business is really doing.', b: ['Monthly management packs', 'Budget versus actual', 'Cash flow forecasts and KPI dashboards'] },
+      { icon: 'Users', t: 'Payroll and WPS', d: 'Accurate, confidential payroll with statutory deductions handled.', b: ['Monthly payroll and payslips', 'WPS files for Gulf companies', 'Gratuity, leave and EOBI calculations'] },
+      { icon: 'FileText', t: 'Financial statements', d: 'Year-end financial statements under IFRS or IFRS for SMEs, ready for audit.', b: ['Notes and disclosures', 'Audit schedules and lead sheets', 'Consolidated accounts'] },
+      { icon: 'Recycle', t: 'Clean-up and catch-up', d: 'Months or years of backlog brought up to date and reconciled.', b: ['Historical reconstruction', 'Opening balance corrections', 'Migration to a new system'] },
+      { icon: 'Factory', t: 'Costing and inventory', d: 'Know what each product really costs to make and sell.', b: ['Standard and actual costing', 'Inventory valuation', 'Margin analysis by product or customer'] },
+      { icon: 'Server', t: 'ERP implementation', d: 'Umbrella ERP on Odoo, set up by accountants who know how finance should flow.', b: ['Chart of accounts design', 'Data migration', 'Training and post go-live support'] },
+      { icon: 'Settings', t: 'QuickBooks and Xero', d: 'Setup, clean-up and ongoing support for teams who prefer cloud accounting.', b: ['File setup and integrations', 'Bank feeds and rules', 'Training for your team'] }
+    ]
+  },
+  process: {
+    h: 'Onboarding in <em class="shine">four weeks</em>',
+    steps: [
+      { t: 'Review', d: 'We look at your current books, system and processes.' },
+      { t: 'Set up', d: 'Chart of accounts, access, bank feeds and a close calendar.' },
+      { t: 'Catch up', d: 'Any backlog is brought up to date and reconciled.' },
+      { t: 'Run', d: 'Monthly bookkeeping, close and reporting begin.' }
+    ]
+  },
+  deliver: {
+    h: 'Running on <em class="gold">Umbrella ERP</em>',
+    lead: 'Umbrella ERP is our implementation of Odoo, with every standard module set up properly and our own modules added for audit, e-invoicing, HR, compliance and more.',
+    items: ['Accounting, inventory, sales and purchasing in one system', 'E-invoicing built for GCC requirements', 'HR and payroll, including WPS', 'Dashboards for owners and managers', 'Hosted, backed up and supported'],
+    visual: 'erp'
+  },
+  faqs: [
+    { q: 'Do we have to move to Umbrella ERP?', a: 'No. We work in whatever system you use, including QuickBooks, Xero and other ERPs. If your current system is holding you back, we will tell you and show you the options.' },
+    { q: 'How do you charge for bookkeeping?', a: 'A fixed monthly fee based on your transaction volume, number of bank accounts and the reports you need. You get a quote after a short review.' },
+    { q: 'Can you handle payroll for our Qatar staff?', a: 'Yes, including salary calculations, payslips, end-of-service gratuity and WPS files for upload to your bank.' },
+    { q: 'Is our financial data secure?', a: 'Access is limited to the team working on your file, systems are protected, and data is backed up. We can work entirely inside your own system if you prefer.' }
+  ],
+  related: [
+    { k: 'Software', href: '/erp.html', t: 'Umbrella ERP', d: 'Odoo, plus modules we built for accountants and Gulf compliance.' },
+    { k: 'Service', href: '/audit.html', t: 'Audit & Assurance', d: 'Audits run faster when the books are clean.' },
+    { k: 'US', href: '/us-cpa-firms.html', t: 'For US CPA firms', d: 'Bookkeeping and close for your clients, under your review.' }
+  ],
+  cta: { title: 'Ready for books <em class="gold">you can trust?</em>', text: 'Tell us your transaction volume and current system, and we will send a fixed monthly quote.' }
+};
+---
+<ServicePage p={p} />

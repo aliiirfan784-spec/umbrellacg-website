@@ -1,0 +1,87 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Audit & Assurance',
+  description: 'Statutory, internal, donor and special-purpose audits to ISA and IFRS through Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice, plus internal audit and audit readiness across the GCC.',
+  crumb: 'Audit & Assurance', parent: { href: '/services.html', t: 'Services' },
+  eyebrow: 'Audit & Assurance',
+  h1: 'Audits that give your stakeholders <em class="shine">real confidence.</em>',
+  lead: 'Boards, banks, donors, investors and tax authorities all rely on your financial statements. We audit them to International Standards on Auditing, with a partner who is involved from planning to sign-off.',
+  cta1: { href: '/contact.html', t: 'Request an audit proposal' }, cta2: { href: '#services', t: 'Explore audit services' },
+  glance: { t: 'Every engagement includes', icon: 'ShieldCheck', items: [
+    { icon: 'Target', t: 'Risk-based planning', d: 'We focus effort where misstatement is most likely.' },
+    { icon: 'Users', t: 'Partner involvement', d: 'A qualified chartered accountant leads the file.' },
+    { icon: 'FileText', t: 'A management letter', d: 'Practical control improvements, not boilerplate.' },
+    { icon: 'Layers', t: 'Digital audit file', d: 'Run in UCG Audit, our own audit software.' }
+  ] },
+  strip: ['ISA', 'IFRS', 'IFRS for SMEs', 'ISQM 1', 'ISRS 4400', 'ISAE 3000', 'Companies Act 2017', 'ICAP Code of Ethics', 'Donor requirements'],
+  intro: {
+    eyebrow: 'Why it matters',
+    h: 'An audit should do more than <em class="gold">tick a box.</em>',
+    body: [
+      'A good audit tells you where your numbers, controls and processes are strong, and where they are not. It reassures lenders and donors, keeps you on the right side of regulators, and gives management a clear view of the business.',
+      'In Pakistan, audit and assurance are delivered by Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice. Across the Gulf, our team provides internal audit, audit readiness and support alongside your statutory auditor.'
+    ],
+    points: ['Planned around your year-end and reporting deadlines', 'Clear communication of findings before the report is issued', 'Fees agreed upfront, based on scope, not surprises']
+  },
+  offerings: {
+    h: 'Assurance for every <em class="gold">stakeholder</em>',
+    lead: 'From annual statutory audits to one-off special-purpose engagements.',
+    items: [
+      { icon: 'ShieldCheck', t: 'Statutory audit', d: 'Annual audits of financial statements prepared under IFRS or IFRS for SMEs, as required by the Companies Act 2017.', b: ['Private and public limited companies', 'Section 42 not-for-profit companies', 'Group and consolidation audits'] },
+      { icon: 'FileSearch', t: 'Internal audit', d: 'Outsourced or co-sourced internal audit that tests the controls management relies on every day.', b: ['Risk-based annual audit plans', 'Process and control reviews', 'Reporting to the audit committee'] },
+      { icon: 'HeartHandshake', t: 'Donor and project audits', d: 'Audits that meet the reporting requirements of donors, trusts and development partners.', b: ['Project and grant audits', 'Fund utilisation reviews', 'Compliance with donor agreements'] },
+      { icon: 'ClipboardCheck', t: 'Agreed-upon procedures', d: 'Specific checks you or a third party need, reported factually under ISRS 4400.', b: ['Bank and lender covenants', 'Franchise and royalty checks', 'Payroll and inventory counts'] },
+      { icon: 'Scale', t: 'Review engagements', d: 'Limited assurance on interim or annual accounts when a full audit is not required.', b: ['Half-year reviews', 'Reviews for banks and investors', 'Reports under ISRE 2400 and 2410'] },
+      { icon: 'Search', t: 'Forensic and special reviews', d: 'Focused investigations when something does not add up.', b: ['Fraud and irregularity reviews', 'Stock and cash verifications', 'Pre-acquisition financial checks'] },
+      { icon: 'BadgeCheck', t: 'Audit readiness (GCC)', d: 'For Gulf companies, we get your books, schedules and controls ready before the statutory auditor arrives.', b: ['Year-end close and schedules', 'Reconciliations and lead sheets', 'Liaison with your auditor'] },
+      { icon: 'Leaf', t: 'ESG and sustainability assurance', d: 'Independent assurance on sustainability information, aligned with ISAE 3000.', b: ['Sustainability report assurance', 'KPI and data testing', 'Readiness assessments'] },
+      { icon: 'Settings', t: 'Controls and ISO reviews', d: 'Assessment of internal controls against your policies and ISO-aligned processes.', b: ['Internal control frameworks', 'SOP gap reviews', 'IT general controls'] }
+    ]
+  },
+  process: {
+    h: 'From planning to <em class="shine">sign-off</em>',
+    lead: 'A clear, predictable process, so your team knows what is needed and when.',
+    steps: [
+      { t: 'Acceptance and planning', d: 'Independence checks, engagement letter, timetable and a document request list.' },
+      { t: 'Risk assessment', d: 'Understanding your business, controls and the areas most at risk of misstatement.' },
+      { t: 'Fieldwork', d: 'Testing of controls and balances, confirmations and analytical procedures.' },
+      { t: 'Review and quality control', d: 'Manager and partner review, with an engagement quality review where required.' },
+      { t: 'Reporting', d: 'Audit report, management letter and a debrief with management and the board.' }
+    ]
+  },
+  deliver: {
+    h: 'Built on <em class="gold">our own audit software</em>',
+    lead: 'Every engagement runs in UCG Audit, the audit module we built in Umbrella ERP. It keeps planning, risk, working papers and reviews in one place, with a full trail of who did what.',
+    items: ['Signed audit report and audited financial statements', 'Management letter with prioritised recommendations', 'Adjusting entries and a reconciled trial balance', 'A debrief meeting with management and the board', 'A seven-year archive of the audit file'],
+    visual: 'erp'
+  },
+  sectors: {
+    h: 'Audits for organisations <em class="gold">like yours</em>',
+    items: [
+      { icon: 'Factory', t: 'Manufacturers', d: 'Inventory, costing and fixed-asset-heavy balance sheets.' },
+      { icon: 'HeartHandshake', t: 'NGOs and trusts', d: 'Grant accounting and donor reporting.' },
+      { icon: 'GraduationCap', t: 'Schools and universities', d: 'Fee income, scholarships and governance.' },
+      { icon: 'HardHat', t: 'Construction', d: 'Contract revenue and work in progress.' },
+      { icon: 'Truck', t: 'Trading companies', d: 'Stock, receivables and import costs.' },
+      { icon: 'Stethoscope', t: 'Healthcare', d: 'Patient revenue and regulatory reporting.' },
+      { icon: 'Cpu', t: 'Technology companies', d: 'Revenue recognition and investor reporting.' },
+      { icon: 'Building2', t: 'Family groups', d: 'Group audits and related-party transactions.' }
+    ]
+  },
+  faqs: [
+    { q: 'Who signs the audit report in Pakistan?', a: 'Audit reports in Pakistan are issued by Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice, and signed by a qualified chartered accountant.' },
+    { q: 'Can you audit our company in Qatar or the UAE?', a: 'Statutory audits in the Gulf are signed by auditors licensed locally. We support Gulf companies with internal audit, audit readiness, year-end schedules and liaison with their statutory auditor, which usually makes the audit faster and cheaper.' },
+    { q: 'How long does an audit take?', a: 'It depends on the size of the business and how ready the records are. For most small and mid-sized companies, fieldwork takes one to three weeks once the trial balance and schedules are ready. We agree a timetable at the start.' },
+    { q: 'How are audit fees set?', a: 'Fees are based on the size and complexity of the entity, the state of the records and the reporting deadline. We quote a fixed fee upfront after a short scoping call.' },
+    { q: 'What do you need from us to start?', a: 'A trial balance, the prior-year audited accounts, bank statements and confirmations, fixed-asset and inventory listings, and key contracts. We send a tailored document request list at planning.' }
+  ],
+  related: [
+    { k: 'Service', href: '/tax.html', t: 'Tax & Compliance', d: 'Returns, registrations and representation in Pakistan and the GCC.' },
+    { k: 'Service', href: '/accounting.html', t: 'Accounting & ERP', d: 'Clean books make for faster, cheaper audits.' },
+    { k: 'Software', href: '/erp.html#audit', t: 'UCG Audit', d: 'See the audit software we built for audit firms.' }
+  ],
+  cta: { title: 'Planning your <em class="gold">next audit?</em>', text: 'Tell us your year-end and reporting deadline, and we will send a scoped proposal with a fixed fee.' }
+};
+---
+<ServicePage p={p} />

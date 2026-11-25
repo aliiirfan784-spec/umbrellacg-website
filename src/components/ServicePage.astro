@@ -1,0 +1,278 @@
+---
+// Data-driven page used by the service, ESG, digital and other deep pages.
+import Base from '../layouts/Base.astro';
+import CTA from './CTA.astro';
+import Icon from './Icon.astro';
+import ErpCycler from './ErpCycler.astro';
+const { p } = Astro.props;
+const faqLd = p.faqs?.length ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) : null;
+---
+<Base title={p.title} description={p.description}>
+  {faqLd && <script type="application/ld+json" set:html={faqLd} slot="head" />}
+
+  <section class="page-hero sp-hero">
+    <div class="wrap sp-hero-grid">
+      <div class="sp-hero-copy">
+        <div class="crumbs"><a href="/">Home</a> › {p.parent && <><a href={p.parent.href}>{p.parent.t}</a> › </>}{p.crumb}</div>
+        <span class="eyebrow">{p.eyebrow}</span>
+        <h1 set:html={p.h1} />
+        <p class="lead">{p.lead}</p>
+        <div class="btns">
+          <a class="btn btn-primary" href={p.cta1?.href || '/contact.html'}>{p.cta1?.t || 'Book a free consultation'}</a>
+          {p.cta2 && <a class="btn btn-ghost" href={p.cta2.href}>{p.cta2.t}</a>}
+        </div>
+      </div>
+      {p.glance && (
+        <aside class="glance">
+          <div class="glance-head"><Icon name={p.glance.icon || 'Sparkles'} size={20} /> {p.glance.t}</div>
+          {p.glance.items.map((g, i) => (
+            <div class="glance-row" style={`--i:${i}`}>
+              <span class="gi"><Icon name={g.icon} size={20} /></span>
+              <div><b>{g.t}</b><span>{g.d}</span></div>
+            </div>
+          ))}
+        </aside>
+      )}
+    </div>
+  </section>
+
+  {p.strip && (
+    <div class="marquee"><div class="marquee-track">{[...p.strip, ...p.strip].map((t) => <span>{t}</span>)}</div></div>
+  )}
+
+  {p.intro && (
+    <section class="section">
+      <div class="wrap grid g2 intro">
+        <div>
+          <span class="eyebrow">{p.intro.eyebrow}</span>
+          <h2 set:html={p.intro.h} />
+        </div>
+        <div>
+          {p.intro.body.map((t) => <p class="lead-sm">{t}</p>)}
+          {p.intro.points && (
+            <ul class="checks">{p.intro.points.map((t) => <li><Icon name="BadgeCheck" size={20} /> <span>{t}</span></li>)}</ul>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.offerings && (
+    <section class="section alt" id="services">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">{p.offerings.eyebrow || 'What we do'}</span>
+          <h2 set:html={p.offerings.h} />
+          {p.offerings.lead && <p class="lead">{p.offerings.lead}</p>}
+        </div>
+        <div class="grid g3 offers">
+          {p.offerings.items.map((o) => (
+            <article class="card offer" id={o.id}>
+              <span class="oi"><Icon name={o.icon} size={26} /></span>
+              <h3>{o.t}</h3>
+              <p>{o.d}</p>
+              {o.b && <ul>{o.b.map((x) => <li>{x}</li>)}</ul>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.markets && (
+    <section class="section">
+      <div class="wrap">
+        <span class="eyebrow">{p.markets.eyebrow || 'By market'}</span>
+        <h2 set:html={p.markets.h} />
+        <div class="tabs" data-tabs>
+          <div class="tab-btns" role="tablist">
+            {p.markets.items.map((m, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={i}><span class="flag">{m.flag}</span>{m.t}</button>)}
+          </div>
+          {p.markets.items.map((m, i) => (
+            <div class="tab-panel card" role="tabpanel" data-panel={i} hidden={i !== 0}>
+              <div class="grid g2">
+                <div><h3>{m.h}</h3><p>{m.d}</p>{m.note && <p class="note"><Icon name="CalendarCheck" size={18} /> {m.note}</p>}</div>
+                <ul class="checks">{m.b.map((x) => <li><Icon name="BadgeCheck" size={20} /> <span>{x}</span></li>)}</ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.process && (
+    <section class="section dark">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">{p.process.eyebrow || 'How we work'}</span>
+          <h2 set:html={p.process.h} />
+          {p.process.lead && <p class="lead">{p.process.lead}</p>}
+        </div>
+        <ol class="timeline" data-timeline style={`--n:${p.process.steps.length}`}>
+          {p.process.steps.map((s, i) => (
+            <li class="step" style={`--i:${i}`}>
+              <span class="dotn">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {p.deliver && (
+    <section class="section">
+      <div class="wrap grid g2" style="align-items:center">
+        <div>
+          <span class="eyebrow">{p.deliver.eyebrow || 'What you get'}</span>
+          <h2 set:html={p.deliver.h} />
+          {p.deliver.lead && <p class="lead-sm">{p.deliver.lead}</p>}
+          <ul class="checks">{p.deliver.items.map((x) => <li><Icon name="BadgeCheck" size={20} /> <span>{x}</span></li>)}</ul>
+        </div>
+        <div class="reveal">
+          {p.deliver.visual === 'erp' ? <ErpCycler /> : (
+            <div class="why">
+              {p.deliver.why.map((w) => (
+                <div class="why-row"><span class="gi"><Icon name={w.icon} size={22} /></span><div><b>{w.t}</b><span>{w.d}</span></div></div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.sectors && (
+    <section class="section alt">
+      <div class="wrap">
+        <span class="eyebrow">{p.sectors.eyebrow || 'Who we work with'}</span>
+        <h2 set:html={p.sectors.h} />
+        <div class="grid g4 sectors">
+          {p.sectors.items.map((s) => <div class="card sector"><Icon name={s.icon} size={24} /><h3>{s.t}</h3><p>{s.d}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <slot />
+
+  {p.faqs && (
+    <section class="section">
+      <div class="wrap grid g2 faq-wrap">
+        <div>
+          <span class="eyebrow">FAQs</span>
+          <h2>Questions we <em class="gold">often hear</em></h2>
+          <p>Something else on your mind? <a href="/contact.html">Ask us directly</a> or message us on WhatsApp.</p>
+        </div>
+        <div class="faqs">
+          {p.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.related && (
+    <section class="section alt">
+      <div class="wrap">
+        <span class="eyebrow">Keep exploring</span>
+        <h2>Related services and reading</h2>
+        <div class="grid g3" style="margin-top:24px">
+          {p.related.map((r) => <a class="card rel" href={r.href}><span class="tag">{r.k}</span><h3>{r.t}</h3><p>{r.d}</p><span class="go">Read more →</span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.sources && (
+    <section class="srcs"><div class="wrap"><p><b>Sources:</b> {p.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.u} target="_blank" rel="noopener">{s.t}</a></>)}</p></div></section>
+  )}
+
+  <CTA title={p.cta?.title} text={p.cta?.text} />
+</Base>
+
+<script>
+  document.querySelectorAll('[data-tabs]').forEach((t) => {
+    const btns = [...t.querySelectorAll('[data-tab]')], panels = [...t.querySelectorAll('[data-panel]')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.tab));
+    }));
+  });
+  const tl = document.querySelector('[data-timeline]');
+  if (tl) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tl.classList.add('go'); o.disconnect(); } }, { threshold: 0.3 }).observe(tl);
+</script>
+
+<style>
+  .sp-hero { padding: 70px 0 80px; }
+  .sp-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .sp-hero-copy > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .sp-hero-copy > :nth-child(2) { animation-delay: .08s; } .sp-hero-copy > :nth-child(3) { animation-delay: .16s; } .sp-hero-copy > :nth-child(4) { animation-delay: .24s; } .sp-hero-copy > :nth-child(5) { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .glance { background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 20px; backdrop-filter: blur(6px); box-shadow: 0 30px 60px rgba(0,0,0,.3); }
+  .glance-head { display: flex; align-items: center; gap: 8px; color: var(--gold-l); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+  .glance-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px; border-radius: 12px; animation: slidein .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.35s + var(--i) * .12s); transition: background .3s; }
+  .glance-row:hover { background: rgba(255,255,255,.06); }
+  @keyframes slidein { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+  .gi { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(145deg, var(--gold), var(--orange)); color: #fff; }
+  .glance-row b { display: block; color: #fff; font-size: 15px; } .glance-row span { font-size: 14px; color: #b9c2d6; }
+  @media (max-width: 900px) { .sp-hero-grid { grid-template-columns: 1fr; } }
+
+  .lead-sm { font-size: 18px; }
+  .checks { list-style: none; padding: 0; margin: 16px 0 0; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+  .checks :global(.ico) { flex: none; color: var(--gold); margin-top: 2px; }
+
+  .offers { margin-top: 36px; }
+  .offer { display: flex; flex-direction: column; }
+  .oi { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: #f4efe4; color: var(--navy-3); margin-bottom: 16px; transition: transform .4s, background .4s, color .4s; }
+  .offer:hover .oi { transform: rotate(-8deg) scale(1.08); background: var(--navy); color: var(--gold-l); }
+  .offer ul { margin-top: auto; padding-top: 8px; font-size: 15px; color: var(--mute); }
+
+  .tabs { margin-top: 26px; }
+  .tab-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab-btns button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 18px; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: all .25s; }
+  .tab-btns button[aria-selected='true'] { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 10px 24px rgba(11,26,61,.25); }
+  .tab-panel { animation: rise .5s ease both; }
+  .note { display: flex; gap: 8px; align-items: flex-start; background: #fbf6ea; border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 8px; font-size: 15px; }
+  .note :global(.ico) { flex: none; color: var(--gold); margin-top: 3px; }
+
+  .timeline { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 20px; position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: rgba(255,255,255,.15); }
+  .timeline::after { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--orange)); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.8s cubic-bezier(.6,0,.2,1); }
+  .timeline.go::after { transform: scaleX(1); }
+  .step { position: relative; opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; transition-delay: calc(var(--i) * .3s); }
+  .timeline.go .step { opacity: 1; transform: none; }
+  .dotn { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); border: 2px solid var(--gold); color: var(--gold-l); font-weight: 700; margin-bottom: 14px; }
+  .step h3 { font-size: 18px; } .step p { font-size: 15px; color: #c2c9da; }
+  @media (max-width: 900px) {
+    .timeline { grid-template-columns: 1fr; gap: 6px; }
+    .timeline::before, .timeline::after { top: 0; bottom: 0; left: 22px; right: auto; width: 2px; height: auto; }
+    .timeline::after { transform: scaleY(0); transform-origin: 50% 0; } .timeline.go::after { transform: scaleY(1); }
+    .step { padding-left: 64px; } .dotn { position: absolute; left: 0; top: 0; }
+  }
+
+  .why { display: grid; gap: 14px; }
+  .why-row { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); transition: transform .3s; }
+  .why-row:hover { transform: translateX(6px); }
+  .why-row b { display: block; color: var(--ink); } .why-row span { font-size: 15px; }
+
+  .sectors { margin-top: 26px; }
+  .sector :global(.ico) { color: var(--gold); margin-bottom: 10px; }
+  .sector h3 { font-size: 17px; } .sector p { font-size: 15px; margin: 0; }
+
+  .faq-wrap { align-items: start; }
+  .faqs details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .faqs summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; font-weight: 700; color: var(--ink); position: relative; font-size: 17px; }
+  .faqs summary::-webkit-details-marker { display: none; }
+  .faqs summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font-size: 24px; color: var(--gold); transition: transform .3s; }
+  .faqs details[open] summary::after { transform: rotate(45deg); }
+  .faqs details p { margin: 0 0 16px; animation: rise .4s ease both; }
+
+  .rel { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+  .rel .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .rel h3 { margin-top: 8px; } .rel .go { margin-top: auto; font-weight: 700; color: var(--navy-3); }
+  .srcs { padding: 18px 0; background: #fff; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+  .srcs a { color: var(--mute); }
+</style>

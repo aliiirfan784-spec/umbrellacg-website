@@ -1,25 +1,52 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CTA from '../components/CTA.astro';
-const list = [
-  ['Manufacturing', 'Cost accounting, inventory, factory audits, ERP, sales tax and ESG reporting.'],
-  ['Education & Training', 'Audits, fee-structure advice, regulatory compliance and financial management for schools, universities and training institutes.'],
-  ['Engineering & Construction', 'Project accounting, contract revenue recognition, contractor withholding tax and bid financials.'],
-  ['NGOs & Development', 'Donor-compliant audits, fund and grant accounting, and USAID, UN and EU reporting.'],
-  ['Trading & Distribution', 'Inventory valuation, import tax planning, withholding tax and working capital.'],
-  ['Healthcare', 'Financial reporting, DRAP compliance, medical services tax and clinical ERP.'],
-  ['Information Technology', 'IT export exemptions, startup structuring, software sales tax and investor documentation.'],
-  ['Travel & Tourism', 'Travel agent accounting, IATA compliance, hotel tax and Hajj and Umrah operators.'],
-  ['Real Estate', 'Developer accounting, property taxes and withholding, and feasibility studies.'],
-  ['Professional Services', 'Practice management, partner accounting and services tax for law firms and consultancies.'],
-  ['Retail & FMCG', 'POS integration, retail sales tax, inventory control and franchise accounting.']
-];
+import ServicePage from '../components/ServicePage.astro';
+const p = {
+  title: 'Industries',
+  description: 'Audit, tax, accounting and ERP expertise across manufacturing, education, construction, NGOs, trading, healthcare, IT, travel, real estate, professional services and retail.',
+  crumb: 'Industries',
+  eyebrow: 'Industries',
+  h1: 'Sector knowledge that <em class="shine">saves you time.</em>',
+  lead: 'Every industry has its own accounting quirks, tax rules and reporting expectations. We have worked across eleven of them, so we already know the questions to ask.',
+  cta1: { href: '/contact.html', t: 'Talk to a sector specialist' }, cta2: { href: '#services', t: 'Browse industries' },
+  glance: { t: 'What sector experience means', icon: 'Briefcase', items: [
+    { icon: 'Clock', t: 'Faster onboarding', d: 'Less time explaining how your business works.' },
+    { icon: 'Receipt', t: 'Sector tax rules', d: 'Exemptions, withholding and special regimes.' },
+    { icon: 'LineChart', t: 'Relevant KPIs', d: 'The numbers your industry is judged on.' },
+    { icon: 'Server', t: 'ERP that fits', d: 'Workflows set up for your sector.' }
+  ] },
+  offerings: {
+    eyebrow: '11 industries',
+    h: 'Where we <em class="gold">add the most value</em>',
+    items: [
+      { icon: 'Factory', t: 'Manufacturing', d: 'Cost accounting, inventory and factory audits.', b: ['Product costing and margins', 'Sales tax and input adjustments', 'ERP with manufacturing orders', 'ESG data for export buyers'] },
+      { icon: 'GraduationCap', t: 'Education & Training', d: 'Schools, colleges, universities and training institutes.', b: ['Fee income and scholarship accounting', 'Audits for boards and regulators', 'Budgeting and fee structures', 'Governance frameworks'] },
+      { icon: 'HardHat', t: 'Engineering & Construction', d: 'Contractors, developers and engineering firms.', b: ['Contract revenue under IFRS 15', 'Contractor withholding tax', 'Project costing and progress billing', 'Bid and tender financials'] },
+      { icon: 'HeartHandshake', t: 'NGOs & Development', d: 'Not-for-profits, trusts and donor-funded projects.', b: ['Donor-compliant audits', 'Fund and grant accounting', 'Section 42 company compliance', 'Donor financial reports'] },
+      { icon: 'Truck', t: 'Trading & Distribution', d: 'Importers, wholesalers and distributors.', b: ['Inventory valuation', 'Import duties and taxes', 'Withholding on supplies', 'Working capital management'] },
+      { icon: 'Stethoscope', t: 'Healthcare', d: 'Hospitals, clinics, labs and pharmacies.', b: ['Patient revenue and receivables', 'Regulatory and licensing compliance', 'Doctor fee arrangements', 'Clinical and inventory ERP'] },
+      { icon: 'Cpu', t: 'Information Technology', d: 'Software houses, IT services and startups.', b: ['IT export tax regimes', 'Startup structuring', 'Revenue recognition for SaaS', 'Investor reporting'] },
+      { icon: 'Plane', t: 'Travel & Tourism', d: 'Travel agencies, tour operators and hotels.', b: ['Travel agent accounting', 'IATA settlement reconciliations', 'Hajj and Umrah operator compliance', 'Hotel tax'] },
+      { icon: 'Home', t: 'Real Estate', d: 'Developers, builders and property investors.', b: ['Developer accounting', 'Property taxes and withholding', 'Feasibility studies', 'Joint venture structures'] },
+      { icon: 'Briefcase', t: 'Professional Services', d: 'Law firms, consultancies and agencies.', b: ['Practice and time management', 'Partner accounting', 'Sales tax on services', 'Profitability by client'] },
+      { icon: 'ShoppingBag', t: 'Retail & FMCG', d: 'Retailers, franchises and consumer brands.', b: ['POS integration', 'Retail sales tax', 'Franchise royalties', 'Stock control and shrinkage'] }
+    ]
+  },
+  deliver: {
+    h: 'Don’t see <em class="gold">your sector?</em>',
+    lead: 'Our approach works for any business: understand how it makes money, map where the risks are, then design the accounting, tax and controls around that.',
+    items: ['A free first conversation about your sector', 'Relevant examples from similar businesses, kept confidential', 'A clear proposal with scope and fees'],
+    why: [
+      { icon: 'Search', t: 'We learn fast', d: 'A structured discovery covers your revenue model, risks and regulators.' },
+      { icon: 'Layers', t: 'We connect the dots', d: 'Audit, tax and ERP views combined for your sector.' },
+      { icon: 'Globe', t: 'Two markets', d: 'Sector rules in Pakistan and the Gulf.' }
+    ]
+  },
+  related: [
+    { k: 'Service', href: '/audit.html', t: 'Audit & Assurance', d: 'Sector-aware audits from an ICAP Approved Practice.' },
+    { k: 'Service', href: '/tax.html', t: 'Tax & Compliance', d: 'Sector tax regimes in Pakistan and the GCC.' },
+    { k: 'Software', href: '/erp.html', t: 'Umbrella ERP', d: 'Configured for how your sector works.' }
+  ],
+  cta: { title: 'Let’s talk about <em class="gold">your industry</em>', text: 'Book a free 30-minute consultation with someone who knows your sector.' }
+};
 ---
-<Base title="Industries" description="Sector experience across manufacturing, construction, NGOs, trading, healthcare, IT, real estate and more.">
-  <PageHero crumb="Industries" title='Sector knowledge that <em class="gold">saves you time.</em>' lead="We work with businesses across 11 industries, and beyond them too. If your sector isn't listed, ask us." />
-  <section class="section">
-    <div class="wrap grid g3">{list.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
-  </section>
-  <CTA />
-</Base>
+<ServicePage p={p} />

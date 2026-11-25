@@ -4,7 +4,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Reveal: tag common blocks, stagger siblings inside grids.
 const sel = '.section h2, .section .lead, .section .eyebrow, .card, .shot, .pill, .stat, .reveal, .page-hero h1, .page-hero .lead';
 document.querySelectorAll(sel).forEach((el) => {
-  if (el.closest('.hero')) return;
+  if (el.closest('.hero, .sp-hero, [data-panel], .timeline')) return;
   el.classList.add('rv');
   const parent = el.parentElement;
   if (parent && parent.classList.contains('grid')) el.style.setProperty('--d', `${[...parent.children].indexOf(el) * 90}ms`);

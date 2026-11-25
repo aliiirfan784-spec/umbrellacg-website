@@ -1,64 +1,94 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CTA from '../components/CTA.astro';
+import ServicePage from '../components/ServicePage.astro';
 const auditShots = [
   ['audit-us-1', 'Engagements on a board, from planning to partner review'],
   ['audit-us-2', 'Trial balance with manager review and partner approval recorded'],
   ['audit-us-3', 'Risk register with inherent, control and detection risk'],
   ['audit-us-4', 'Engagement quality reviews before the report goes out']
 ];
-const modules = [
-  ['UCG Audit', 'Engagements, trial balance sign-off, risk assessment, audit programs, working papers, EQCR, a client portal and a seven-year archive.'],
-  ['E-invoicing', 'E-invoicing for GCC requirements, built into invoicing and VAT reporting.'],
-  ['HR & payroll', 'Employees, attendance, leave and payroll, including WPS for Gulf companies.'],
-  ['Compliance tracker', 'Filing deadlines, licences and regulatory tasks, tracked with owners and reminders.'],
-  ['Franchise management', 'Franchisees, royalties and performance across locations.'],
-  ['Projects & construction', 'Project costing, progress billing and subcontractors for contractors.']
-];
+const p = {
+  title: 'Umbrella ERP and UCG Audit',
+  description: 'Umbrella ERP: Odoo-based ERP with in-house modules built by chartered accountants, including UCG Audit, GCC e-invoicing, HR and payroll, compliance tracking, franchise and project management.',
+  crumb: 'Umbrella ERP',
+  eyebrow: 'Umbrella ERP',
+  h1: 'One system for your whole business, <em class="shine">built by accountants.</em>',
+  lead: 'Umbrella ERP is Odoo with every standard module set up properly, plus modules we built ourselves for audit firms, GCC compliance and growing businesses. Implemented, trained and supported by the people who will also read your numbers.',
+  cta1: { href: '/contact.html', t: 'Book a walkthrough' }, cta2: { href: '#audit', t: 'Watch UCG Audit' },
+  glance: { t: 'In one system', icon: 'Layers', items: [
+    { icon: 'Calculator', t: 'Accounting and finance', d: 'Ledgers, banks, budgets and reports.' },
+    { icon: 'Truck', t: 'Operations', d: 'Sales, purchasing, inventory and manufacturing.' },
+    { icon: 'Users', t: 'People', d: 'HR, attendance, leave and payroll with WPS.' },
+    { icon: 'ShieldCheck', t: 'Compliance', d: 'E-invoicing, filing calendars and audit trails.' }
+  ] },
+  strip: ['Odoo', 'Accounting', 'Inventory', 'Sales', 'Purchasing', 'Manufacturing', 'CRM', 'Projects', 'HR & payroll', 'E-invoicing', 'UCG Audit'],
+  intro: {
+    eyebrow: 'Why Umbrella ERP',
+    h: 'Most ERP projects fail on the accounting. <em class="gold">Ours start there.</em>',
+    body: [
+      'An ERP is only as good as the chart of accounts, approval rules and reports behind it. Many implementations are led by developers who have never closed a month or faced an auditor.',
+      'We are chartered accountants first. We design the finance side properly, configure Odoo around how your business actually runs, and add our own modules where standard software falls short.'
+    ],
+    points: ['Implemented by accountants, not just developers', 'Our own modules for audit, compliance and GCC needs', 'Training and support after go-live']
+  },
+  offerings: {
+    eyebrow: 'Our own modules',
+    h: 'Odoo, plus the modules <em class="gold">accountants actually need</em>',
+    lead: 'Accounting, inventory, sales, purchasing, CRM and projects come from Odoo. On top, we add modules we built ourselves:',
+    items: [
+      { icon: 'ShieldCheck', t: 'UCG Audit', d: 'Audit engagement management for audit and CPA firms.', b: ['Engagement board and planning', 'Trial balance sign-off and risk register', 'Working papers, EQCR and client portal', 'Seven-year file archive'] },
+      { icon: 'Receipt', t: 'E-invoicing', d: 'E-invoicing for GCC requirements, built into invoicing and VAT reporting.', b: ['Structured e-invoices', 'Tax authority integration', 'VAT reports'] },
+      { icon: 'Users', t: 'HR and payroll', d: 'Employees, attendance, leave and payroll.', b: ['Payroll rules by country', 'WPS files for Gulf banks', 'Gratuity and leave accruals'] },
+      { icon: 'CalendarCheck', t: 'Compliance tracker', d: 'Filing deadlines, licences and regulatory tasks.', b: ['Owners and reminders', 'Evidence of filing', 'Dashboard of what is due'] },
+      { icon: 'Network', t: 'Franchise management', d: 'Franchisees, royalties and performance across locations.', b: ['Royalty calculations', 'Franchisee reporting', 'Location dashboards'] },
+      { icon: 'HardHat', t: 'Projects and construction', d: 'Project costing and billing for contractors.', b: ['Budgets versus actuals', 'Progress billing', 'Subcontractor management'] }
+    ]
+  },
+  process: {
+    h: 'Go-live in <em class="shine">clear stages</em>',
+    steps: [
+      { t: 'Discovery', d: 'We map how your business runs: accounts, approvals and reports.' },
+      { t: 'Design', d: 'Chart of accounts, workflows and access designed with you.' },
+      { t: 'Configure and migrate', d: 'Setup, opening balances and data migration, checked by accountants.' },
+      { t: 'Train', d: 'Hands-on training for every user group.' },
+      { t: 'Support', d: 'Post go-live support and continuous improvement.' }
+    ]
+  },
+  faqs: [
+    { q: 'Is Umbrella ERP the same as Odoo?', a: 'It is built on Odoo. You get the standard Odoo applications, configured by us, plus our own modules for audit, e-invoicing, HR, compliance, franchise and project management.' },
+    { q: 'Can UCG Audit be used by other audit firms?', a: 'Yes. UCG Audit is designed for audit and CPA firms of any size. Book a walkthrough to see it with sample data.' },
+    { q: 'How long does an implementation take?', a: 'A focused finance and inventory rollout for a small or mid-sized business usually takes 6 to 12 weeks. Larger, multi-company projects are planned in phases.' },
+    { q: 'Can you move our data from our current system?', a: 'Yes. We migrate customers, suppliers, products, opening balances and, where needed, historical transactions, and reconcile everything before go-live.' }
+  ],
+  related: [
+    { k: 'Service', href: '/accounting.html', t: 'Accounting & ERP services', d: 'Bookkeeping and close, run on Umbrella ERP.' },
+    { k: 'Service', href: '/audit.html', t: 'Audit & Assurance', d: 'The audit practice that uses UCG Audit every day.' },
+    { k: 'Service', href: '/tax.html', t: 'Tax & e-invoicing', d: 'ZATCA and UAE e-invoicing requirements.' }
+  ],
+  cta: { title: 'See Umbrella ERP with <em class="gold">your own data</em>', text: 'Book a 45-minute walkthrough, set up around how your business or audit firm already works.' }
+};
 ---
-<Base title="Umbrella ERP and UCG Audit" description="Umbrella ERP: Odoo-based ERP with in-house modules built by chartered accountants, including UCG Audit for audit firms.">
-  <PageHero crumb="Umbrella ERP" title='Umbrella ERP, <em class="gold">built by accountants.</em>' lead="Every standard Odoo module, set up properly, plus modules we built ourselves for audit firms, GCC compliance and growing businesses.">
-    <div class="btns"><a class="btn btn-primary" href="/contact.html">Book a walkthrough</a><a class="btn btn-ghost" href="#audit">See UCG Audit</a></div>
-  </PageHero>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">What's inside</span>
-      <h2>Odoo, plus the modules accountants actually need</h2>
-      <p class="lead">Accounting, inventory, sales, purchasing, CRM and projects come from Odoo. On top, we add our own modules:</p>
-      <div class="grid g3" style="margin-top:24px">{modules.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
-    </div>
-  </section>
-
+<ServicePage p={p}>
   <section id="audit" class="section dark">
     <div class="wrap">
       <span class="eyebrow">UCG Audit</span>
-      <h2>Run every audit engagement from one system</h2>
-      <p class="lead">Most audit files still live across spreadsheets, shared drives and email. UCG Audit keeps the whole engagement in one place.</p>
+      <h2>Run every audit engagement <em class="shine">from one system</em></h2>
+      <p class="lead">Most audit files still live across spreadsheets, shared drives and email. UCG Audit keeps the whole engagement in one place, from acceptance to archive.</p>
       <div class="grid g2" style="margin-top:28px">
-        <figure><video src="/videos/ucg-audit-tour-us.mp4" poster="/images/erp/audit-video-poster.jpg" controls playsinline preload="none"></video><figcaption>Tour for CPA and audit firms (52 seconds)</figcaption></figure>
-        <figure><video src="/videos/ucg-audit-tour-gcc.mp4" poster="/images/erp/audit-video-poster.jpg" controls playsinline preload="none"></video><figcaption>Tour for audit firms in Qatar and the GCC (55 seconds)</figcaption></figure>
+        <figure class="vid"><video src="/videos/ucg-audit-tour-us.mp4" poster="/images/erp/audit-video-poster.jpg" controls playsinline preload="none"></video><figcaption>Tour for CPA and audit firms (52 seconds)</figcaption></figure>
+        <figure class="vid"><video src="/videos/ucg-audit-tour-gcc.mp4" poster="/images/erp/audit-video-poster.jpg" controls playsinline preload="none"></video><figcaption>Tour for audit firms in Qatar and the GCC (55 seconds)</figcaption></figure>
       </div>
-      <div class="grid g2" style="margin-top:28px">
-        {auditShots.map(([f, c]) => <figure><img src={`/images/erp/${f}.webp`} alt={`UCG Audit: ${c} (sample data)`} loading="lazy" /><figcaption>{c}</figcaption></figure>)}
+      <div class="grid g2 shots" style="margin-top:28px">
+        {auditShots.map(([f, c]) => <figure class="shot-z"><div><img src={`/images/erp/${f}.webp`} alt={`UCG Audit: ${c} (sample data)`} loading="lazy" /></div><figcaption>{c}</figcaption></figure>)}
       </div>
       <p style="margin-top:18px;font-size:14px;color:#a9b3c9">All screens are shown with sample data.</p>
     </div>
   </section>
-
-  <section class="section">
-    <div class="wrap grid g3">
-      <div class="card"><div class="num">01</div><h3>Discovery</h3><p>We map how your business actually runs: chart of accounts, approvals and reports.</p></div>
-      <div class="card"><div class="num">02</div><h3>Setup and migration</h3><p>Configuration, opening balances and data migration, checked by accountants.</p></div>
-      <div class="card"><div class="num">03</div><h3>Training and support</h3><p>Hands-on training for your team and support after go-live.</p></div>
-    </div>
-  </section>
-  <CTA title='See Umbrella ERP with <em class="gold">your own data</em>' text="Book a 45-minute walkthrough, set up around how your business or audit firm already works." />
-</Base>
+</ServicePage>
 <style>
   figure { margin: 0; }
-  figure video, figure img { width: 100%; border-radius: 14px; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
-  figure video { aspect-ratio: 16/9; }
+  .vid video { width: 100%; border-radius: 14px; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,.35); aspect-ratio: 16/9; }
+  .shot-z div { overflow: hidden; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  .shot-z img { width: 100%; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .shot-z:hover img { transform: scale(1.08); }
   figcaption { font-size: 14px; color: #c2c9da; margin-top: 8px; }
 </style>

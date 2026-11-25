@@ -26,6 +26,7 @@ const path = Astro.url.pathname;
     areaServed: ['PK', 'QA', 'AE', 'SA', 'US'],
     address: [{ '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' }, { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' }]
   })} />
+  <slot name="head" />
   <!-- Analytics: paste the Google Analytics 4 and LinkedIn Insight Tag snippets here when ready. -->
 </head>
 <body>
@@ -54,10 +55,10 @@ const path = Astro.url.pathname;
       </div>
       <div>
         <h4>Services</h4>
-        <a href="/services.html#audit">Audit &amp; Assurance</a>
-        <a href="/services.html#tax">Taxation</a>
-        <a href="/services.html#advisory">Business Advisory</a>
-        <a href="/services.html#accounting">Accounting &amp; ERP</a>
+        <a href="/audit.html">Audit &amp; Assurance</a>
+        <a href="/tax.html">Taxation</a>
+        <a href="/advisory.html">Business Advisory</a>
+        <a href="/accounting.html">Accounting &amp; ERP</a>
         <a href="/us-cpa-firms.html">For US CPA firms</a>
         <a href="/erp.html">Umbrella ERP &amp; UCG Audit</a>
         <a href="/esg.html">ESG &amp; Sustainability</a>
