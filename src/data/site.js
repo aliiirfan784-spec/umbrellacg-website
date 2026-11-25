@@ -13,7 +13,7 @@ export const site = {
     {
       country: 'Pakistan',
       entity: 'Ali Irfan & Co. Chartered Accountants (ICAP Approved Practice)',
-      city: 'Faisalabad, Punjab',
+      city: 'Islamabad, Pakistan',
       phones: ['+92 304 0353533', '+92 307 4864636']
     },
     {
