@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const markets = [...new Set(posts.map((p) => p.data.market))];
+---
+<Base title="Insights" description="Tax updates and practical guidance for businesses in the UAE, Qatar, the GCC and the United States.">
+  <PageHero crumb="Insights" title='Insights &amp; <em class="gold">resources.</em>' lead="Regulatory updates and practical guidance written by our chartered accountants." />
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter by market">
+        <button class="on" data-m="all">All</button>
+        {markets.map((m) => <button data-m={m}>{m}</button>)}
+      </div>
+      <div class="grid g3" style="margin-top:20px">
+        {posts.map((p) => (
+          <a class="card post" data-m={p.data.market} href={`/insights/${p.id}.html`}>
+            <span class="tag">{p.data.market} · {p.data.category}</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            <span class="date">{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA title="Have a question about your situation?" text="Book a free consultation with one of our chartered accountants." />
+</Base>
+<style>
+  .filters button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; margin: 0 6px 6px 0; font: inherit; cursor: pointer; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .post { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+  .post .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .post h3 { margin-top: 8px; }
+  .post .date { margin-top: auto; font-size: 13px; color: var(--mute); }
+</style>
+<script>
+  const bs = document.querySelectorAll('.filters button');
+  bs.forEach((b) => b.addEventListener('click', () => {
+    bs.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.post').forEach((p) => { p.style.display = b.dataset.m === 'all' || p.dataset.m === b.dataset.m ? '' : 'none'; });
+  }));
+</script>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+const services = [
+  { id: 'audit', n: '01', t: 'Audit & Assurance', d: 'Audits that give boards, donors, lenders and investors confidence, delivered through Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice, to ISA and IFRS.', items: ['Financial statement audit', 'Internal audit and risk advisory', 'NGO and donor audit', 'Agreed-upon procedures', 'Compliance and ISO assurance reviews'] },
+  { id: 'tax', n: '02', t: 'Taxation & Regulatory Compliance', d: 'Registration, monthly filings, audit representation and planning, so you can focus on running the business.', items: ['Corporate income tax', 'Sales tax and VAT', 'Withholding tax management', 'FBR registration and e-filing', 'SECP and corporate compliance', 'GCC corporate tax, VAT and Pillar Two'] },
+  { id: 'advisory', n: '03', t: 'Business Advisory & Consulting', d: 'Practical advice from company formation to transactions and restructuring.', items: ['Company registration and setup', 'Feasibility studies and business plans', 'Outsourced CFO services', 'Due diligence and transaction support', 'Restructuring'] },
+  { id: 'accounting', n: '04', t: 'Accounting & ERP Solutions', d: 'Systems, processes and reporting, from monthly bookkeeping to a full ERP rollout.', items: ['Bookkeeping and month-end close', 'Payroll and WPS', 'Financial reporting and MIS', 'Accounting clean-up', 'Umbrella ERP on Odoo, QuickBooks and Xero'] },
+  { id: 'travel', n: '05', t: 'Travels & Tours', d: 'An IATA-accredited travel division with a Pakistan–Qatar presence for Gulf business travel.', items: ['Corporate travel management', 'Hajj and Umrah packages', 'International tour packages', 'Visa and immigration support'] }
+];
+---
+<Base title="Services" description="Audit, taxation, business advisory, accounting and ERP, and travel services from Umbrella Consulting Group.">
+  <PageHero crumb="Services" title='Everything your business needs, <em class="gold">under one roof.</em>' lead="Five integrated service pillars, from audit and tax to ERP systems and corporate travel." />
+  {services.map((s, i) => (
+    <section id={s.id} class={`section ${i % 2 ? 'alt' : ''}`}>
+      <div class="wrap grid g2" style="align-items:start">
+        <div><div class="num" style="font-family:var(--serif);color:var(--gold);font-weight:700">{s.n}</div><h2>{s.t}</h2><p class="lead">{s.d}</p></div>
+        <div class="card"><ul>{s.items.map((it) => <li>{it}</li>)}</ul></div>
+      </div>
+    </section>
+  ))}
+  <section class="section dark">
+    <div class="wrap grid g2">
+      <div class="card"><h3>For US CPA firms</h3><p>Back-office bookkeeping, payroll, return prep and workpapers, under your review.</p><a class="more" style="color:var(--gold-l)" href="/us-cpa-firms.html">Learn more →</a></div>
+      <div class="card"><h3>ESG and Digital &amp; FinTech</h3><p>Sustainability reporting and assurance, process intelligence, analytics and FinTech advisory.</p><a class="more" style="color:var(--gold-l)" href="/esg.html">ESG →</a> &nbsp;<a class="more" style="color:var(--gold-l)" href="/digital.html">Digital →</a></div>
+    </div>
+  </section>
+  <CTA title="Not sure which service you need?" text="Book a free 30-minute consultation and we will point you to the right team." />
+</Base>

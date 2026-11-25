@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site.js';
+const { title, description = 'Audit, tax, accounting, ERP and advisory for businesses in Pakistan, Qatar and the GCC, and back-office support for US CPA firms.', image = '/images/erp/audit-video-poster.jpg' } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/images/ucg-logo.png" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name,
+    url: 'https://umbrellacg.com', email: site.email, telephone: site.phones.qa,
+    areaServed: ['PK', 'QA', 'AE', 'SA', 'US'],
+    address: [{ '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' }, { '@type': 'PostalAddress', addressLocality: 'Faisalabad', addressCountry: 'PK' }]
+  })} />
+  <!-- Analytics: paste the Google Analytics 4 and LinkedIn Insight Tag snippets here when ready. -->
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="brand" href="/">
+        <img src="/images/ucg-logo.png" alt="" width="40" height="40" />
+        <span><b>Umbrella Consulting Group</b><small>{site.tagline}</small></span>
+      </a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav id="nav" class="nav">
+        {site.nav.map((n) => <a href={n.href} class={path === n.href ? 'on' : ''}>{n.label}</a>)}
+        <a class="btn btn-primary nav-cta" href="/contact.html">Book a consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="ftr">
+    <div class="wrap ftr-grid">
+      <div>
+        <a class="brand light" href="/"><img src="/images/ucg-logo.png" alt="" width="40" height="40" /><span><b>Umbrella Consulting Group</b><small>{site.tagline}</small></span></a>
+        <p>Audit, tax, accounting, ERP, ESG and advisory across Pakistan, Qatar and the GCC, plus back-office delivery for US CPA firms.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="/services.html#audit">Audit &amp; Assurance</a>
+        <a href="/services.html#tax">Taxation</a>
+        <a href="/services.html#advisory">Business Advisory</a>
+        <a href="/services.html#accounting">Accounting &amp; ERP</a>
+        <a href="/us-cpa-firms.html">For US CPA firms</a>
+        <a href="/erp.html">Umbrella ERP &amp; UCG Audit</a>
+        <a href="/esg.html">ESG &amp; Sustainability</a>
+        <a href="/digital.html">Digital &amp; FinTech</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/about.html">About UCG</a>
+        <a href="/industries.html">Industries</a>
+        <a href="/insights.html">Insights</a>
+        <a href="/free-check.html">Free tax check</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phones.qa.replace(/\s/g, '')}`}>Qatar {site.phones.qa}</a>
+        {site.phones.pk.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`}>Pakistan {p}</a>)}
+        <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="wrap ftr-legal">
+      <p>© {new Date().getFullYear()} Umbrella Consulting Group. Audit and assurance in Pakistan are delivered by Ali Irfan &amp; Co. Chartered Accountants, an ICAP Approved Practice. Services in Qatar are delivered by Umbrella for Business Consultancy W.L.L., Doha (C.R. 251248).</p>
+    </div>
+  </footer>
+
+  <a class="wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+  </a>
+
+  <style is:global>
+    .hdr { position: sticky; top: 0; z-index: 50; background: rgba(11,26,61,.96); backdrop-filter: blur(8px); }
+    .hdr-in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { border-radius: 8px; background: #fff; }
+    .brand span { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand b { font-family: var(--serif); font-size: 20px; }
+    .brand small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-l); }
+    .nav { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+    .nav a { color: #d9deea; text-decoration: none; font-size: 15px; font-weight: 500; }
+    .nav a.on, .nav a:hover { color: var(--gold-l); }
+    .nav .nav-cta { color: #fff; padding: 10px 16px; }
+    .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; }
+    @media (max-width: 1240px) {
+      .menu-btn { display: block; }
+      .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy); flex-direction: column; align-items: stretch; padding: 12px 20px 20px; gap: 4px; }
+      .nav.open { display: flex; }
+      .nav a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .nav .nav-cta { margin-top: 10px; justify-content: center; border: 0; }
+    }
+    .ftr { background: #081430; color: #a9b3c9; padding: 64px 0 24px; font-size: 15px; }
+    .ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+    .ftr h4 { color: #fff; margin: 0 0 12px; font-size: 15px; }
+    .ftr a { display: block; color: #a9b3c9; text-decoration: none; margin: 6px 0; }
+    .ftr a:hover { color: var(--gold-l); }
+    .ftr .brand { margin-bottom: 14px; }
+    .ftr-legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 18px; font-size: 13px; }
+    @media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .ftr-grid { grid-template-columns: 1fr; } }
+    .wa { position: fixed; right: 18px; bottom: 18px; width: 54px; height: 54px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 60; }
+  </style>
+  <script>
+    const b = document.querySelector('.menu-btn'); const n = document.getElementById('nav');
+    b?.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+  </script>
+</body>
+</html>

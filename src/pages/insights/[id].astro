@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((p) => ({ params: { id: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> › <a href="/insights.html">Insights</a> › {post.data.market}</div>
+      <h1 style="font-size:clamp(32px,5vw,52px)">{post.data.title}</h1>
+      <p class="lead">{post.data.summary}</p>
+      <p style="font-size:14px;color:#a9b3c9">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · {post.data.category}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <Content />
+      {post.data.sources && (
+        <div class="sources"><h3>Sources</h3><ul>{post.data.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul></div>
+      )}
+      <p style="margin-top:28px"><a href="/insights.html">← All insights</a></p>
+    </div>
+  </section>
+  <CTA title="Want us to look at your situation?" />
+</Base>
+<style>.sources { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }</style>

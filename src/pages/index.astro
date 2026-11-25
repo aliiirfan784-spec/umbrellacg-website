@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const pillars = [
+  { id: 'audit', n: '01', t: 'Audit & Assurance', d: 'Statutory, internal and donor audits to IFRS and ISA, through our ICAP Approved Practice.' },
+  { id: 'tax', n: '02', t: 'Tax & Compliance', d: 'Corporate tax, VAT, sales tax and withholding in Pakistan and the GCC, from registration to returns.' },
+  { id: 'advisory', n: '03', t: 'Business Advisory', d: 'Company setup, feasibility studies, outsourced CFO, due diligence and restructuring.' },
+  { id: 'accounting', n: '04', t: 'Accounting & ERP', d: 'Bookkeeping, payroll, month-end close and Umbrella ERP, built on Odoo.' },
+  { id: 'travel', n: '05', t: 'Travels & Tours', d: 'IATA-accredited corporate travel, Hajj and Umrah packages and visa support.' }
+];
+const industries = ['Manufacturing', 'Education & Training', 'Engineering & Construction', 'NGOs & Development', 'Trading & Distribution', 'Healthcare', 'Information Technology', 'Travel & Tourism', 'Real Estate', 'Professional Services', 'Retail & FMCG'];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Pakistan · Qatar · GCC · United States</span>
+        <h1>Audit, tax, accounting and ERP, <em class="gold">under one umbrella.</em></h1>
+        <p class="lead">Chartered accountants serving growing businesses in Pakistan and the Gulf, and working as the back office for CPA firms in the United States.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/contact.html">Book a free consultation</a>
+          <a class="btn btn-ghost" href="/services.html">Explore our services</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>10+</b><span>Seasoned professionals</span></div>
+          <div class="stat"><b>5</b><span>Service pillars</span></div>
+          <div class="stat"><b>11+</b><span>Industries served</span></div>
+          <div class="stat"><b>2</b><span>Offices: Pakistan and Qatar</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <video src="/videos/ucg-audit-tour-us.mp4" poster="/images/erp/audit-video-poster.jpg" controls muted playsinline preload="none"></video>
+        <p>A quick tour of UCG Audit, our audit module in Umbrella ERP. Shown with sample data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Who we are</span>
+      <div class="grid g2" style="align-items:start">
+        <h2>One firm for the work most businesses spread across <em class="gold">four advisers.</em></h2>
+        <div>
+          <p class="lead">Umbrella Consulting Group brings audit, tax, accounting, ERP and advisory together, so you deal with one team, one relationship and one invoice.</p>
+          <p>Audit and assurance in Pakistan are delivered through Ali Irfan &amp; Co. Chartered Accountants, an ICAP Approved Practice. In Qatar we operate as Umbrella for Business Consultancy W.L.L. in Doha. Work is led by qualified chartered accountants and follows IFRS, IAS, ISA and ISO standards.</p>
+          <a class="btn btn-outline" href="/about.html">Our story and team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">What we do</span>
+      <h2>Five service pillars</h2>
+      <div class="grid g3" style="margin-top:28px">
+        {pillars.map((p) => (
+          <div class="card"><div class="num">{p.n}</div><h3>{p.t}</h3><p>{p.d}</p><a class="more" href={`/services.html#${p.id}`}>Learn more →</a></div>
+        ))}
+        <div class="card" style="background:var(--navy);color:#d9deea;border:0">
+          <div class="num">NEW</div><h3 style="color:#fff">ESG and Digital &amp; FinTech</h3>
+          <p>Sustainability reporting to GRI and IFRS S1/S2, process intelligence, data analytics and FinTech advisory.</p>
+          <a class="more" style="color:var(--gold-l)" href="/esg.html">ESG →</a> &nbsp; <a class="more" style="color:var(--gold-l)" href="/digital.html">Digital →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <span class="eyebrow">For US CPA firms</span>
+        <h2>Your back office for tax season</h2>
+        <p class="lead">Our chartered accountants in Pakistan prepare bookkeeping, payroll, 1040/1120-S/1065 returns, workpapers and month-end close. You review and sign, under your brand.</p>
+        <ul class="ticks">
+          <li>Section 7216 consent and secure file handling</li>
+          <li>Work inside your own software and portal</li>
+          <li>One free trial client file to judge our work first</li>
+        </ul>
+        <div class="btns"><a class="btn btn-gold" href="/us-cpa-firms.html">How it works</a><a class="btn btn-ghost" href="/free-check.html">Tax-season capacity calculator</a></div>
+      </div>
+      <div class="card">
+        <h3 style="color:#fff">Delivered by</h3>
+        <p>Ali Irfan &amp; Co. Chartered Accountants, an ICAP Approved Practice, working under the brand Umbrella Consulting Group.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:center">
+      <div class="shot"><img src="/images/erp/audit-us-0.webp" alt="UCG Audit practice dashboard showing engagements, WIP and quality reviews, with sample data" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow">Umbrella ERP</span>
+        <h2>Software built by accountants, <em class="gold">for accountants.</em></h2>
+        <p class="lead">Umbrella ERP runs on Odoo with modules we built ourselves, including UCG Audit for audit firms and e-invoicing for the GCC.</p>
+        <p>Engagements on a board, trial balance sign-off, risk registers, EQCR, a seven-year file archive and a client portal, all in one system.</p>
+        <a class="btn btn-outline" href="/erp.html">See Umbrella ERP</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap center">
+      <span class="eyebrow">Industries</span>
+      <h2>Sector experience across 11 industries</h2>
+      <div style="margin-top:20px">{industries.map((i) => <span class="pill">{i}</span>)}</div>
+      <div class="btns" style="justify-content:center"><a class="btn btn-outline" href="/industries.html">Industry solutions</a></div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Insights</span>
+      <h2>Latest from our team</h2>
+      <div class="grid g3" style="margin-top:24px">
+        {posts.map((p) => (
+          <a class="card post" href={`/insights/${p.id}.html`}>
+            <span class="tag">{p.data.market}</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            <span class="date">{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Our offices</span>
+      <div class="grid g2">
+        <div class="card"><h3>Qatar</h3><p>Umbrella for Business Consultancy W.L.L.<br/>Doha, State of Qatar · C.R. 251248</p><p><a href="tel:+97451299385">+974 5129 9385</a> · <a href="mailto:info@umbrellacg.com">info@umbrellacg.com</a></p></div>
+        <div class="card"><h3>Pakistan</h3><p>Ali Irfan &amp; Co. Chartered Accountants<br/>ICAP Approved Practice · Faisalabad, Punjab</p><p><a href="tel:+923040353533">+92 304 0353533</a> · <a href="tel:+923074864636">+92 307 4864636</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<style>
+  .hero { background: radial-gradient(1200px 600px at 80% -10%, rgba(212,168,74,.18), transparent 60%), linear-gradient(160deg, #08142f, var(--navy-2)); color: #d9deea; padding: 80px 0 90px; }
+  .hero h1 { color: #fff; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero-media video { width: 100%; border-radius: 16px; box-shadow: 0 30px 60px rgba(0,0,0,.4); background: #000; aspect-ratio: 16/9; }
+  .hero-media p { font-size: 13px; color: #a9b3c9; margin-top: 10px; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  .ticks { list-style: none; padding: 0; margin: 18px 0 0; }
+  .ticks li { padding-left: 28px; position: relative; margin: 8px 0; }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--gold-l); font-weight: 700; }
+  .shot img { border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .post { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+  .post .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .post h3 { margin-top: 8px; }
+  .post .date { margin-top: auto; font-size: 13px; color: var(--mute); }
+</style>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+const list = [
+  ['Manufacturing', 'Cost accounting, inventory, factory audits, ERP, sales tax and ESG reporting.'],
+  ['Education & Training', 'Audits, fee-structure advice, regulatory compliance and financial management for schools, universities and training institutes.'],
+  ['Engineering & Construction', 'Project accounting, contract revenue recognition, contractor withholding tax and bid financials.'],
+  ['NGOs & Development', 'Donor-compliant audits, fund and grant accounting, and USAID, UN and EU reporting.'],
+  ['Trading & Distribution', 'Inventory valuation, import tax planning, withholding tax and working capital.'],
+  ['Healthcare', 'Financial reporting, DRAP compliance, medical services tax and clinical ERP.'],
+  ['Information Technology', 'IT export exemptions, startup structuring, software sales tax and investor documentation.'],
+  ['Travel & Tourism', 'Travel agent accounting, IATA compliance, hotel tax and Hajj and Umrah operators.'],
+  ['Real Estate', 'Developer accounting, property taxes and withholding, and feasibility studies.'],
+  ['Professional Services', 'Practice management, partner accounting and services tax for law firms and consultancies.'],
+  ['Retail & FMCG', 'POS integration, retail sales tax, inventory control and franchise accounting.']
+];
+---
+<Base title="Industries" description="Sector experience across manufacturing, construction, NGOs, trading, healthcare, IT, real estate and more.">
+  <PageHero crumb="Industries" title='Sector knowledge that <em class="gold">saves you time.</em>' lead="We work with businesses across 11 industries, and beyond them too. If your sector isn't listed, ask us." />
+  <section class="section">
+    <div class="wrap grid g3">{list.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+  </section>
+  <CTA />
+</Base>

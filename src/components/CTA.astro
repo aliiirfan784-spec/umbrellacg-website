@@ -1,0 +1,13 @@
+---
+const { title = 'Ready to put everything under one umbrella?', text = 'Book a free 30-minute consultation. Tell us what you need and we will tell you honestly how we can help.' } = Astro.props;
+---
+<section class="section dark cta">
+  <div class="wrap">
+    <h2 set:html={title} />
+    <p class="lead">{text}</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn btn-primary" href="/contact.html">Book a free consultation</a>
+      <a class="btn btn-ghost" href="/free-check.html">Try the free tax check</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+const values = [
+  ['Integrity', 'Candid advice, even when it is not what you want to hear.'],
+  ['Technical excellence', 'Work aligned with IFRS, IAS, ISA and ISO frameworks.'],
+  ['Genuine partnership', 'We work alongside your team, not over it.'],
+  ['Responsiveness', 'Deadlines and turnaround commitments are kept.'],
+  ['International mindset', 'We know both the Pakistani and the Gulf markets.'],
+  ['Integrated thinking', 'Audit, tax, ERP and strategy, connected.']
+];
+const affiliations = [['ICAP', 'Approved Practice (through Ali Irfan & Co.)'], ['IATA', 'Accredited travel division'], ['PIPFA', 'Member'], ['IAASB', 'ISA-compliant audit work'], ['IFRS / IAS', 'Compliant financial reporting'], ['ISO', 'Quality processes aligned to ISO']];
+---
+<Base title="About" description="Umbrella Consulting Group: one firm for audit, tax, accounting, ERP and advisory across Pakistan, Qatar and the GCC.">
+  <PageHero crumb="About" title='One firm. <em class="gold">Every need.</em>' lead="We started Umbrella Consulting Group so that growing businesses would not have to coordinate four separate advisers for audit, tax, accounting and strategy." />
+
+  <section class="section">
+    <div class="wrap grid g2">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Built for growing businesses</h2>
+        <p>UCG was set up to fill a gap in professional services for SMEs that needed joined-up advice across audit, tax, accounting and strategy. Audit and assurance are delivered through Ali Irfan &amp; Co. Chartered Accountants, an ICAP Approved Practice. The wider team covers tax, ERP, advisory and travel.</p>
+        <p>We serve clients from offices in Pakistan and in Doha, where we operate as Umbrella for Business Consultancy W.L.L., and we support CPA firms in the United States as their back office.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Leadership</span>
+        <h3>Ali Irfan, ACA</h3>
+        <p>Founding Partner and CEO. A chartered accountant with experience across audit, tax, financial advisory, ERP implementation and CFO-level engagements in Pakistan and the Gulf. Committee Chairman at the Rawalpindi Chamber of Commerce &amp; Industry.</p>
+        <h3 style="margin-top:18px">Our teams</h3>
+        <ul>
+          <li><b>Audit &amp; Assurance</b>: statutory, internal and donor audits</li>
+          <li><b>Tax &amp; Compliance</b>: income tax, sales tax, VAT, withholding and SECP</li>
+          <li><b>Advisory &amp; ERP</b>: company setup, feasibility studies, Odoo and QuickBooks</li>
+          <li><b>US delivery</b>: bookkeeping, payroll and return prep for CPA firms</li>
+          <li><b>Travel</b>: IATA-accredited corporate travel, Hajj and Umrah</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Our values</span>
+      <h2>How we work</h2>
+      <div class="grid g3" style="margin-top:24px">{values.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Affiliations</span>
+      <h2>Standards we work to</h2>
+      <div class="grid g3" style="margin-top:24px">{affiliations.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <CTA />
+</Base>

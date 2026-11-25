@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+const areas = [
+  ['Process intelligence', 'Process mining shows the gap between how work is supposed to flow and how it actually does. We find bottlenecks, redesign the process and automate it.', ['Discovery', 'Bottleneck analysis', 'Redesign', 'Automation and implementation', 'Continuous monitoring']],
+  ['FinTech advisory', 'Strategy and compliance for digital finance, from Raast and open banking to digital lending rules.', ['Digital banking and payments strategy', 'Startup advisory', 'AML/CFT, KYC and KYB compliance', 'Embedded finance and API strategy']],
+  ['Data & AI analytics', 'Turning financial and operational data into decisions.', ['Financial dashboards', 'AI-assisted financial analysis', 'Audit data analytics', 'Business intelligence strategy']],
+  ['Digital risk & cybersecurity', 'IT governance, data protection and fraud risk, reviewed by people who understand the finance function.', ['IT governance reviews', 'Data protection', 'Fraud risk assessment']]
+];
+---
+<Base title="Digital & FinTech" description="Process intelligence, FinTech advisory, data and AI analytics, and digital risk for businesses in Pakistan and the Gulf.">
+  <PageHero crumb="Digital & FinTech" title='The future of business is <em class="gold">intelligent.</em>' lead="Process intelligence, AI-driven analytics, FinTech advisory and digital risk for Pakistani and Gulf businesses." />
+  {areas.map(([t, d, items], i) => (
+    <section class={`section ${i % 2 ? 'alt' : ''}`}>
+      <div class="wrap grid g2" style="align-items:start">
+        <div><h2>{t}</h2><p class="lead">{d}</p></div>
+        <div class="card"><ul>{items.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    </section>
+  ))}
+  <CTA title="Start a conversation" text="Tell us about the process, system or regulation you are dealing with." />
+</Base>

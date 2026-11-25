@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+const services = [
+  ['ESG strategy & roadmap', 'Materiality assessment, targets and KPIs.'],
+  ['ESG reporting & disclosure', 'Reports aligned with GRI, TCFD, SASB and IFRS S1 and S2.'],
+  ['ESG assurance', 'Independent assurance, including ISAE 3000 engagements.'],
+  ['Governance & risk', 'Board accountability, anti-corruption policies and codes of conduct.'],
+  ['Environmental & climate', 'Carbon footprinting, climate risk and green-financing readiness.'],
+  ['Social impact & supply chain', 'Supplier due diligence and labour rights.']
+];
+const steps = ['Baseline assessment and materiality', 'Strategy and target setting', 'Data collection and management', 'Report preparation and disclosure', 'Assurance and continuous improvement'];
+const frameworks = ['GRI', 'TCFD', 'SASB', 'IFRS S1 & S2', 'UN SDGs', 'ISAE 3000', 'SBP Green Banking', 'SECP Sustainability'];
+---
+<Base title="ESG & Sustainability" description="ESG strategy, reporting and assurance aligned with GRI, TCFD, SASB and IFRS S1/S2.">
+  <PageHero crumb="ESG & Sustainability" title='ESG that investors, lenders and <em class="gold">regulators trust.</em>' lead="Investors, regulators and customers increasingly judge businesses on environmental, social and governance performance. We help you measure it, report it and have it assured." />
+  <section class="section">
+    <div class="wrap grid g3">
+      <div class="card"><h3>Environmental</h3><p>Emissions, energy, climate risk and resource use.</p></div>
+      <div class="card"><h3>Social</h3><p>Labour practices, inclusion, community, supply chains and wellbeing.</p></div>
+      <div class="card"><h3>Governance</h3><p>Board accountability, anti-corruption, risk management and transparency.</p></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Services</span><h2>What we do</h2>
+      <div class="grid g3" style="margin-top:24px">{services.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid g2">
+      <div><span class="eyebrow">Our approach</span><h2>Five steps</h2><ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol></div>
+      <div><span class="eyebrow">Frameworks</span><h2>Aligned with</h2><div>{frameworks.map((f) => <span class="pill">{f}</span>)}</div>
+        <p style="margin-top:16px">In Pakistan, SECP now requires sustainability disclosures from listed companies, and SBP's green banking and climate disclosure frameworks are expanding.</p></div>
+    </div>
+  </section>
+  <CTA title="Start your ESG journey" text="Book an ESG consultation to see where you stand and what to report first." />
+</Base>
+<style>.steps { padding-left: 22px; } .steps li { margin: 10px 0; font-size: 18px; }</style>

@@ -1,0 +1,11 @@
+---
+const { crumb, title, lead } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> › {crumb}</div>
+    <h1 set:html={title} />
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

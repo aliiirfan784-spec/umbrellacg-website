@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Book a consultation" description="Book a free 30-minute consultation with Umbrella Consulting Group in Pakistan or Qatar.">
+  <PageHero crumb="Book a consultation" title='Let&apos;s talk about <em class="gold">your business.</em>' lead="Tell us what you need. We reply within one working day, usually much sooner on WhatsApp." />
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:start">
+      <form id="contact" class="card" novalidate>
+        <div class="grid g2" style="gap:0 14px">
+          <div class="field"><label for="c_name">Name</label><input id="c_name" required autocomplete="name" /></div>
+          <div class="field"><label for="c_email">Email</label><input id="c_email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="c_phone">Phone / WhatsApp</label><input id="c_phone" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="c_co">Company</label><input id="c_co" autocomplete="organization" /></div>
+          <div class="field"><label for="c_country">Country</label>
+            <select id="c_country"><option>Qatar</option><option>Pakistan</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>United States</option><option>Other</option></select></div>
+          <div class="field"><label for="c_service">Service needed</label>
+            <select id="c_service"><option>Audit &amp; Assurance</option><option>Taxation &amp; Compliance</option><option>Business Advisory</option><option>Accounting &amp; ERP</option><option>Umbrella ERP / UCG Audit</option><option>Back office for a US CPA firm</option><option>ESG &amp; Sustainability</option><option>Digital &amp; FinTech</option><option>Travels &amp; Tours</option><option>Not sure</option></select></div>
+        </div>
+        <div class="field"><label for="c_msg">How can we help?</label><textarea id="c_msg"></textarea></div>
+        <label class="form-note"><input type="checkbox" id="c_wa" style="width:auto" /> You may contact me on WhatsApp.</label><br />
+        <label class="form-note"><input type="checkbox" id="c_ok" style="width:auto" required /> I agree that Umbrella Consulting Group may contact me about this enquiry.</label>
+        <input class="hp" id="c_hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="btns" style="margin-top:16px"><button class="btn btn-primary" type="submit">Send</button></div>
+        <p class="ok-msg" id="c_okmsg">Thank you. We'll be in touch within one working day.</p>
+        <p class="err-msg" id="c_err">Something went wrong. Please email info@umbrellacg.com or WhatsApp us.</p>
+      </form>
+      <div>
+        {site.offices.map((o) => (
+          <div class="card" style="margin-bottom:18px"><h3>{o.country}</h3><p>{o.entity}<br />{o.city}</p>
+            <p>{o.phones.map((p) => <><a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a><br /></>)}</p></div>
+        ))}
+        <div class="card"><h3>Email &amp; WhatsApp</h3><p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Chat on WhatsApp</a></p><p class="form-note">Office hours: Monday to Saturday, 9:00 am to 6:00 pm (Pakistan time).</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script define:vars={{ endpoint: site.formEndpoint }}>
+  const $ = (id) => document.getElementById(id);
+  $('contact').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('c_email').value.trim();
+    if (!$('c_name').value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('c_email').focus(); return; }
+    if (!$('c_ok').checked) { $('c_ok').focus(); return; }
+    const us = $('c_country').value === 'United States';
+    const body = new URLSearchParams({
+      tool: us ? 'us' : 'gulf', tool_label: 'Contact form', result: $('c_service').value,
+      answers: $('c_msg').value, name: $('c_name').value, email, company: $('c_co').value,
+      role: '', country: $('c_country').value, phone: $('c_phone').value,
+      whatsapp_ok: $('c_wa').checked && $('c_phone').value.trim() ? '1' : '', website_hp: $('c_hp').value
+    });
+    const btn = e.target.querySelector('button'); btn.disabled = true;
+    try { const r = await fetch(endpoint, { method: 'POST', body }); if (!r.ok) throw 0; $('c_okmsg').style.display = 'block'; }
+    catch (_) { $('c_err').style.display = 'block'; btn.disabled = false; }
+  });
+</script>

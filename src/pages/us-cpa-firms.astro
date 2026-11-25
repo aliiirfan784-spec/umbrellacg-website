@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+const steps = [
+  ['Talk', 'A 15-minute call about your clients, software and season peaks.'],
+  ['Trial', 'We prepare one client file free of charge, and you review it as you would in-house.'],
+  ['Set up', 'Signed Section 7216 consents, access to your portal and software, and a review checklist.'],
+  ['Deliver', 'Files and workpapers ready for your review on agreed turnaround times.']
+];
+---
+<Base title="Back-office support for US CPA firms" description="Bookkeeping, payroll, 1040/1120-S/1065 prep, workpapers and month-end close for US CPA firms, under your review and your brand.">
+  <PageHero crumb="For US CPA firms" title='Your back office, <em class="gold">ready for tax season.</em>' lead="Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice working under the brand Umbrella Consulting Group, prepares the work. Your firm reviews and signs.">
+    <div class="btns"><a class="btn btn-primary" href="/contact.html">Book a 15-minute call</a><a class="btn btn-ghost" href="/free-check.html">Capacity calculator</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">What we prepare</span>
+      <h2>Work you can hand off</h2>
+      <div class="grid g3" style="margin-top:24px">
+        <div class="card"><h3>Bookkeeping &amp; close</h3><p>Monthly bookkeeping, reconciliations and month-end close in QuickBooks and Xero.</p></div>
+        <div class="card"><h3>Tax return prep</h3><p>First-draft 1040, 1120, 1120-S and 1065 returns with tied-out workpapers.</p></div>
+        <div class="card"><h3>Payroll</h3><p>Payroll processing and year-end W-2 and 1099 preparation.</p></div>
+        <div class="card"><h3>Audit support</h3><p>Workpapers, controls testing and financial statement drafts within your methodology.</p></div>
+        <div class="card"><h3>QoE &amp; clean-up</h3><p>Data preparation for quality-of-earnings work and catch-up bookkeeping.</p></div>
+        <div class="card"><h3>Reporting packs</h3><p>Monthly management reports for your fractional CFO clients.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Four steps, starting with a free trial file</h2>
+      <div class="grid g4" style="margin-top:24px">{steps.map(([t, d], i) => <div class="card"><div class="num">0{i + 1}</div><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2">
+      <div>
+        <span class="eyebrow">Security and compliance</span>
+        <h2>Done properly, from day one</h2>
+        <ul class="list">
+          <li>Signed Section 7216 consent before any return information leaves the US</li>
+          <li>SSNs handled only with the right consent wording, otherwise masked</li>
+          <li>Work done inside your own systems and portal wherever possible</li>
+          <li>Your firm keeps review, sign-off and the client relationship</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Read more</h3>
+        <p><a href="/insights/us-cpa-offshore-teams.html">Using an offshore team? Three things US CPA firms must get right →</a></p>
+        <p><a href="/insights/us-1099-threshold-2000.html">The 1099 threshold is now $2,000 →</a></p>
+        <p><a href="/insights/us-year-end-tax-moves-2026.html">Five year-end tax moves for 2026 →</a></p>
+      </div>
+    </div>
+  </section>
+  <CTA title='Add capacity <em class="gold">before</em> the season starts' text="Send us one client file as a free trial and judge the work for yourself." />
+</Base>
+<style>.list { padding-left: 20px; } .list li { margin: 8px 0; }</style>
