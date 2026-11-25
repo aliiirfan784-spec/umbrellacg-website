@@ -1,0 +1,68 @@
+---
+// Equirectangular positions on the 1000×430 dotted map: x = (lon+180)/360*1000, y = (90-lat)/180*500
+const nodes = [
+  { id: 'us', x: 294, y: 137, label: 'United States', sub: 'CPA firm partners', anchor: 'end', dx: -14 },
+  { id: 'qa', x: 643, y: 180, label: 'Doha, Qatar', sub: 'Gulf office', anchor: 'end', dx: -14, dy: 22 },
+  { id: 'pk', x: 703, y: 156, label: 'Islamabad, Pakistan', sub: 'Delivery centre', anchor: 'start', dx: 14 }
+];
+const arcs = [
+  'M703 156 Q 500 0 294 137',
+  'M703 156 Q 672 120 643 180',
+  'M643 180 Q 470 40 294 137'
+];
+---
+<section class="section dark world">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">One team, three time zones</span>
+      <h2>Work moves overnight, <em class="shine">so you wake up to it done.</em></h2>
+      <p class="lead">Your files go to our delivery centre in Islamabad while your office is closed, are reviewed by a qualified chartered accountant, and are back in your queue by morning, whether you are in Doha or the United States.</p>
+    </div>
+    <div class="map rv">
+      <img src="/images/world-dots.svg" alt="" aria-hidden="true" />
+      <svg viewBox="0 0 1000 430" aria-label="Offices in Islamabad and Doha connected to partners in the United States">
+        <defs>
+          <linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#f07030" /><stop offset="1" stop-color="#e8c46e" /></linearGradient>
+        </defs>
+        {arcs.map((d, i) => (
+          <g>
+            <path d={d} class="arc-base" />
+            <path d={d} class="arc" style={`animation-delay:${i * 1.2}s`} pathLength="1" />
+          </g>
+        ))}
+        {nodes.map((n) => (
+          <g class="node">
+            <circle cx={n.x} cy={n.y} r="16" class="pulse" />
+            <circle cx={n.x} cy={n.y} r="6" class="dot" />
+            <text x={n.x + n.dx} y={n.y + (n.dy || 0) - 2} text-anchor={n.anchor} class="lbl">{n.label}</text>
+            <text x={n.x + n.dx} y={n.y + (n.dy || 0) + 15} text-anchor={n.anchor} class="sub">{n.sub}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+    <div class="grid g3 world-facts">
+      <div class="card"><b data-count="10" data-suffix="+ hrs">0</b><span>ahead of US time zones, so files turn around overnight</span></div>
+      <div class="card"><b data-count="2" data-suffix=" hrs">0</b><span>ahead of Doha, so Gulf work overlaps the whole day</span></div>
+      <div class="card"><b>ICAP</b><span>Approved Practice. Every file is reviewed by a qualified CA</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map { position: relative; margin: 40px auto 10px; max-width: 1000px; }
+  .map img { width: 100%; opacity: .32; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arc-base { fill: none; stroke: rgba(232,196,110,.18); stroke-width: 1.5; stroke-dasharray: 4 6; }
+  .arc { fill: none; stroke: url(#arcg); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: .18 1; stroke-dashoffset: 1.18; animation: travel 3.6s cubic-bezier(.5,0,.5,1) infinite; filter: drop-shadow(0 0 6px rgba(240,112,48,.7)); }
+  @keyframes travel { to { stroke-dashoffset: 0; } }
+  .dot { fill: #e8c46e; }
+  .pulse { fill: rgba(232,196,110,.35); transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+  .lbl { fill: #fff; font: 700 17px var(--sans); }
+  .sub { fill: #a9b3c9; font: 500 13px var(--sans); }
+  .world-facts { margin-top: 20px; }
+  .world-facts .card { text-align: center; }
+  .world-facts b { display: block; font-family: var(--serif); font-size: 44px; color: var(--gold-l); line-height: 1.1; }
+  .world-facts span { font-size: 15px; }
+  @media (max-width: 640px) { .lbl { font-size: 26px; } .sub { display: none; } }
+</style>

@@ -14,15 +14,27 @@ export const site = {
       country: 'Pakistan',
       entity: 'Ali Irfan & Co. Chartered Accountants (ICAP Approved Practice)',
       city: 'Islamabad, Pakistan',
-      phones: ['+92 304 0353533', '+92 307 4864636']
+      phones: ['+92 304 0353533', '+92 307 4864636'],
+      photo: 'https://images.unsplash.com/photo-1608020932658-d0e19a69580b?auto=format&fit=crop&w=1400&q=70',
+      photoAlt: 'Faisal Mosque in front of the Margalla Hills, Islamabad',
+      credit: { name: 'Qasim Nagori', url: 'https://unsplash.com/photos/white-and-brown-concrete-building-1x3qakkpzZU' }
     },
     {
       country: 'Qatar',
       entity: 'Umbrella for Business Consultancy W.L.L. (C.R. 251248)',
       city: 'Doha, State of Qatar',
-      phones: ['+974 5129 9385']
+      phones: ['+974 5129 9385'],
+      photo: 'https://images.unsplash.com/photo-1647252262017-582a7dbb73d0?auto=format&fit=crop&w=1400&q=70',
+      photoAlt: 'West Bay skyline across the water, Doha',
+      credit: { name: 'Visit Qatar', url: 'https://unsplash.com/photos/a-group-of-tall-buildings-sitting-next-to-a-body-of-water-ggB-yB154qM' }
     }
   ],
+  // Free photos under the Unsplash License, loaded from Unsplash's image CDN.
+  cityBand: {
+    photo: 'https://images.unsplash.com/photo-1669300884869-e6e11c67c031?auto=format&fit=crop&w=2000&q=70',
+    alt: 'Traditional dhows near the Museum of Islamic Art, Doha',
+    credit: { name: 'Hongbin', url: 'https://unsplash.com/photos/dhow-boats-near-museum-of-islamic-art-1UF8ddEalwk' }
+  },
   nav: [
     { href: '/about.html', label: 'About' },
     { href: '/services.html', label: 'Services' },

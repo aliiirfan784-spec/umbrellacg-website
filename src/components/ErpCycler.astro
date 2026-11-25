@@ -1,0 +1,50 @@
+---
+const shots = [
+  { src: '/images/erp/audit-us-0.webp', cap: 'Practice dashboard' },
+  { src: '/images/erp/audit-us-1.webp', cap: 'Engagement board' },
+  { src: '/images/erp/audit-us-2.webp', cap: 'Trial balance sign-off' },
+  { src: '/images/erp/audit-us-3.webp', cap: 'Risk register' },
+  { src: '/images/erp/audit-us-4.webp', cap: 'Quality review' }
+];
+---
+<div class="cycler" data-cycler>
+  <div class="chrome"><i></i><i></i><i></i><span>UCG Audit · sample data</span></div>
+  <div class="frames">
+    {shots.map((s, i) => <img src={s.src} alt={`UCG Audit: ${s.cap}, shown with sample data`} class={i === 0 ? 'on' : ''} loading={i === 0 ? 'eager' : 'lazy'} />)}
+  </div>
+  <div class="dots">{shots.map((s, i) => <button aria-label={s.cap} class={i === 0 ? 'on' : ''} data-i={i}><span>{s.cap}</span></button>)}</div>
+</div>
+
+<style>
+  .cycler { border-radius: 16px; overflow: hidden; background: #0b1a3d; box-shadow: 0 30px 60px rgba(11,26,61,.25); border: 1px solid var(--line); }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #081430; }
+  .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #f07030; }
+  .chrome i:nth-child(2) { background: #e8c46e; } .chrome i:nth-child(3) { background: #3ecf8e; }
+  .chrome span { margin-left: 10px; font-size: 12px; color: #a9b3c9; }
+  .frames { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
+  .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 6s ease-out; }
+  .frames img.on { opacity: 1; transform: scale(1); }
+  .dots { display: flex; gap: 6px; padding: 12px; background: #081430; flex-wrap: wrap; }
+  .dots button { flex: 1; min-width: 90px; border: 0; background: none; cursor: pointer; padding: 0; text-align: left; color: #a9b3c9; font: 500 12px var(--sans); }
+  .dots button::before { content: ''; display: block; height: 3px; border-radius: 3px; margin-bottom: 6px; background: linear-gradient(90deg, var(--gold) var(--p, 0%), rgba(255,255,255,.15) var(--p, 0%)); }
+  .dots button.on { color: #fff; }
+  .dots button.on::before { animation: fillbar 5s linear forwards; }
+  @keyframes fillbar { from { --p: 0%; } to { --p: 100%; } }
+  @property --p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+  @media (max-width: 640px) { .dots span { display: none; } .dots button { min-width: 0; } }
+</style>
+
+<script>
+  document.querySelectorAll('[data-cycler]').forEach((c) => {
+    const imgs = [...c.querySelectorAll('.frames img')], btns = [...c.querySelectorAll('.dots button')];
+    let i = 0, t;
+    const go = (n) => {
+      imgs[i].classList.remove('on'); btns[i].classList.remove('on');
+      i = n; void btns[i].offsetWidth;
+      imgs[i].classList.add('on'); btns[i].classList.add('on');
+      clearTimeout(t); t = setTimeout(() => go((i + 1) % imgs.length), 5000);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => go(+b.dataset.i)));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setTimeout(() => go(1), 5000);
+  });
+</script>

@@ -1,0 +1,7 @@
+---
+const { items = ['IFRS', 'IAS', 'ISA', 'ISO', 'ICAP Approved Practice', 'Odoo', 'GCC e-invoicing', 'Qatar Pillar Two', 'UAE Corporate Tax', 'GRI', 'IFRS S1 / S2', 'Section 7216', '1040 · 1120-S · 1065'] } = Astro.props;
+const all = [...items, ...items];
+---
+<div class="marquee" aria-label="Standards and frameworks we work with">
+  <div class="marquee-track">{all.map((t, i) => <span aria-hidden={i >= items.length ? 'true' : undefined}>{t}</span>)}</div>
+</div>

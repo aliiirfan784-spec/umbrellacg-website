@@ -52,3 +52,8 @@ Paste the Google Analytics 4 and LinkedIn Insight Tag snippets into `src/layouts
 - US pages name **Ali Irfan & Co. Chartered Accountants, under the brand Umbrella Consulting Group**.
 - Gulf pages name **Umbrella for Business Consultancy W.L.L.**
 - Screens and videos of Umbrella ERP use **sample data only**, with no client names.
+
+## Photos and motion
+
+- City photos (Doha, Islamabad) are free under the [Unsplash License](https://unsplash.com/license) and load from Unsplash's image CDN. Links are in `src/data/site.js`. To self-host, download each one into `public/images/` and change the URL.
+- Animations respect the visitor's "reduce motion" setting. The world map is `public/images/world-dots.svg`.

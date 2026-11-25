@@ -1,4 +1,5 @@
 ---
+import OfficeCard from '../components/OfficeCard.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site.js';
@@ -27,10 +28,7 @@ import { site } from '../data/site.js';
         <p class="err-msg" id="c_err">Something went wrong. Please email info@umbrellacg.com or WhatsApp us.</p>
       </form>
       <div>
-        {site.offices.map((o) => (
-          <div class="card" style="margin-bottom:18px"><h3>{o.country}</h3><p>{o.entity}<br />{o.city}</p>
-            <p>{o.phones.map((p) => <><a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a><br /></>)}</p></div>
-        ))}
+        {site.offices.map((o) => <div style="margin-bottom:18px"><OfficeCard o={o} /></div>)}
         <div class="card"><h3>Email &amp; WhatsApp</h3><p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Chat on WhatsApp</a></p><p class="form-note">Office hours: Monday to Saturday, 9:00 am to 6:00 pm (Pakistan time).</p></div>
       </div>
     </div>
