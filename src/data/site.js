@@ -8,6 +8,7 @@ export const site = {
     qa: '+974 5129 9385'
   },
   whatsapp: '923040353533',
+  linkedin: 'https://www.linkedin.com/in/ali-irfan-mirza-aca-apfa-56023821b/',
   formEndpoint: 'https://umbrellacg.app.n8n.cloud/webhook/ucg-free-check',
   offices: [
     {
