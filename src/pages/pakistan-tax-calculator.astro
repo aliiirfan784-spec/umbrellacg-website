@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const faq = [
+  { q: 'Which tax year do these calculators use?', a: 'Tax year 2027 (1 July 2026 to 30 June 2027), under the rates of the Finance Act 2026.' },
+  { q: 'When am I taxed at salaried rates?', a: 'When salary is more than 75% of your taxable income. Otherwise the non-salaried rates apply to your whole taxable income.' },
+  { q: 'Is there still a surcharge on high salaries?', a: 'No. The Finance Act 2026 removed the 9% surcharge for salaried persons. Non-salaried individuals and AOPs still pay a 10% surcharge on their tax when taxable income exceeds Rs 10 million.' },
+  { q: 'Is the tax deducted by my tenant my final tax?', a: 'No. Tax withheld under section 155 is adjustable. You declare the full rent in your return and claim the tax deducted as a credit.' }
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title="Pakistan Income Tax Calculator 2026-27 (Tax Year 2027)" description="Free Pakistan income tax calculators for tax year 2027: salaried persons, business and non-salaried individuals and AOPs, and tax on rental income, under the Finance Act 2026.">
+  <script type="application/ld+json" set:html={ld} slot="head" />
+  <PageHero crumb="Pakistan tax calculator" title='Pakistan income tax calculator <em class="shine">2026-27</em>' lead="Work out your tax for tax year 2027 in seconds: salary, business income or rent. Rates under the Finance Act 2026, checked by our chartered accountants." />
+
+  <section class="section">
+    <div class="wrap calc-wrap">
+      <div class="ctabs" role="tablist">
+        <button role="tab" aria-selected="true" data-t="sal">Salaried</button>
+        <button role="tab" aria-selected="false" data-t="biz">Business / non-salaried</button>
+        <button role="tab" aria-selected="false" data-t="rent">Rental income</button>
+      </div>
+
+      <div class="cgrid">
+        <div class="card cin">
+          <div data-p="sal">
+            <h2>Salaried persons</h2>
+            <p class="hint">For employees whose salary is more than 75% of taxable income.</p>
+            <label for="s_amt">Taxable salary (Rs)</label>
+            <input id="s_amt" type="text" inputmode="numeric" value="250,000" />
+            <div class="seg" role="radiogroup" aria-label="Period">
+              <label><input type="radio" name="s_per" value="m" checked /> Per month</label>
+              <label><input type="radio" name="s_per" value="y" /> Per year</label>
+            </div>
+            <input id="s_rng" type="range" min="0" max="2000000" step="5000" value="250000" aria-label="Monthly salary slider" />
+          </div>
+          <div data-p="biz" hidden>
+            <h2>Business and non-salaried</h2>
+            <p class="hint">Sole proprietors, freelancers, professionals and AOPs (partnerships).</p>
+            <label for="b_amt">Taxable income for the year (Rs)</label>
+            <input id="b_amt" type="text" inputmode="numeric" value="3,000,000" />
+            <input id="b_rng" type="range" min="0" max="30000000" step="50000" value="3000000" aria-label="Taxable income slider" />
+          </div>
+          <div data-p="rent" hidden>
+            <h2>Rental income</h2>
+            <p class="hint">Tax your tenant deducts under section 155 when they are a company, clinic, school or other prescribed person, or pay Rs 1.5 million or more a year in rent.</p>
+            <label for="r_amt">Gross rent (Rs)</label>
+            <input id="r_amt" type="text" inputmode="numeric" value="150,000" />
+            <div class="seg" role="radiogroup" aria-label="Period">
+              <label><input type="radio" name="r_per" value="m" checked /> Per month</label>
+              <label><input type="radio" name="r_per" value="y" /> Per year</label>
+            </div>
+            <label for="r_who">Landlord</label>
+            <select id="r_who"><option value="ind">Individual or AOP</option><option value="co_atl">Company (on the Active Taxpayer List)</option><option value="co_non">Company (not on the Active Taxpayer List)</option></select>
+          </div>
+        </div>
+
+        <div class="card cout" aria-live="polite">
+          <span class="eyebrow" id="o_lbl">Tax year 2027</span>
+          <div class="big"><span>Rs</span> <b id="o_main">0</b></div>
+          <p class="sub" id="o_sub"></p>
+          <div class="bar"><i id="o_bar"></i></div>
+          <dl id="o_rows"></dl>
+          <p class="save" id="o_save" hidden></p>
+          <a class="btn btn-primary" href="/contact.html">Get your return filed by us</a>
+        </div>
+      </div>
+
+      <div class="card slabs">
+        <h3 id="sl_h">Salaried slabs, tax year 2027</h3>
+        <table><thead><tr><th>Taxable income (Rs)</th><th>Tax</th></tr></thead><tbody id="sl_b"></tbody></table>
+        <p class="hint" id="sl_note"></p>
+      </div>
+      <p class="disc">These calculators give an estimate for planning only. Your actual tax depends on exemptions, allowances, tax credits and other income. Sources: <a href="https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf" target="_blank" rel="noopener">FBR withholding tax rates card</a> (updated to 30 June 2026 under the Finance Act 2026), <a href="https://taxsummaries.pwc.com/pakistan/individual/taxes-on-personal-income" target="_blank" rel="noopener">PwC tax summaries</a>.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid g2" style="align-items:start">
+      <div><span class="eyebrow">FAQs</span><h2>Tax year 2027, <em class="gold">in brief</em></h2><p>Need a return filed, a notice answered or your salary structure reviewed? <a href="/tax.html">See our tax services</a>.</p></div>
+      <div class="faqs">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const fmt = (n) => Math.round(n).toLocaleString('en-PK');
+  const num = (s) => +String(s).replace(/[^0-9.]/g, '') || 0;
+  // [threshold, fixed, rate] = tax is fixed + rate × (income − threshold) for income above threshold
+  const SAL27 = [[0,0,0],[600000,0,.01],[1200000,6000,.11],[2200000,116000,.20],[3200000,316000,.25],[4100000,541000,.29],[5600000,976000,.32],[7000000,1424000,.35]];
+  const SAL26 = [[0,0,0],[600000,0,.01],[1200000,6000,.11],[2200000,116000,.23],[3200000,346000,.30],[4100000,616000,.35]];
+  const BIZ = [[0,0,0],[600000,0,.15],[1200000,90000,.20],[1600000,170000,.30],[3200000,650000,.40],[5600000,1610000,.45]];
+  const RENT = [[0,0,0],[300000,0,.05],[600000,15000,.10],[2000000,155000,.25]];
+  const slab = (t, x) => { let r = t[0]; for (const s of t) if (x > s[0]) r = s; return r[1] + r[2] * (x - r[0]); };
+  const band = (t, x) => { let r = t[0]; for (const s of t) if (x > s[0]) r = s; return r[2]; };
+  const rows = (t) => t.map((s, i) => { const hi = t[i + 1] ? fmt(t[i + 1][0]) : null; const lo = i ? fmt(s[0] + 1) : '0';
+    return `<tr><td>${hi ? (i ? lo + ' – ' + hi : 'Up to ' + hi) : 'Above ' + fmt(s[0])}</td><td>${s[2] === 0 ? 'Nil' : (s[1] ? 'Rs ' + fmt(s[1]) + ' + ' : '') + (s[2] * 100) + '% of the amount over ' + fmt(s[0])}</td></tr>`; }).join('');
+  const $ = (id) => document.getElementById(id);
+  let tab = 'sal';
+
+  function out({ lbl, main, sub, pct, list, save }) {
+    $('o_lbl').textContent = lbl; $('o_main').textContent = fmt(main); $('o_sub').textContent = sub;
+    $('o_bar').style.width = Math.min(100, pct * 100 / 0.45) + '%';
+    $('o_rows').innerHTML = list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    $('o_save').hidden = !save; if (save) $('o_save').innerHTML = save;
+  }
+
+  function calc() {
+    if (tab === 'sal') {
+      const per = document.querySelector('input[name=s_per]:checked').value;
+      const y = num($('s_amt').value) * (per === 'm' ? 12 : 1);
+      const t = slab(SAL27, y), t26 = slab(SAL26, y) * (y > 10000000 ? 1.09 : 1);
+      out({ lbl: 'Tax year 2027 · monthly deduction', main: t / 12, sub: `Rs ${fmt(t)} for the year`,
+        pct: y ? t / y : 0,
+        list: [['Annual taxable salary', 'Rs ' + fmt(y)], ['Effective tax rate', (y ? (t / y * 100).toFixed(2) : '0.00') + '%'], ['Marginal rate', (band(SAL27, y) * 100) + '%'], ['Monthly take-home after tax', 'Rs ' + fmt((y - t) / 12)]],
+        save: t26 - t > 1 ? `You pay <b>Rs ${fmt(t26 - t)}</b> less than in tax year 2026 (Rs ${fmt((t26 - t) / 12)} a month).` : '' });
+      $('sl_h').textContent = 'Salaried slabs, tax year 2027'; $('sl_b').innerHTML = rows(SAL27);
+      $('sl_note').textContent = 'The Finance Act 2026 cut three middle slabs and removed the 9% surcharge on salaries above Rs 10 million.';
+    } else if (tab === 'biz') {
+      const y = num($('b_amt').value); const base = slab(BIZ, y); const sur = y > 10000000 ? base * 0.10 : 0; const t = base + sur;
+      out({ lbl: 'Tax year 2027 · tax for the year', main: t, sub: `About Rs ${fmt(t / 12)} a month`, pct: y ? t / y : 0,
+        list: [['Tax on slabs', 'Rs ' + fmt(base)], ['Surcharge (10% above Rs 10m)', sur ? 'Rs ' + fmt(sur) : 'Nil'], ['Effective tax rate', (y ? (t / y * 100).toFixed(2) : '0.00') + '%'], ['Income after tax', 'Rs ' + fmt(y - t)]], save: '' });
+      $('sl_h').textContent = 'Business and non-salaried slabs, tax year 2027'; $('sl_b').innerHTML = rows(BIZ);
+      $('sl_note').textContent = 'Unchanged by the Finance Act 2026. A 10% surcharge applies to the tax when taxable income exceeds Rs 10 million. Professional firms that cannot incorporate are capped at 40%.';
+    } else {
+      const per = document.querySelector('input[name=r_per]:checked').value; const who = $('r_who').value;
+      const y = num($('r_amt').value) * (per === 'm' ? 12 : 1);
+      const t = who === 'ind' ? slab(RENT, y) : y * (who === 'co_atl' ? 0.15 : 0.30);
+      out({ lbl: 'Tax deducted by the tenant (section 155)', main: t, sub: `About Rs ${fmt(t / 12)} a month`, pct: y ? t / y : 0,
+        list: [['Annual gross rent', 'Rs ' + fmt(y)], ['Effective rate', (y ? (t / y * 100).toFixed(2) : '0.00') + '%'], ['Rent after deduction', 'Rs ' + fmt(y - t)], ['Status', 'Adjustable: claim it in your return']], save: '' });
+      $('sl_h').textContent = who === 'ind' ? 'Rent withholding for individuals and AOPs (section 155)' : 'Rent withholding for companies (section 155)';
+      $('sl_b').innerHTML = who === 'ind' ? rows(RENT) : '<tr><td>On the Active Taxpayer List</td><td>15% of gross rent</td></tr><tr><td>Not on the Active Taxpayer List</td><td>30% of gross rent</td></tr>';
+      $('sl_note').textContent = 'Rates from the FBR withholding tax card under the Finance Act 2026. The tax on deemed rental income (section 7E) no longer applies from tax year 2027.';
+    }
+  }
+
+  document.querySelectorAll('.ctabs [data-t]').forEach((b) => b.addEventListener('click', () => {
+    tab = b.dataset.t;
+    document.querySelectorAll('.ctabs [data-t]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('[data-p]').forEach((p) => (p.hidden = p.dataset.p !== tab));
+    calc();
+  }));
+  const link = (txt, rng, mult) => {
+    $(txt).addEventListener('input', () => { const v = num($(txt).value); $(rng).value = v / mult(); $(txt).value = v ? fmt(v) : ''; calc(); });
+    $(rng).addEventListener('input', () => { $(txt).value = fmt(+$(rng).value * mult()); calc(); });
+  };
+  link('s_amt', 's_rng', () => (document.querySelector('input[name=s_per]:checked').value === 'm' ? 1 : 12));
+  link('b_amt', 'b_rng', () => 1);
+  $('r_amt').addEventListener('input', () => { const v = num($('r_amt').value); $('r_amt').value = v ? fmt(v) : ''; calc(); });
+  document.querySelectorAll('input[name=s_per], input[name=r_per], #r_who').forEach((el) => el.addEventListener('change', calc));
+  const h = location.hash.slice(1); const start = document.querySelector(`.ctabs [data-t="${h}"]`);
+  if (start) start.click(); else calc();
+</script>
+
+<style>
+  .calc-wrap { max-width: 1080px; }
+  .ctabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ctabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 18px; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; transition: all .25s; }
+  .ctabs button[aria-selected='true'] { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 10px 24px rgba(11,26,61,.25); }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } }
+  .cin h2 { font-size: 26px; margin-bottom: 4px; }
+  .hint { font-size: 14px; color: var(--mute); }
+  .cin label { display: block; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
+  .cin input[type=text], .cin select { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 10px; font: 600 20px var(--sans); color: var(--ink); background: #fff; }
+  .cin select { font-size: 16px; }
+  .seg { display: flex; gap: 16px; margin-top: 10px; } .seg label { display: flex; gap: 6px; align-items: center; margin: 0; font-weight: 500; }
+  .cin input[type=range] { width: 100%; margin-top: 16px; accent-color: var(--gold); }
+  .cout { background: linear-gradient(160deg, #0b1a3d, #15295c); color: #d9deea; border: 0; }
+  .cout .eyebrow { color: var(--gold-l); }
+  .big { font-family: var(--serif); color: #fff; font-size: clamp(40px, 6vw, 58px); line-height: 1.1; margin: 6px 0; }
+  .big span { font-size: .45em; color: var(--gold-l); }
+  .sub { margin: 0 0 12px; }
+  .bar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; margin-bottom: 14px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--orange)); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  dl { margin: 0 0 14px; } dl :global(div) { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  dl :global(dt) { color: #b9c2d6; } dl :global(dd) { margin: 0; color: #fff; font-weight: 700; text-align: right; }
+  .save { background: rgba(62,207,142,.14); border: 1px solid rgba(62,207,142,.4); color: #d7f7e8; padding: 10px 12px; border-radius: 10px; }
+  .save :global(b) { color: #fff; }
+  .slabs { margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, table :global(td) { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink); background: #f7f3ea; }
+  .disc { font-size: 13px; color: var(--mute); margin-top: 14px; }
+  .faqs details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .faqs summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: var(--ink); }
+</style>

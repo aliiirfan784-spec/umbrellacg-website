@@ -1,0 +1,121 @@
+---
+// Website assistant: answers common questions from a built-in knowledge base, points to the right page,
+// and passes the visitor to the team (enquiry form → n8n → Google Sheet, or WhatsApp). No AI service needed.
+import { site } from '../data/site.js';
+---
+<div class="cb" data-endpoint={site.formEndpoint} data-wa={site.whatsapp}>
+  <button class="cb-fab" aria-label="Chat with Umbrella" aria-expanded="false">
+    <svg class="i-chat" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg class="i-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <span class="cb-dot"></span>
+  </button>
+  <section class="cb-win" role="dialog" aria-label="Umbrella assistant" hidden>
+    <header><img src="/images/ucg-logo.png" alt="" width="34" height="34" /><div><b>Umbrella assistant</b><small>Usually replies within a few hours</small></div></header>
+    <div class="cb-log" aria-live="polite"></div>
+    <div class="cb-chips"></div>
+    <form class="cb-in"><input aria-label="Type your question" placeholder="Ask about tax, audit, ERP…" /><button aria-label="Send">➤</button></form>
+  </section>
+</div>
+
+<script>
+  const root = document.querySelector('.cb');
+  const endpoint = root.dataset.endpoint, wa = root.dataset.wa;
+  const fab = root.querySelector('.cb-fab'), win = root.querySelector('.cb-win'), log = root.querySelector('.cb-log'),
+    chips = root.querySelector('.cb-chips'), form = root.querySelector('.cb-in'), input = form.querySelector('input');
+  const L = (href, t) => `<a href="${href}">${t}</a>`;
+  const KB = [
+    { k: ['salary', 'salaried', 'pakistan tax', 'income tax', 'slab', 'take home', 'take-home', 'payslip'], a: `Our ${L('/pakistan-tax-calculator.html', 'Pakistan tax calculator')} shows your monthly deduction under the tax year 2027 slabs, and how much you save versus last year. Want us to file your return? ${L('/tax.html', 'See our tax services')}.` },
+    { k: ['rent', 'rental', 'property', 'landlord', 'tenant', '155'], a: `Try the ${L('/pakistan-tax-calculator.html#rent', 'rental income calculator')}: it shows what a tenant deducts under section 155. The deduction is adjustable, so you still declare the rent in your return.` },
+    { k: ['business', 'freelanc', 'aop', 'partnership', 'sole', 'non-salaried', 'non salaried'], a: `For business and non-salaried income, use the ${L('/pakistan-tax-calculator.html#biz', 'business income tax calculator')}. It includes the 10% surcharge above Rs 10 million.` },
+    { k: ['gratuity', 'end of service', 'eosb', 'end-of-service'], a: `Our ${L('/gratuity-calculator.html', 'gratuity calculator')} works out the legal minimum for Qatar and the UAE from basic salary and years of service.` },
+    { k: ['audit', 'auditor', 'assurance', 'statutory'], a: `Audits in Pakistan are signed by Ali Irfan & Co. Chartered Accountants, an ICAP Approved Practice. In the Gulf we provide internal audit and audit readiness. ${L('/audit.html', 'Audit & Assurance')}.` },
+    { k: ['vat', 'corporate tax', 'uae', 'dubai', 'small business relief', 'e-invoic', 'einvoic'], a: `For the UAE we handle corporate tax, VAT, Small Business Relief and e-invoicing readiness (from 1 January 2027 for larger businesses). ${L('/tax.html', 'Tax & Compliance')} · ${L('/free-check.html', 'free SBR check')}.` },
+    { k: ['qatar', 'doha', 'pillar', 'gta', 'dhareeba', 'wps'], a: `In Qatar we work as Umbrella for Business Consultancy W.L.L. in Doha: accounting, payroll and WPS, corporate income tax, Pillar Two and company setup. ${L('/tax.html', 'Tax services')} · ${L('/advisory.html', 'company setup')}.` },
+    { k: ['saudi', 'ksa', 'zatca', 'zakat', 'fatoora'], a: `For Saudi Arabia we cover VAT, Zakat and ZATCA Phase 2 e-invoicing, which Umbrella ERP supports. ${L('/tax.html', 'Tax & Compliance')}.` },
+    { k: ['cpa', 'usa', 'united states', '1040', '1120', '1065', 'outsourc', 'offshore', 'tax season'], a: `We're the back office for US CPA firms: first-draft returns, bookkeeping and workpapers, prepared overnight for your review. Start with one free trial file. ${L('/us-cpa-firms.html', 'How it works')}.` },
+    { k: ['erp', 'odoo', 'software', 'system', 'inventory'], a: `Umbrella ERP is Odoo with our own modules for audit firms, GCC e-invoicing, HR and payroll, compliance, franchises and construction. ${L('/erp.html', 'See Umbrella ERP')}.` },
+    { k: ['bookkeep', 'accounting', 'payroll', 'month-end', 'month end', 'quickbooks', 'xero'], a: `We run bookkeeping, month-end close, payroll and management reporting on a fixed monthly fee. ${L('/accounting.html', 'Accounting & ERP')}.` },
+    { k: ['esg', 'sustainab', 'ifrs s1', 'ifrs s2', 'carbon'], a: `We help with ESG readiness, IFRS S1 and S2 reporting, carbon accounting and assurance. ${L('/esg.html', 'ESG & Sustainability')}.` },
+    { k: ['setup', 'set up', 'incorporat', 'register a company', 'secp', 'new company', 'feasibility', 'cfo'], a: `We set up companies in Pakistan (SECP) and Qatar, prepare feasibility studies and business plans, and act as outsourced CFO. ${L('/advisory.html', 'Business Advisory')}.` },
+    { k: ['price', 'cost', 'fee', 'charges', 'how much', 'quote'], a: `Fees depend on scope, so we quote a fixed fee after a short call. Leave your details and we'll come back to you.`, lead: true },
+    { k: ['where', 'office', 'address', 'location', 'islamabad', 'pakistan office'], a: `We have offices in Islamabad, Pakistan and Doha, Qatar. ${L('/contact.html', 'Contact details and map')}.` },
+    { k: ['travel', 'umrah', 'hajj', 'visa', 'ticket'], a: `Our IATA-accredited travel division handles corporate travel, Hajj and Umrah packages and visas. ${L('/services.html#travel', 'Travels & Tours')}.` },
+    { k: ['job', 'career', 'vacanc', 'internship', 'trainee'], a: `For careers and trainee places, email your CV to info@umbrellacg.com with the role in the subject line.` },
+    { k: ['hello', 'hi', 'salam', 'assalam', 'hey'], a: `Hello! How can we help today?` }
+  ];
+  const START = ['Pakistan tax calculator', 'UAE / Qatar tax', 'US CPA firms', 'Umbrella ERP', 'Talk to the team'];
+  let state = 'chat', lead = {};
+
+  const say = (html, who = 'bot') => { const d = document.createElement('div'); d.className = 'm ' + who; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const setChips = (list) => { chips.innerHTML = ''; list.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => handle(t); chips.appendChild(b); }); };
+  const typing = (fn) => { const d = document.createElement('div'); d.className = 'm bot typing'; d.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(d); log.scrollTop = log.scrollHeight; setTimeout(() => { d.remove(); fn(); }, 550); };
+
+  function startLead() { state = 'name'; lead = {}; typing(() => { say('Happy to connect you with our team. What is your name?'); setChips([]); }); }
+  function answer(q) {
+    const t = q.toLowerCase();
+    if (/talk|human|call|contact|team|consult|book|whatsapp|speak/.test(t)) return startLead();
+    if (t === 'uae / qatar tax') return typing(() => { say(byKey('uae').a + '<br/><br/>' + byKey('qatar').a); setChips(['Talk to the team', 'Gratuity calculator']); });
+    let best = null, score = 0;
+    for (const e of KB) { const s = e.k.reduce((n, k) => n + (t.includes(k) ? k.length : 0), 0); if (s > score) { score = s; best = e; } }
+    typing(() => {
+      if (best) { say(best.a); if (best.lead) return startLead(); setChips(['Talk to the team', 'Something else']); }
+      else { say(`I'm not sure I have the answer to that. Our chartered accountants can help: leave your details, or message us on <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>.`); setChips(['Talk to the team', 'Pakistan tax calculator', 'Umbrella ERP']); }
+    });
+  }
+  async function handle(raw) {
+    const q = raw.trim(); if (!q) return; say(esc(q), 'me'); input.value = '';
+    if (state === 'chat') { if (q === 'Something else') { typing(() => { say('What would you like to know?'); setChips(START); }); return; } return answer(q); }
+    if (state === 'name') { lead.name = q; state = 'email'; return typing(() => say(`Thanks, ${esc(q.split(' ')[0])}. What's your email address?`)); }
+    if (state === 'email') { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q)) return typing(() => say('That email doesn\'t look right. Could you check it?')); lead.email = q; state = 'country'; return typing(() => { say('Which country is your business in?'); setChips(['Pakistan', 'Qatar', 'UAE', 'Saudi Arabia', 'United States', 'Other']); }); }
+    if (state === 'country') { lead.country = q; state = 'need'; return typing(() => { say('Briefly, what do you need help with?'); setChips([]); }); }
+    if (state === 'need') {
+      lead.need = q; state = 'chat'; setChips([]);
+      const body = new URLSearchParams({ tool: lead.country === 'United States' ? 'us' : 'gulf', tool_label: 'Website chat', result: 'Chat enquiry', answers: lead.need,
+        name: lead.name, email: lead.email, company: '', role: '', country: lead.country, phone: '', whatsapp_ok: '', website_hp: '' });
+      try { const r = await fetch(endpoint, { method: 'POST', body }); if (!r.ok) throw 0;
+        typing(() => { say('Thank you. Our team will reply by email, usually within a few hours on working days.'); setChips(['Something else']); }); }
+      catch (_) { typing(() => { say(`Sorry, that didn't go through. Please email info@umbrellacg.com or <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp us</a>.`); setChips(['Something else']); }); }
+    }
+  }
+  let opened = false;
+  fab.addEventListener('click', () => {
+    const open = win.hidden; win.hidden = !open; root.classList.toggle('open', open); fab.setAttribute('aria-expanded', String(open));
+    if (open && !opened) { opened = true; say('Assalam o Alaikum, and welcome to Umbrella Consulting Group. I can answer questions about tax, audit, accounting and ERP, or put you in touch with our team.'); setChips(START); }
+    if (open) setTimeout(() => input.focus(), 50);
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); handle(input.value); });
+  const byKey = (k) => KB.find((e) => e.k.includes(k));
+  KB.push({ k: ['pakistan tax calculator'], a: byKey('salary').a }, { k: ['gratuity calculator'], a: byKey('gratuity').a }, { k: ['umbrella erp'], a: byKey('erp').a }, { k: ['us cpa firms'], a: byKey('cpa').a });
+</script>
+
+<style is:global>
+  .cb-fab { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--gold), var(--orange)); box-shadow: 0 12px 28px rgba(240,112,48,.45); transition: transform .3s; }
+  .cb-fab:hover { transform: scale(1.06); }
+  .cb-fab .i-x { display: none; } .cb.open .i-x { display: block; } .cb.open .i-chat, .cb.open .cb-dot { display: none; }
+  .cb-dot { position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%; background: #3ecf8e; border: 2px solid #fff; animation: cbp 2s infinite; }
+  @keyframes cbp { 50% { transform: scale(1.25); } }
+  .cb-win { position: fixed; right: 18px; bottom: 90px; z-index: 70; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column;
+    background: #fff; border-radius: 18px; box-shadow: 0 30px 70px rgba(11,26,61,.35); overflow: hidden; animation: cbin .3s cubic-bezier(.2,.7,.2,1); }
+  .cb-win[hidden] { display: none; }
+  @keyframes cbin { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  .cb-win header { display: flex; gap: 10px; align-items: center; padding: 14px 16px; background: linear-gradient(135deg, #0b1a3d, #1c3170); color: #fff; }
+  .cb-win header img { border-radius: 8px; background: #fff; }
+  .cb-win header b { display: block; } .cb-win header small { color: #b9c2d6; font-size: 12px; }
+  .cb-log { flex: 1; overflow-y: auto; padding: 14px; background: #f7f5f0; display: flex; flex-direction: column; gap: 8px; }
+  .cb .m { max-width: 86%; padding: 10px 12px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; animation: cbin .25s ease; }
+  .cb .m.bot { background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .cb .m.me { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+  .cb .m a { color: var(--orange); font-weight: 600; }
+  .cb .typing { display: flex; gap: 4px; } .cb .typing i { width: 7px; height: 7px; border-radius: 50%; background: #b7bdcc; animation: cbt 1s infinite; }
+  .cb .typing i:nth-child(2) { animation-delay: .15s; } .cb .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes cbt { 50% { transform: translateY(-4px); opacity: .5; } }
+  .cb-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #f7f5f0; }
+  .cb-chips:empty { display: none; }
+  .cb-chips button { border: 1px solid var(--gold); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 12px; font: 600 13px var(--sans); cursor: pointer; }
+  .cb-chips button:hover { background: #fbf6ea; }
+  .cb-in { display: flex; border-top: 1px solid var(--line); }
+  .cb-in input { flex: 1; border: 0; padding: 14px; font: 15px var(--sans); outline: none; }
+  .cb-in button { border: 0; background: none; padding: 0 16px; font-size: 18px; color: var(--orange); cursor: pointer; }
+</style>

@@ -131,6 +131,23 @@ const industries = ['Manufacturing', 'Education & Training', 'Engineering & Cons
     </div>
   </section>
 
+  <section class="section tools-band">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <span class="eyebrow">Free tools</span>
+        <h2>Work out your tax <em class="shine">in seconds.</em></h2>
+        <p class="lead">Pakistan's tax year 2027 slabs, rent withholding, Gulf gratuity and more, built and checked by our chartered accountants.</p>
+        <div class="btns"><a class="btn btn-primary" href="/pakistan-tax-calculator.html">Pakistan tax calculator</a><a class="btn btn-outline" href="/tools.html">All free tools</a></div>
+      </div>
+      <div class="tb-grid">
+        <a class="card tb" href="/pakistan-tax-calculator.html"><b>Salary tax</b><span>Monthly deduction and your saving versus last year</span></a>
+        <a class="card tb" href="/pakistan-tax-calculator.html#biz"><b>Business income</b><span>Sole proprietors, freelancers and AOPs</span></a>
+        <a class="card tb" href="/pakistan-tax-calculator.html#rent"><b>Rental income</b><span>Section 155 deduction by your tenant</span></a>
+        <a class="card tb" href="/gratuity-calculator.html"><b>Gratuity</b><span>Qatar and UAE end-of-service</span></a>
+      </div>
+    </div>
+  </section>
+
   {posts.length > 0 && (
   <section class="section">
     <div class="wrap">
@@ -197,6 +214,8 @@ const industries = ['Manufacturing', 'Education & Training', 'Engineering & Cons
   .ind-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
   .ind-row.rev .ind-track { animation-direction: reverse; }
   .ind-track .pill { white-space: nowrap; opacity: 1; transform: none; }
+  .tb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tb { text-decoration: none; color: inherit; } .tb b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; } .tb span { font-size: 14px; color: var(--mute); }
   .post { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
   .post .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
   .post h3 { margin-top: 8px; }

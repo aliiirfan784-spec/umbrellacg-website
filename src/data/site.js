@@ -43,6 +43,6 @@ export const site = {
     { href: '/erp.html', label: 'Umbrella ERP' },
     { href: '/industries.html', label: 'Industries' },
     { href: '/insights.html', label: 'Insights' },
-    { href: '/free-check.html', label: 'Free Tax Check' }
+    { href: '/tools.html', label: 'Free Tools' }
   ]
 };

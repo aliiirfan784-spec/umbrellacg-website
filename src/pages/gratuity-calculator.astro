@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="End-of-service gratuity calculator: Qatar and UAE" description="Free end-of-service gratuity calculator for Qatar and the UAE, based on the minimum set by each country's labour law.">
+  <PageHero crumb="Gratuity calculator" title='End-of-service gratuity, <em class="shine">Qatar and UAE</em>' lead="Estimate the minimum end-of-service benefit an employee is owed under the labour law, from basic salary and length of service." />
+  <section class="section">
+    <div class="wrap gw">
+      <div class="card gin">
+        <label>Country</label>
+        <div class="seg"><label><input type="radio" name="g_c" value="qa" checked /> Qatar</label><label><input type="radio" name="g_c" value="ae" /> UAE</label></div>
+        <label for="g_basic">Last basic monthly salary</label>
+        <input id="g_basic" type="text" inputmode="numeric" value="8,000" />
+        <div class="two">
+          <div><label for="g_y">Years of service</label><input id="g_y" type="number" min="0" value="6" /></div>
+          <div><label for="g_m">Extra months</label><input id="g_m" type="number" min="0" max="11" value="0" /></div>
+        </div>
+        <p class="hint" id="g_rule"></p>
+      </div>
+      <div class="card gout" aria-live="polite">
+        <span class="eyebrow">Minimum gratuity</span>
+        <div class="big"><span id="g_cur">QAR</span> <b id="g_amt">0</b></div>
+        <dl id="g_rows"></dl>
+        <a class="btn btn-primary" href="/accounting.html">Payroll and WPS by Umbrella</a>
+      </div>
+    </div>
+    <div class="wrap"><p class="disc">An estimate of the legal minimum, based on basic salary. Employment contracts can give more, and deductions or unpaid leave can change the figure. Qatar: Labour Law No. 14 of 2004, Article 54 (at least three weeks' basic wage for each year of service, after one year). UAE: Federal Decree-Law No. 33 of 2021, Article 51 (21 days' basic wage for each of the first five years and 30 days for each year after, capped at two years' wage). Daily wage is taken as monthly basic ÷ 30.</p></div>
+  </section>
+</Base>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const num = (s) => +String(s).replace(/[^0-9.]/g, '') || 0;
+  function calc() {
+    const c = document.querySelector('input[name=g_c]:checked').value;
+    const basic = num($('g_basic').value), yrs = num($('g_y').value) + Math.min(11, num($('g_m').value)) / 12, day = basic / 30;
+    let amt = 0, rows = [];
+    if (yrs < 1) { rows.push(['Eligibility', 'Not yet: one full year of service is needed']); }
+    else if (c === 'qa') { amt = day * 21 * yrs; rows.push(['Days per year of service', '21 (three weeks)']); }
+    else { const first = Math.min(5, yrs), rest = Math.max(0, yrs - 5); const raw = day * (21 * first + 30 * rest), cap = basic * 24; amt = Math.min(raw, cap);
+      rows.push(['First 5 years', fmt(day * 21 * first) + ' (21 days a year)']); rows.push(['After 5 years', fmt(day * 30 * rest) + ' (30 days a year)']); if (raw > cap) rows.push(['Capped at two years\' wage', fmt(cap)]); }
+    rows.unshift(['Daily basic wage', fmt(day)], ['Service', yrs.toFixed(2) + ' years']);
+    $('g_cur').textContent = c === 'qa' ? 'QAR' : 'AED'; $('g_amt').textContent = fmt(amt);
+    $('g_rows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    $('g_rule').textContent = c === 'qa' ? 'Qatar: at least three weeks\' basic wage for each year of service, once the employee has completed one year.' : 'UAE: 21 days\' basic wage for each of the first five years, 30 days for each later year, up to two years\' wage in total.';
+  }
+  document.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', () => { if (el.id === 'g_basic') { const v = num(el.value); el.value = v ? fmt(v) : ''; } calc(); }));
+  calc();
+</script>
+<style>
+  .gw { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1000px; }
+  @media (max-width: 860px) { .gw { grid-template-columns: 1fr; } }
+  .gin label { display: block; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
+  .gin input[type=text], .gin input[type=number] { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 10px; font: 600 20px var(--sans); color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .seg { display: flex; gap: 16px; } .seg label { display: flex; gap: 6px; align-items: center; margin: 0; font-weight: 500; }
+  .seg input { width: auto; }
+  .hint { font-size: 14px; color: var(--mute); margin-top: 12px; }
+  .gout { background: linear-gradient(160deg, #0b1a3d, #15295c); color: #d9deea; border: 0; }
+  .gout .eyebrow { color: var(--gold-l); }
+  .big { font-family: var(--serif); color: #fff; font-size: clamp(40px, 6vw, 58px); line-height: 1.1; margin: 6px 0 12px; } .big span { font-size: .45em; color: var(--gold-l); }
+  dl { margin: 0 0 14px; } dl :global(div) { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  dl :global(dt) { color: #b9c2d6; } dl :global(dd) { margin: 0; color: #fff; font-weight: 700; text-align: right; }
+  .disc { font-size: 13px; color: var(--mute); margin-top: 16px; max-width: 1000px; }
+</style>

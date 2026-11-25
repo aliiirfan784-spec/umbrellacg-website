@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+const tools = [
+  { k: 'Pakistan', href: '/pakistan-tax-calculator.html', icon: 'Calculator', t: 'Salary tax calculator', d: 'Monthly deduction, take-home pay and your saving versus last year, for tax year 2027.' },
+  { k: 'Pakistan', href: '/pakistan-tax-calculator.html#biz', icon: 'Briefcase', t: 'Business income tax', d: 'Tax for sole proprietors, freelancers, professionals and AOPs, including the surcharge.' },
+  { k: 'Pakistan', href: '/pakistan-tax-calculator.html#rent', icon: 'Home', t: 'Tax on rental income', d: 'What your tenant deducts under section 155, for individuals, AOPs and companies.' },
+  { k: 'Qatar · UAE', href: '/gratuity-calculator.html', icon: 'Users', t: 'End-of-service gratuity', d: 'The legal minimum gratuity from basic salary and years of service.' },
+  { k: 'UAE', href: '/free-check.html', icon: 'Percent', t: 'Small Business Relief check', d: 'Can your company elect for UAE Small Business Relief?' },
+  { k: 'Qatar', href: '/free-check.html', icon: 'Globe', t: 'Pillar Two scope check', d: 'Is your group in scope of Qatar’s global minimum tax?' },
+  { k: 'United States', href: '/free-check.html', icon: 'Moon', t: 'Tax-season capacity', d: 'For CPA firms: are you short of preparer hours this season?' }
+];
+---
+<Base title="Free tax tools and calculators" description="Free calculators from Umbrella Consulting Group: Pakistan salary, business and rental income tax, Qatar and UAE gratuity, UAE Small Business Relief, Qatar Pillar Two and US tax-season capacity.">
+  <PageHero crumb="Free tools" title='Free tax <em class="shine">tools and calculators</em>' lead="Quick answers to the questions our clients ask most, built and checked by chartered accountants. Free, with no sign-up." />
+  <section class="section">
+    <div class="wrap grid g3">
+      {tools.map((x) => (
+        <a class="card tool" href={x.href}>
+          <span class="ti"><Icon name={x.icon} size={26} /></span>
+          <span class="tag">{x.k}</span>
+          <h3>{x.t}</h3>
+          <p>{x.d}</p>
+          <span class="go">Open →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .tool { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+  .ti { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, var(--gold), var(--orange)); color: #fff; margin-bottom: 14px; transition: transform .4s; }
+  .tool:hover .ti { transform: rotate(-8deg) scale(1.08); }
+  .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .tool h3 { margin-top: 6px; } .go { margin-top: auto; font-weight: 700; color: var(--navy-3); }
+</style>

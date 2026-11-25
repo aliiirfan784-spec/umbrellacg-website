@@ -57,3 +57,9 @@ Paste the Google Analytics 4 and LinkedIn Insight Tag snippets into `src/layouts
 
 - City photos (Doha, Islamabad) are free under the [Unsplash License](https://unsplash.com/license) and load from Unsplash's image CDN. Links are in `src/data/site.js`. To self-host, download each one into `public/images/` and change the URL.
 - Animations respect the visitor's "reduce motion" setting. The world map is `public/images/world-dots.svg`.
+
+## Free tools and chat assistant
+
+- `/tools.html` lists every calculator. `/pakistan-tax-calculator.html` covers salaried, business and rental income for tax year 2027 (Finance Act 2026 rates, in the `SAL27`, `BIZ` and `RENT` tables at the bottom of the page). Update those tables after each budget.
+- `/gratuity-calculator.html` gives the Qatar and UAE end-of-service minimum.
+- The chat assistant (`src/components/ChatBot.astro`) answers from a built-in list of topics and sends enquiries to the same n8n webhook as the contact form, with `tool_label` "Website chat". It uses no AI service, so it has no running cost.
