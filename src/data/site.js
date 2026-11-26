@@ -4,7 +4,7 @@ export const site = {
   tagline: 'All Solutions. One Umbrella.',
   email: 'info@umbrellacg.com',
   phones: {
-    pk: ['+92 304 0353533', '+92 307 4864636'],
+    pk: ['+92 304 0353533'],
     qa: '+974 5129 9385'
   },
   whatsapp: '923040353533',
@@ -15,7 +15,7 @@ export const site = {
       country: 'Pakistan',
       entity: 'Ali Irfan & Co. Chartered Accountants (ICAP Approved Practice)',
       city: 'Islamabad, Pakistan',
-      phones: ['+92 304 0353533', '+92 307 4864636'],
+      phones: ['+92 304 0353533'],
       photo: 'https://images.unsplash.com/photo-1608020932658-d0e19a69580b?auto=format&fit=crop&w=1400&q=70',
       photoAlt: 'Faisal Mosque in front of the Margalla Hills, Islamabad',
       credit: { name: 'Qasim Nagori', url: 'https://unsplash.com/photos/white-and-brown-concrete-building-1x3qakkpzZU' }
