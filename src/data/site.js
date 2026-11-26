@@ -9,6 +9,7 @@ export const site = {
   },
   whatsapp: '923040353533',
   linkedin: 'https://www.linkedin.com/in/ali-irfan-mirza-aca-apfa-56023821b/',
+  calendly: 'https://calendly.com/umbrellacg-info/intro',
   formEndpoint: 'https://umbrellacg.app.n8n.cloud/webhook/ucg-free-check',
   offices: [
     {

@@ -29,6 +29,7 @@ import { site } from '../data/site.js';
       </form>
       <div>
         {site.offices.map((o) => <div style="margin-bottom:18px"><OfficeCard o={o} /></div>)}
+        <div class="card" style="margin-bottom:18px"><h3>Prefer to pick a time?</h3><p>Book a 15-minute intro call with Ali Irfan directly in his calendar.</p><a class="btn btn-primary" href={site.calendly} target="_blank" rel="noopener">Book a 15-minute call</a></div>
         <div class="card"><h3>Email &amp; WhatsApp</h3><p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Chat on WhatsApp</a></p><p class="form-note">Office hours: Monday to Saturday, 9:00 am to 6:00 pm (Pakistan time).</p></div>
       </div>
     </div>
