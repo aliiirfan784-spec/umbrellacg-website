@@ -80,6 +80,7 @@ const path = Astro.url.pathname;
         <a href={`tel:${site.phones.qa.replace(/\s/g, '')}`}>Qatar {site.phones.qa}</a>
         {site.phones.pk.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`}>Pakistan {p}</a>)}
         <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={site.linkedinPage} target="_blank" rel="noopener">Follow UCG on LinkedIn</a>
         <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn: Ali Irfan, ACA</a>
       </div>
     </div>
