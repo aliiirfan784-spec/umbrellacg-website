@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import YouTubeLessons from '../components/YouTubeLessons.astro';
 import Icon from '../components/Icon.astro';
 const tools = [
   { k: 'Pakistan', href: '/pakistan-tax-calculator.html', icon: 'Calculator', t: 'Salary tax calculator', d: 'Monthly deduction, take-home pay and your saving versus last year, for tax year 2027.' },
@@ -14,6 +15,7 @@ const tools = [
 ---
 <Base title="Free tax tools and calculators" description="Free calculators from Umbrella Consulting Group: Pakistan salary, business and rental income tax, Qatar and UAE gratuity, UAE Small Business Relief, Qatar Pillar Two and US tax-season capacity.">
   <PageHero crumb="Free tools" title='Free tax <em class="shine">tools and calculators</em>' lead="Quick answers to the questions our clients ask most, built and checked by chartered accountants. Free, with no sign-up." />
+  <section class="section" style="padding-bottom:0"><div class="wrap"><YouTubeLessons compact /></div></section>
   <section class="section">
     <div class="wrap grid g3">
       {tools.map((x) => (

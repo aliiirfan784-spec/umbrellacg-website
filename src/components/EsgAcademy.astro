@@ -2,6 +2,7 @@
 // Evidence chain, route finder, UCG Academy catalogue and in-house training,
 // rendered inside the ESG page. Data lives in src/data/academy.js.
 import Icon from './Icon.astro';
+import YouTubeLessons from './YouTubeLessons.astro';
 import { site } from '../data/site.js';
 import { tracks, levels, programmes, routes, industries, regions } from '../data/academy.js';
 const chain = [
@@ -109,6 +110,7 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
         </article>
       ))}
     </div>
+    <YouTubeLessons />
   </div>
 </section>
 

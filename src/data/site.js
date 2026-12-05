@@ -10,6 +10,11 @@ export const site = {
   whatsapp: '923040353533',
   linkedin: 'https://www.linkedin.com/in/ali-irfan-mirza-aca-apfa-56023821b/',
   linkedinPage: 'https://www.linkedin.com/company/112067306/',
+  youtube: 'https://www.youtube.com/@umbrellaconsultinggroup',
+  // Latest lessons on the YouTube channel (newest first). Add a video by its ID from the share link.
+  videos: [
+    { id: 'p4IUXPvcnXk', t: 'What Is Accounting? Explained Simply for Beginners' }
+  ],
   calendly: 'https://calendly.com/umbrellacg-info/intro',
   formEndpoint: 'https://umbrellacg.app.n8n.cloud/webhook/ucg-free-check',
   offices: [
