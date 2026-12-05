@@ -73,8 +73,8 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
     </div>
     <figure class="acad-vid">
       <div class="vframe"><video data-acad-vid src="/videos/ucg-academy.mp4" poster="/images/academy/ucg-academy-poster.jpg" muted loop playsinline preload="none" aria-label="UCG Academy in 30 seconds: tracks, delivery and how we teach"></video>
-        <button class="vsound" type="button" data-vsound aria-label="Play or pause video"><span data-vicon>❚❚</span></button></div>
-      <figcaption>UCG Academy in 30 seconds</figcaption>
+        <button class="vmute" type="button" data-vmute aria-pressed="false">Tap for sound</button><button class="vsound" type="button" data-vsound aria-label="Play or pause video"><span data-vicon>❚❚</span></button></div>
+      <figcaption>UCG Academy in 45 seconds, with narration</figcaption>
     </figure>
     <div class="facts">
       <div class="fact"><Icon name="MapPin" size={22} /><div><b>In person</b><span>Doha and Islamabad</span></div></div>
@@ -236,6 +236,13 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
     const sync = () => (document.querySelector('[data-vicon]').textContent = av.paused ? '▶' : '❚❚');
     av.addEventListener('play', sync); av.addEventListener('pause', sync); sync();
     vb.addEventListener('click', () => { user = true; av.paused ? av.play() : av.pause(); });
+    const vm = document.querySelector('[data-vmute]');
+    vm.addEventListener('click', () => {
+      user = true; av.muted = !av.muted;
+      if (!av.muted && av.currentTime > 1) av.currentTime = 0;
+      av.play().catch(() => {});
+      vm.textContent = av.muted ? 'Tap for sound' : 'Sound on'; vm.setAttribute('aria-pressed', String(!av.muted));
+    });
   }
 
   // Generic reveal
@@ -298,6 +305,9 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
   .vframe:hover { transform: none; }
   .vframe video { display: block; width: 100%; aspect-ratio: 16 / 9; }
   .vsound { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(11,26,61,.6); color: #fff; font-size: 14px; cursor: pointer; backdrop-filter: blur(6px); }
+  .vmute { position: absolute; left: 14px; bottom: 14px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(232,196,110,.6); background: rgba(11,26,61,.65); color: #f1dca6; font: 700 14px var(--sans); cursor: pointer; backdrop-filter: blur(6px); animation: nudge 2.4s ease-in-out infinite; }
+  .vmute[aria-pressed='true'] { animation: none; color: #fff; border-color: rgba(255,255,255,.35); }
+  @keyframes nudge { 50% { box-shadow: 0 0 0 8px rgba(232,196,110,.18); } }
   .acad-vid figcaption { text-align: center; font-size: 14px; color: var(--mute); margin-top: 12px; }
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0 26px; }
   .fact { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
