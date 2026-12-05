@@ -71,6 +71,11 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
       <h2>Programmes for boards, finance teams <em class="gold">and practitioners.</em></h2>
       <p class="lead">ESG and climate, accounting and finance, and finance systems, taught by chartered accountants who do this work every day.</p>
     </div>
+    <figure class="acad-vid">
+      <div class="vframe"><video data-acad-vid src="/videos/ucg-academy.mp4" poster="/images/academy/ucg-academy-poster.jpg" muted loop playsinline preload="none" aria-label="UCG Academy in 30 seconds: tracks, delivery and how we teach"></video>
+        <button class="vsound" type="button" data-vsound aria-label="Play or pause video"><span data-vicon>❚❚</span></button></div>
+      <figcaption>UCG Academy in 30 seconds</figcaption>
+    </figure>
     <div class="facts">
       <div class="fact"><Icon name="MapPin" size={22} /><div><b>In person</b><span>Doha and Islamabad</span></div></div>
       <div class="fact"><Icon name="MonitorPlay" size={22} /><div><b>Online</b><span>Through our learning management system (LMS)</span></div></div>
@@ -223,6 +228,16 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
     new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) requestAnimationFrame(frame); }).observe(host);
   }
 
+  // Academy video: play when visible, pause when off screen
+  const av = document.querySelector('[data-acad-vid]'), vb = document.querySelector('[data-vsound]');
+  if (av) {
+    let user = false;
+    new IntersectionObserver(([e]) => { if (user) return; if (e.isIntersecting && !reduce) av.play().catch(() => {}); else av.pause(); }, { threshold: 0.4 }).observe(av);
+    const sync = () => (document.querySelector('[data-vicon]').textContent = av.paused ? '▶' : '❚❚');
+    av.addEventListener('play', sync); av.addEventListener('pause', sync); sync();
+    vb.addEventListener('click', () => { user = true; av.paused ? av.play() : av.pause(); });
+  }
+
   // Generic reveal
   document.querySelectorAll('.chain-sec .reveal, .inhouse .reveal').forEach((el) => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }, { threshold: 0.2 }).observe(el));
 </script>
@@ -278,6 +293,12 @@ const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG A
   .dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(rgba(212,168,74,.35) 1.4px, transparent 1.6px); background-size: 26px 26px; mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 20%, transparent 75%); animation: drift 30s linear infinite; }
   @keyframes drift { to { background-position: 260px 130px; } }
   .academy .wrap { position: relative; z-index: 1; }
+  .acad-vid { margin: 34px auto 0; max-width: 900px; }
+  .vframe { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(11,26,61,.28), 0 0 0 1px rgba(212,168,74,.35); transform: perspective(1400px) rotateX(4deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); background: var(--navy); }
+  .vframe:hover { transform: none; }
+  .vframe video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+  .vsound { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(11,26,61,.6); color: #fff; font-size: 14px; cursor: pointer; backdrop-filter: blur(6px); }
+  .acad-vid figcaption { text-align: center; font-size: 14px; color: var(--mute); margin-top: 12px; }
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0 26px; }
   .fact { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
   .fact :global(.ico) { flex: none; color: var(--gold); margin-top: 2px; }
