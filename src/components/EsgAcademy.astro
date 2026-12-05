@@ -1,0 +1,327 @@
+---
+// Evidence chain, route finder, UCG Academy catalogue and in-house training,
+// rendered inside the ESG page. Data lives in src/data/academy.js.
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+import { tracks, levels, programmes, routes, industries, regions } from '../data/academy.js';
+const chain = [
+  { icon: 'FileText', t: 'Source', d: '12 monthly electricity bills and meter readings for the head office.' },
+  { icon: 'BookOpen', t: 'Method', d: 'GHG Protocol scope 2 guidance, location-based approach.' },
+  { icon: 'Calculator', t: 'Calculation', d: 'kWh × grid emission factor, in a locked and versioned workbook.' },
+  { icon: 'FolderCheck', t: 'Evidence', d: 'Bills, factor reference and workings filed against the figure.' },
+  { icon: 'BadgeCheck', t: 'Sign-off', d: 'Reviewed by a chartered accountant, dated, ready for ISAE 3000.' }
+];
+const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG Academy')}&programme=${encodeURIComponent(t)}`;
+---
+<!-- Evidence chain -->
+<section class="section chain-sec" id="evidence">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">How we work</span>
+      <h2>Every number has <em class="gold">a trail behind it.</em></h2>
+      <p class="lead">Lenders, buyers and assurance providers no longer ask only what you reported. They ask how you got there. Here is one figure from a scope 2 inventory, traced end to end.</p>
+    </div>
+    <div class="chain" data-chain>
+      <svg class="chain-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+        <path id="chainPath" d="M20 20 H980" />
+        <path class="chain-glow" d="M20 20 H980" />
+        <circle r="5" class="pulse"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#chainPath" /></animateMotion></circle>
+        <circle r="5" class="pulse"><animateMotion dur="4s" begin="1.33s" repeatCount="indefinite"><mpath href="#chainPath" /></animateMotion></circle>
+        <circle r="5" class="pulse"><animateMotion dur="4s" begin="2.66s" repeatCount="indefinite"><mpath href="#chainPath" /></animateMotion></circle>
+      </svg>
+      {chain.map((c, i) => (
+        <div class="link" style={`--i:${i}`}>
+          <span class="node"><Icon name={c.icon} size={26} /></span>
+          <b>{c.t}</b>
+          <p>{c.d}</p>
+        </div>
+      ))}
+    </div>
+    <div class="figure reveal">
+      <span>Reported: scope 2 emissions, head office</span>
+      <b><span data-count="412.6">0</span> tCO₂e</b>
+      <small>Illustrative example. Every line links back to its source.</small>
+    </div>
+  </div>
+</section>
+
+<!-- Route finder -->
+<section class="section dark finder-sec" id="route">
+  <canvas class="mesh" data-mesh aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Find your route</span>
+      <h2>Tell us where you are. <em class="shine">We'll show where to start.</em></h2>
+    </div>
+    <form class="finder" data-finder onsubmit="return false">
+      <label>My industry<select name="ind">{industries.map((x) => <option>{x}</option>)}</select></label>
+      <label>My priority<select name="pri">{Object.entries(routes).map(([k, r]) => <option value={k}>{r.label}</option>)}</select></label>
+      <label>Where we operate<select name="reg">{regions.map((x) => <option>{x}</option>)}</select></label>
+    </form>
+    <div class="finder-out" data-finder-out aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- Academy catalogue -->
+<section class="section academy" id="academy">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">UCG Academy</span>
+      <h2>Programmes for boards, finance teams <em class="gold">and practitioners.</em></h2>
+      <p class="lead">ESG and climate, accounting and finance, and finance systems, taught by chartered accountants who do this work every day.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><Icon name="MapPin" size={22} /><div><b>In person</b><span>Doha and Islamabad</span></div></div>
+      <div class="fact"><Icon name="MonitorPlay" size={22} /><div><b>Online</b><span>Through our learning management system (LMS)</span></div></div>
+      <div class="fact"><Icon name="Award" size={22} /><div><b>Professional certification</b><span>Through ICAP and other professional bodies</span></div></div>
+      <div class="fact"><Icon name="Building2" size={22} /><div><b>In-house</b><span>Delivered for your team, on your data</span></div></div>
+    </div>
+
+    <div class="filters" data-filters>
+      <div class="chips" role="group" aria-label="Track">
+        <button class="chip" aria-pressed="true" data-track="">All tracks</button>
+        {tracks.map((t) => <button class="chip" aria-pressed="false" data-track={t.id}>{t.label}</button>)}
+      </div>
+      <div class="chips" role="group" aria-label="Level">
+        <button class="chip sm" aria-pressed="true" data-level="">All levels</button>
+        {levels.map((l) => <button class="chip sm" aria-pressed="false" data-level={l}>{l}</button>)}
+      </div>
+      <p class="count" aria-live="polite">Showing <b data-count-shown>{programmes.length}</b> programmes</p>
+    </div>
+
+    <div class="grid g3 progs" data-progs>
+      {programmes.map((p, i) => (
+        <article class="card prog" data-t={p.track} data-l={p.level} data-tilt style={`--d:${(i % 9) * 0.05}s`}>
+          <div class="prog-top">
+            <span class={`trk trk-${p.track}`}>{tracks.find((t) => t.id === p.track)?.label}</span>
+            <span class="lvl">{p.level}</span>
+          </div>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+          <span class="fmt">Doha · Islamabad · Online (LMS). Dates on request.</span>
+          <a class="go" href={ask(p.t)}>Ask about this programme →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- In-house training -->
+<section class="section alt inhouse" id="inhouse">
+  <div class="wrap grid g2" style="align-items:center">
+    <div>
+      <span class="eyebrow">For your organisation</span>
+      <h2>Training built around <em class="gold">your own numbers.</em></h2>
+      <p class="lead-sm">We adapt any programme for your sector, systems and reporting framework, and use your own data and case studies where you allow it. Board briefings, finance-team workshops and multi-day practitioner courses.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={ask('In-house training')}>Request in-house training</a>
+        <a class="btn btn-outline" href={site.calendly} target="_blank" rel="noopener">Book a 15-minute call</a>
+      </div>
+    </div>
+    <div class="orbit reveal" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <span class="core"><Icon name="GraduationCap" size={40} /></span>
+      <span class="sat s1"><Icon name="Leaf" size={20} /></span>
+      <span class="sat s2"><Icon name="Calculator" size={20} /></span>
+      <span class="sat s3"><Icon name="Database" size={20} /></span>
+      <span class="sat s4"><Icon name="Scale" size={20} /></span>
+      <span class="sat s5"><Icon name="Globe" size={20} /></span>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ routes, programmes, tracks }}>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ask = (t) => `/contact.html?service=${encodeURIComponent('Training / UCG Academy')}&programme=${encodeURIComponent(t)}`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Evidence chain: reveal on scroll, count up the figure
+  const chainEl = document.querySelector('[data-chain]');
+  if (chainEl) new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    chainEl.classList.add('go'); o.disconnect();
+    const n = document.querySelector('[data-count]'); const end = parseFloat(n.dataset.count);
+    if (reduce) { n.textContent = end.toFixed(1); return; }
+    const t0 = performance.now();
+    const tick = (t) => { const k = Math.min(1, (t - t0) / 1800); n.textContent = (end * (1 - Math.pow(1 - k, 3))).toFixed(1); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.3 }).observe(chainEl);
+
+  // Route finder
+  const form = document.querySelector('[data-finder]'), out = document.querySelector('[data-finder-out]');
+  const render = () => {
+    const pri = form.pri.value, r = routes[pri], reg = form.reg.value, ind = form.ind.value;
+    let list = programmes.filter((p) => (!r.track || p.track === r.track) && (!r.level || p.level === r.level));
+    if (pri === 'training') list = programmes.filter((p) => p.level === 'Executive');
+    list = list.slice(0, 3);
+    const regNote = reg === 'Qatar' ? 'Delivered from our Doha office, in person or online.' : reg === 'Pakistan' ? 'Delivered from our Islamabad office, in person or online.' : 'Delivered online through our LMS, or in person in Doha or Islamabad.';
+    out.innerHTML = `
+      <div class="fo-col"><h3>Where we'd start</h3>${r.services.map(([t, h]) => `<a class="fo-svc" href="${h}">${esc(t)} <span>→</span></a>`).join('')}
+        <p class="fo-note">For ${esc(ind.toLowerCase())} in ${esc(reg)}. ${regNote}</p></div>
+      <div class="fo-col"><h3>Programmes for your team</h3>${list.map((p) => `<a class="fo-prog" href="${ask(p.t)}"><span class="lvl">${esc(p.level)}</span>${esc(p.t)}</a>`).join('')}</div>
+      <div class="fo-col fo-cta"><h3>Next step</h3><p>A free 15-minute call to agree scope, data and timing.</p><a class="btn btn-primary" href="/contact.html?service=${encodeURIComponent('ESG & Sustainability')}&programme=${encodeURIComponent('Route: ' + r.label + ' / ' + ind + ' / ' + reg)}">Talk to us</a></div>`;
+    out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop');
+  };
+  if (form) { form.addEventListener('change', render); render(); }
+
+  // Academy filters
+  let ft = '', fl = '';
+  const cards = [...document.querySelectorAll('[data-progs] .prog')], shown = document.querySelector('[data-count-shown]');
+  const apply = () => {
+    let n = 0;
+    cards.forEach((c) => { const ok = (!ft || c.dataset.t === ft) && (!fl || c.dataset.l === fl); c.hidden = !ok; if (ok) { c.style.setProperty('--d', `${(n % 9) * 0.05}s`); c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); n++; } });
+    shown.textContent = n;
+  };
+  document.querySelectorAll('[data-filters] [data-track]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-filters] [data-track]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ft = b.dataset.track; apply();
+  }));
+  document.querySelectorAll('[data-filters] [data-level]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-filters] [data-level]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fl = b.dataset.level; apply();
+  }));
+  const progs = document.querySelector('[data-progs]');
+  if (progs) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cards.forEach((c) => c.classList.add('in')); o.disconnect(); } }, { threshold: 0.05 }).observe(progs);
+
+  // 3D tilt + glare on cards
+  if (!reduce && matchMedia('(hover: hover)').matches) cards.forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-6px)`;
+      c.style.setProperty('--mx', `${x * 100}%`); c.style.setProperty('--my', `${y * 100}%`);
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+
+  // Interactive particle mesh behind the route finder
+  const cv = document.querySelector('[data-mesh]');
+  if (cv && !reduce) {
+    const ctx = cv.getContext('2d'); let W, H, pts = [], mouse = { x: -999, y: -999 }, run = false, dpr = Math.min(2, devicePixelRatio || 1);
+    const size = () => { const r = cv.parentElement.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, (W * H) / 14000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, g: Math.random() < .18 })); };
+    const frame = () => {
+      if (!run) return;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy); if (d < 120) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
+      }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130) { ctx.strokeStyle = `rgba(212,168,74,${(1 - d / 130) * .35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      for (const p of pts) {
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < 180) { ctx.strokeStyle = `rgba(240,112,48,${(1 - dm / 180) * .6})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        ctx.fillStyle = p.g ? '#f07030' : 'rgba(232,196,110,.9)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.g ? 2.6 : 1.8, 0, 7); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    };
+    const host = cv.parentElement;
+    host.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    host.addEventListener('pointerleave', () => (mouse = { x: -999, y: -999 }));
+    addEventListener('resize', size); size();
+    new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) requestAnimationFrame(frame); }).observe(host);
+  }
+
+  // Generic reveal
+  document.querySelectorAll('.chain-sec .reveal, .inhouse .reveal').forEach((el) => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }, { threshold: 0.2 }).observe(el));
+</script>
+
+<style>
+  /* Evidence chain */
+  .chain { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 46px; }
+  .chain-line { position: absolute; left: 6%; right: 6%; top: 24px; width: 88%; height: 40px; overflow: visible; }
+  .chain-line path { fill: none; stroke: var(--line); stroke-width: 3; }
+  .chain-line .chain-glow { stroke: var(--gold); stroke-dasharray: 960; stroke-dashoffset: 960; transition: stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1); }
+  .chain.go .chain-glow { stroke-dashoffset: 0; }
+  .pulse { fill: var(--orange); filter: drop-shadow(0 0 6px rgba(240,112,48,.9)); opacity: 0; transition: opacity .6s 1.8s; }
+  .chain.go .pulse { opacity: 1; }
+  .link { position: relative; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; transition-delay: calc(var(--i) * .25s); }
+  .chain.go .link { opacity: 1; transform: none; }
+  .node { position: relative; z-index: 1; display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 50%; background: #fff; color: var(--navy-3); border: 2px solid var(--gold); box-shadow: 0 14px 30px rgba(11,26,61,.12); transition: transform .4s, background .4s, color .4s; }
+  .node::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px dashed rgba(212,168,74,.6); animation: spin 14s linear infinite; }
+  .link:hover .node { transform: scale(1.1) rotate(-6deg); background: var(--navy); color: var(--gold-l); }
+  .link b { display: block; color: var(--ink); font-size: 18px; } .link p { font-size: 15px; margin: 6px 0 0; }
+  .figure { margin: 40px auto 0; max-width: 520px; text-align: center; background: linear-gradient(150deg, var(--navy), var(--navy-3)); color: #d9deea; border-radius: 18px; padding: 24px; box-shadow: 0 30px 60px rgba(11,26,61,.25); }
+  .figure b { display: block; font-family: var(--serif); font-size: 52px; color: var(--gold-l); line-height: 1.1; margin: 6px 0; }
+  .figure small { color: #9aa6c2; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) {
+    .chain { grid-template-columns: 1fr; gap: 26px; } .chain-line { display: none; }
+    .link { display: grid; grid-template-columns: 70px 1fr; text-align: left; gap: 0 16px; } .node { grid-row: span 2; width: 64px; height: 64px; margin: 0; }
+  }
+
+  /* Route finder */
+  .finder-sec { min-height: 560px; }
+  .mesh { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .finder-sec .wrap { position: relative; z-index: 1; }
+  .finder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 34px auto 0; max-width: 980px; }
+  .finder label { display: grid; gap: 8px; color: var(--gold-l); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .finder select { appearance: none; background: rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8c46e' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center; border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 12px; padding: 14px 40px 14px 16px; font: 600 16px var(--sans); letter-spacing: 0; text-transform: none; backdrop-filter: blur(6px); cursor: pointer; }
+  .finder select option { color: var(--ink); }
+  .finder-out { display: grid; grid-template-columns: 1fr 1.2fr .9fr; gap: 16px; max-width: 980px; margin: 24px auto 0; }
+  .finder-out.pop :global(.fo-col) { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  .finder-out.pop :global(.fo-col:nth-child(2)) { animation-delay: .08s; } .finder-out.pop :global(.fo-col:nth-child(3)) { animation-delay: .16s; }
+  .finder-out :global(.fo-col) { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px; backdrop-filter: blur(8px); }
+  .finder-out :global(h3) { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-l); margin: 0 0 12px; }
+  .finder-out :global(.fo-svc), .finder-out :global(.fo-prog) { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; background: rgba(255,255,255,.05); margin-bottom: 8px; transition: background .25s, transform .25s; }
+  .finder-out :global(.fo-prog) { justify-content: flex-start; font-size: 15px; }
+  .finder-out :global(.fo-svc:hover), .finder-out :global(.fo-prog:hover) { background: rgba(212,168,74,.2); transform: translateX(4px); }
+  .finder-out :global(.lvl) { flex: none; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(232,196,110,.18); color: var(--gold-l); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .finder-out :global(.fo-note) { font-size: 14px; color: #aab4cb; margin: 10px 0 0; }
+  .finder-out :global(.fo-cta p) { color: #c8cfe0; font-size: 15px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 900px) { .finder, .finder-out { grid-template-columns: 1fr; } }
+
+  /* Academy */
+  .academy { position: relative; overflow: hidden; }
+  .dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(rgba(212,168,74,.35) 1.4px, transparent 1.6px); background-size: 26px 26px; mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 20%, transparent 75%); animation: drift 30s linear infinite; }
+  @keyframes drift { to { background-position: 260px 130px; } }
+  .academy .wrap { position: relative; z-index: 1; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0 26px; }
+  .fact { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+  .fact :global(.ico) { flex: none; color: var(--gold); margin-top: 2px; }
+  .fact b { display: block; color: var(--ink); } .fact span { font-size: 14px; color: var(--mute); }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
+  .filters { display: grid; gap: 10px; margin-bottom: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 18px; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; transition: all .25s; }
+  .chip.sm { padding: 7px 14px; font-size: 14px; }
+  .chip:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .chip[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 10px 24px rgba(11,26,61,.25); }
+  .count { margin: 4px 0 0; font-size: 15px; color: var(--mute); } .count b { color: var(--ink); }
+  .progs { align-items: stretch; }
+  .prog { display: flex; flex-direction: column; opacity: 0; transform: translateY(26px) scale(.98); transition: transform .25s ease-out, box-shadow .35s, border-color .35s; will-change: transform; }
+  .prog.in { animation: cardin .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
+  @keyframes cardin { from { opacity: 0; transform: translateY(26px) scale(.98); } to { opacity: 1; transform: none; } }
+  .prog::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(212,168,74,.16), transparent 45%); opacity: 0; transition: opacity .3s; }
+  .prog:hover::before { opacity: 1; }
+  .prog-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .trk { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .trk-esg { background: #e6f4ea; color: #1c7a43; } .trk-acc { background: #fbf0dc; color: #96620f; } .trk-sys { background: #e7eefc; color: #1b3373; }
+  .lvl { font-size: 12px; font-weight: 700; color: var(--mute); }
+  .prog h3 { font-size: 19px; margin: 0 0 8px; } .prog p { font-size: 15px; margin: 0 0 14px; }
+  .fmt { margin-top: auto; font-size: 13px; color: var(--mute); border-top: 1px dashed var(--line); padding-top: 12px; }
+  .prog .go { margin-top: 10px; font-weight: 700; color: var(--navy-3); text-decoration: none; }
+  .prog .go:hover { color: var(--orange); }
+
+  /* In-house orbit */
+  .inhouse, .chain-sec { overflow-x: clip; }
+  .orbit { position: relative; width: min(420px, 90vw); aspect-ratio: 1; margin: 0 auto; opacity: 0; transform: scale(.9); transition: opacity .8s, transform .8s; }
+  .orbit.in { opacity: 1; transform: none; }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(212,168,74,.45); inset: 0; }
+  .r2 { inset: 16%; border-style: dashed; animation: spin 40s linear infinite reverse; } .r3 { inset: 32%; border-color: rgba(11,26,61,.15); }
+  .r1 { animation: spin 60s linear infinite; }
+  .core { position: absolute; inset: 39%; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--navy), var(--navy-3)); color: var(--gold-l); box-shadow: 0 20px 50px rgba(11,26,61,.35), 0 0 0 10px rgba(212,168,74,.12); animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 20px 50px rgba(11,26,61,.35), 0 0 0 22px rgba(212,168,74,.05); } }
+  .sat { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy-3); border: 1px solid var(--line); box-shadow: var(--shadow); animation: orbit 18s linear infinite; }
+  .s1 { --r: 190px; animation-delay: 0s; } .s2 { --r: 190px; animation-delay: -3.6s; } .s3 { --r: 132px; animation-duration: 13s; animation-delay: -6s; } .s4 { --r: 190px; animation-delay: -10.8s; } .s5 { --r: 132px; animation-duration: 13s; animation-delay: -12s; }
+  .s1, .s4 { color: #1c7a43; } .s2 { color: var(--orange); }
+  @keyframes orbit { from { transform: rotate(0) translateX(var(--r)) rotate(0); } to { transform: rotate(360deg) translateX(var(--r)) rotate(-360deg); } }
+  @media (max-width: 520px) { .s1, .s2, .s4 { --r: 150px; } .s3, .s5 { --r: 100px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dots, .r1, .r2, .core, .sat, .node::after { animation: none !important; }
+    .prog, .link, .orbit { opacity: 1 !important; transform: none !important; animation: none !important; }
+  }
+</style>

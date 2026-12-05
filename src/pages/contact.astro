@@ -17,7 +17,7 @@ import { site } from '../data/site.js';
           <div class="field"><label for="c_country">Country</label>
             <select id="c_country"><option>Qatar</option><option>Pakistan</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>United States</option><option>Other</option></select></div>
           <div class="field"><label for="c_service">Service needed</label>
-            <select id="c_service"><option>Audit &amp; Assurance</option><option>Taxation &amp; Compliance</option><option>Business Advisory</option><option>Accounting &amp; ERP</option><option>Umbrella ERP / UCG Audit</option><option>Back office for a US CPA firm</option><option>ESG &amp; Sustainability</option><option>Digital &amp; FinTech</option><option>Travels &amp; Tours</option><option>Not sure</option></select></div>
+            <select id="c_service"><option>Audit &amp; Assurance</option><option>Taxation &amp; Compliance</option><option>Business Advisory</option><option>Accounting &amp; ERP</option><option>Umbrella ERP / UCG Audit</option><option>Back office for a US CPA firm</option><option>ESG &amp; Sustainability</option><option>Training / UCG Academy</option><option>Digital &amp; FinTech</option><option>Travels &amp; Tours</option><option>Not sure</option></select></div>
         </div>
         <div class="field"><label for="c_msg">How can we help?</label><textarea id="c_msg"></textarea></div>
         <label class="form-note"><input type="checkbox" id="c_wa" style="width:auto" /> You may contact me on WhatsApp.</label><br />
@@ -37,6 +37,9 @@ import { site } from '../data/site.js';
 </Base>
 <script define:vars={{ endpoint: site.formEndpoint }}>
   const $ = (id) => document.getElementById(id);
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('service')) { const o = [...$('c_service').options].find((x) => x.text === qp.get('service')); if (o) $('c_service').value = o.text; }
+  if (qp.get('programme')) $('c_msg').value = `I'm interested in: ${qp.get('programme')}\nNumber of people: \nPreferred format (Doha / Islamabad / online LMS / in-house): `;
   $('contact').addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = $('c_email').value.trim();

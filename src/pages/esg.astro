@@ -1,13 +1,14 @@
 ---
 import ServicePage from '../components/ServicePage.astro';
+import EsgAcademy from '../components/EsgAcademy.astro';
 const p = {
-  title: 'ESG & Sustainability',
-  description: 'ESG strategy, sustainability reporting under IFRS S1 and S2, GRI and TCFD, carbon footprinting and ISAE 3000 assurance for companies in Pakistan and the GCC.',
+  title: 'ESG, Sustainability & UCG Academy',
+  description: 'ESG strategy, sustainability reporting under IFRS S1 and S2, GRI and TCFD, carbon footprinting and ISAE 3000 assurance for companies in Pakistan and the GCC, plus UCG Academy training in ESG, accounting and finance systems in Doha, Islamabad and online.',
   crumb: 'ESG & Sustainability',
   eyebrow: 'ESG & Sustainability',
   h1: 'Sustainability reporting that <em class="shine">investors and lenders trust.</em>',
   lead: 'ESG has moved from a voluntary extra to a reporting requirement. In Pakistan, IFRS S1 and S2 are being phased in for listed companies, and banks, buyers and investors across the Gulf now ask for credible data. We help you measure it, report it and have it assured.',
-  cta1: { href: '/contact.html', t: 'Book an ESG readiness call' }, cta2: { href: '#services', t: 'Our ESG services' },
+  cta1: { href: '/contact.html', t: 'Book an ESG readiness call' }, cta2: { href: '#academy', t: 'UCG Academy programmes' },
   glance: { t: 'Where you could start', icon: 'Leaf', items: [
     { icon: 'Gauge', t: 'Readiness assessment', d: 'Where you stand against IFRS S1 and S2 and GRI.' },
     { icon: 'Target', t: 'Materiality', d: 'The ESG topics that actually matter to your business.' },
@@ -71,6 +72,7 @@ const p = {
     { q: 'Do IFRS S1 and S2 apply to my company?', a: 'In Pakistan, the SECP is applying the standards to listed companies in phases, based on size, starting with reporting periods beginning on or after 1 July 2025. Unlisted companies are not required to report yet, but many are asked for the same data by banks and buyers.' },
     { q: 'Where should a first-time reporter start?', a: 'With a readiness assessment and a materiality exercise. They show what you need to report, what data you already have and what is missing, before you spend on a full report.' },
     { q: 'What is the difference between limited and reasonable assurance?', a: 'Limited assurance gives a negative-form conclusion based on fewer procedures, and is the usual starting point. Reasonable assurance is closer to a financial statement audit and involves more testing.' },
+    { q: 'How are UCG Academy programmes delivered?', a: 'In person at our Doha and Islamabad offices, online through our learning management system (LMS), or in-house for your team. Professional certification is through ICAP and other professional bodies. Dates and formats are agreed on request.' },
     { q: 'Can you calculate our carbon footprint?', a: 'Yes. We prepare greenhouse gas inventories under the GHG Protocol, starting with scope 1 and 2 emissions and adding scope 3 categories as your data improves.' }
   ],
   related: [
@@ -85,4 +87,6 @@ const p = {
   cta: { title: 'Start your <em class="gold">ESG journey</em>', text: 'Book a free readiness call to find out where you stand and what to report first.' }
 };
 ---
-<ServicePage p={p} />
+<ServicePage p={p}>
+  <EsgAcademy />
+</ServicePage>
