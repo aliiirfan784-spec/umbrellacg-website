@@ -43,6 +43,7 @@ export const site = {
     { href: '/services.html', label: 'Services' },
     { href: '/us-cpa-firms.html', label: 'For US CPA Firms' },
     { href: '/erp.html', label: 'Umbrella ERP' },
+    { href: '/esg.html#academy', label: 'Academy' },
     { href: '/industries.html', label: 'Industries' },
     { href: '/insights.html', label: 'Insights' },
     { href: '/tools.html', label: 'Free Tools' }
