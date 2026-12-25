@@ -2,10 +2,51 @@
 import '../styles/global.css';
 import { site } from '../data/site.js';
 import ChatBot from '../components/ChatBot.astro';
-const { title, description = 'Audit, tax, accounting, ERP and advisory for businesses in Pakistan, Qatar and the GCC, and back-office support for US CPA firms.', image = '/images/erp/audit-video-poster.jpg' } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const {
+  title,
+  seoTitle,
+  description = 'Audit, tax, accounting, ERP and advisory for businesses in Pakistan, Qatar and the GCC, and back-office support for US CPA firms.',
+  image = '/images/erp/audit-video-poster.jpg',
+  type = 'website',
+  noindex = false,
+  schema = []
+} = Astro.props;
+// Search results cut titles at about 60 characters, so long titles use the short brand "UCG".
+const pageTitle = seoTitle
+  ?? (title
+    ? (`${title} | ${site.name}`.length > 60 ? `${title} | UCG` : `${title} | ${site.name}`)
+    : `${site.name} | ${site.tagline}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+const ogImage = new URL(image, Astro.site);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://umbrellacg.com/#organization',
+  name: site.name,
+  alternateName: 'UCG',
+  slogan: site.tagline,
+  url: 'https://umbrellacg.com/',
+  logo: 'https://umbrellacg.com/images/ucg-logo.png',
+  image: 'https://umbrellacg.com/images/erp/audit-video-poster.jpg',
+  description: 'Audit, tax, accounting, ERP, ESG and advisory across Pakistan, Qatar and the GCC, plus back-office delivery for US CPA firms.',
+  email: site.email,
+  telephone: site.phones.qa,
+  founder: { '@type': 'Person', name: 'Ali Irfan', honorificSuffix: 'ACA', jobTitle: 'Chief Executive Officer', sameAs: [site.linkedin] },
+  areaServed: ['PK', 'QA', 'AE', 'SA', 'US'],
+  knowsAbout: ['Audit and assurance', 'Taxation', 'Bookkeeping', 'Payroll', 'IFRS', 'Odoo ERP', 'ESG reporting', 'Corporate tax', 'VAT'],
+  address: [
+    { '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' },
+    { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' }
+  ],
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phones.qa, email: site.email, areaServed: 'QA', availableLanguage: ['English'] },
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phones.pk[0], email: site.email, areaServed: 'PK', availableLanguage: ['English', 'Urdu'] }
+  ],
+  sameAs: [site.linkedinPage, site.youtube]
+};
+const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://umbrellacg.com/#website', name: site.name, url: 'https://umbrellacg.com/', publisher: { '@id': 'https://umbrellacg.com/#organization' } };
+const ldBlocks = [org, ...(path === '/' ? [webSite] : []), ...(Array.isArray(schema) ? schema : [schema])];
 ---
 <!doctype html>
 <html lang="en">
@@ -15,18 +56,23 @@ const path = Astro.url.pathname;
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <link rel="icon" href="/images/ucg-logo.png" />
+  <link rel="apple-touch-icon" href="/images/ucg-logo.png" />
+  <meta name="theme-color" content="#0b1a3d" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content={canonical} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL(image, Astro.site)} />
-  <meta property="og:type" content="website" />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:type" content={type} />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name,
-    url: 'https://umbrellacg.com', email: site.email, telephone: site.phones.qa,
-    areaServed: ['PK', 'QA', 'AE', 'SA', 'US'],
-    address: [{ '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' }, { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' }]
-  })} />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {ldBlocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
   <slot name="head" />
   <!-- Analytics: paste the Google Analytics 4 and LinkedIn Insight Tag snippets here when ready. -->
 </head>
@@ -35,7 +81,7 @@ const path = Astro.url.pathname;
   <header class="hdr">
     <div class="wrap hdr-in">
       <a class="brand" href="/">
-        <img src="/images/ucg-logo.png" alt="" width="40" height="40" />
+        <img src="/images/ucg-logo.png" alt="Umbrella Consulting Group logo" width="40" height="40" />
         <span><b>Umbrella Consulting Group</b><small>{site.tagline}</small></span>
       </a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>

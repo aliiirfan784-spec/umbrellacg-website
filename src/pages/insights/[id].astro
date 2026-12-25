@@ -9,7 +9,26 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.summary}>
+<Base title={post.data.title} description={post.data.summary} type="article" schema={[
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: post.data.title, description: post.data.summary,
+    datePublished: post.data.date.toISOString().slice(0, 10), dateModified: post.data.date.toISOString().slice(0, 10),
+    articleSection: post.data.category, about: post.data.market, inLanguage: 'en',
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    image: 'https://umbrellacg.com/images/erp/audit-video-poster.jpg',
+    author: { '@type': 'Person', name: 'Ali Irfan', honorificSuffix: 'ACA', url: 'https://umbrellacg.com/about.html' },
+    publisher: { '@id': 'https://umbrellacg.com/#organization' }
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://umbrellacg.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://umbrellacg.com/insights.html' },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: new URL(Astro.url.pathname, Astro.site).href }
+    ]
+  }
+]}>
   <section class="page-hero">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a> › <a href="/insights.html">Insights</a> › {post.data.market}</div>

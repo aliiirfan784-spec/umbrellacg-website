@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const markets = [...new Set(posts.map((p) => p.data.market))];
 ---
-<Base title="Insights" description="Tax updates and practical guidance for businesses in the UAE, Qatar, the GCC and the United States.">
+<Base seoTitle="Tax Updates for Qatar, UAE, Pakistan and the US | UCG" description="Tax updates and practical guidance from our chartered accountants for businesses in Qatar, the UAE, Pakistan, the GCC and US CPA firms.">
   <PageHero crumb="Insights" title='Insights &amp; <em class="gold">resources.</em>' lead="Regulatory updates and practical guidance written by our chartered accountants." />
   <section class="section" style="padding-bottom:0"><div class="wrap"><YouTubeLessons compact /></div></section>
   <section class="section">
