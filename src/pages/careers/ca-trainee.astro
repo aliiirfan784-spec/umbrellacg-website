@@ -10,14 +10,14 @@ const faqSchema = {
 const jobSchema = {
   '@context': 'https://schema.org', '@type': 'JobPosting',
   title: 'CA Trainee (Audit, Taxation, Advisory, ERPs)',
-  description: '<p>CA training for CAF qualified students in Audit, Taxation, Advisory and ERPs at Ali Irfan &amp; Co. Chartered Accountants, an ICAP-authorised Training Organisation working under the brand Umbrella Consulting Group. FTS 44 and above; earlier FTS can also apply. Stipend and exam leave as per ICAP rules. Offices: Islamabad and Faisalabad. Candidates from Central and South Punjab are especially welcome.</p>',
+  description: '<p>CA training for CAF qualified students in Audit, Taxation, Advisory and ERPs at Ali Irfan &amp; Co. Chartered Accountants, an ICAP-authorised Training Organisation working under the brand Umbrella Consulting Group. FTS 44 and above; earlier FTS can also apply. Stipend and exam leave as per ICAP rules. Offices: Islamabad and Faisalabad. Open to candidates from all over Pakistan.</p>',
   datePosted: '2026-12-24', validThrough: trainee.deadline, employmentType: ['INTERN', 'FULL_TIME'],
   hiringOrganization: { '@type': 'Organization', name: 'Ali Irfan & Co. Chartered Accountants (Umbrella Consulting Group)', sameAs: 'https://umbrellacg.com/', logo: 'https://umbrellacg.com/images/ucg-logo.png' },
   jobLocation: trainee.cities.map((c) => ({ '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: c, addressCountry: 'PK' } })),
   directApply: true, url: 'https://umbrellacg.com/careers/ca-trainee.html'
 };
 ---
-<Base seoTitle="CA Trainee Induction 2027 | Ali Irfan & Co. Chartered Accountants" description="CAF qualified? Apply online for CA training in Audit, Taxation, Advisory or ERPs at Ali Irfan & Co. Chartered Accountants. FTS 44 and above. Islamabad and Faisalabad offices; Central and South Punjab candidates welcome. Closes 15 January 2027." schema={[jobSchema, faqSchema]}>
+<Base seoTitle="CA Trainee Induction 2027 | Ali Irfan & Co. Chartered Accountants" description="CAF qualified? Apply online for CA training in Audit, Taxation, Advisory or ERPs at Ali Irfan & Co. Chartered Accountants. FTS 44 and above. Islamabad and Faisalabad offices, open to candidates across Pakistan. Closes 15 January 2027." schema={[jobSchema, faqSchema]}>
   <section class="cr-hero">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a> › <a href="/careers.html">Careers</a> › CA Trainee Induction 2027</div>
@@ -25,25 +25,25 @@ const jobSchema = {
         <div>
           <span class="badge-open" data-open><i></i> <span data-open-text>Applications open</span></span>
           <h1 style="margin-top:16px">CA Trainee <em class="shine">Induction 2027</em></h1>
-          <p class="lead">Now accepting applications from <b style="color:var(--gold-l)">CAF qualified</b> students for CA training in Audit, Taxation, Advisory and ERPs at {trainee.firm}, at our Islamabad and Faisalabad offices. Candidates from Central and South Punjab are especially welcome.</p>
+          <p class="lead">Now accepting applications from <b style="color:var(--gold-l)">CAF qualified</b> students for CA training in Audit, Taxation, Advisory and ERPs at {trainee.firm}, at our Islamabad and Faisalabad offices.</p>
           <div class="btns">
             <a class="btn btn-gold" href="/careers/apply.html">Apply online <Icon name="ArrowRight" size={18} /></a>
             <a class="btn btn-ghost" href="#process">How selection works</a>
           </div>
+        </div>
+        <div class="card glance" aria-label="At a glance">
+          <span class="eyebrow" style="margin-bottom:6px">At a glance</span>
+          <dl>
+            <dt>Eligibility</dt><dd>CAF qualified</dd>
+            <dt>Attempt</dt><dd>FTS 44 and above (earlier FTS welcome)</dd>
+            <dt>Departments</dt><dd>Audit, Taxation, Advisory, ERPs</dd>
+            <dt>Offices</dt><dd>{trainee.offices}</dd>
+            <dt>Last date</dt><dd>{trainee.deadlineLabel}</dd>
+          </dl>
           <div class="countdown" id="cd" aria-label="Time left to apply">
             <div><b data-k="d">--</b><span>Days</span></div><div><b data-k="h">--</b><span>Hours</span></div><div><b data-k="m">--</b><span>Minutes</span></div>
           </div>
         </div>
-        <div class="steps-art" aria-hidden="true">
-          <svg class="line" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M40 150 L140 112 L240 74 L340 36 L392 14" /><circle cx="40" cy="150" r="6" style="animation-delay:1s" /><circle cx="140" cy="112" r="6" style="animation-delay:1.3s" /><circle cx="240" cy="74" r="6" style="animation-delay:1.6s" /><circle cx="340" cy="36" r="6" style="animation-delay:1.9s" /></svg>
-          {trainee.departments.map((d, i) => <div class={`bar b${i + 1}`} style={`--d:${i * 150}ms`}><Icon name={d.icon} size={22} />{d.key}</div>)}
-        </div>
-      </div>
-      <div class="facts">
-        <div><small>Eligibility</small><b>CAF qualified</b></div>
-        <div><small>Attempt</small><b>FTS 44 and above</b></div>
-        <div><small>Offices</small><b>{trainee.offices}</b></div>
-        <div><small>Last date</small><b>{trainee.deadlineLabel}</b></div>
       </div>
     </div>
   </section>
@@ -112,7 +112,7 @@ const jobSchema = {
         <div class="card" style="margin-top:20px">
           <h3>Visit us</h3>
           <p style="margin:0 0 10px"><b>Islamabad office:</b> 39 - Linear Commercial, Safari Valley, Sector E, Phase 8, Bahria Town, Rawalpindi / Islamabad</p>
-          <p style="margin:0"><b>Faisalabad office:</b> serving candidates and clients across Central and South Punjab</p>
+          <p style="margin:0"><b>Faisalabad office:</b> Faisalabad, Punjab</p>
         </div>
       </div>
       <div class="faq">{trainee.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>

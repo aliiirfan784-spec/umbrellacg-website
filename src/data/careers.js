@@ -8,7 +8,7 @@ export const trainee = {
   deadlineLabel: '15 January 2027',
   cities: ['Islamabad', 'Faisalabad'],
   offices: 'Islamabad and Faisalabad',
-  regions: 'Candidates from Central and South Punjab are especially welcome.',
+  regions: 'Applications are open to CAF qualified candidates from all over Pakistan.',
   fts: 'FTS 44 and above. Earlier FTS can also apply.',
   departments: [
     {
@@ -51,7 +51,7 @@ export const trainee = {
     { q: 'Which firm will I train with?', a: 'Your training contract will be with Ali Irfan & Co. Chartered Accountants, an ICAP-authorised Training Organisation working under the brand Umbrella Consulting Group.' },
     { q: 'What about stipend and exam leave?', a: 'Stipend and exam leave are as per ICAP rules.' },
     { q: 'Where will I be based?', a: 'At our Islamabad office (Bahria Town, Rawalpindi / Islamabad) or our Faisalabad office. Tell us your preferred office in the application.' },
-    { q: 'I live in South or Central Punjab. Can I apply?', a: 'Yes. We especially welcome candidates from Central and South Punjab, including Faisalabad, Multan, Bahawalpur, Sargodha, Jhang, Sahiwal, Dera Ghazi Khan and Rahim Yar Khan. Choose the office that suits you best.' },
+    { q: 'I live outside Islamabad and Faisalabad. Can I apply?', a: 'Yes. Applications are open to candidates from all over Pakistan. Choose the office that suits you best.' },
     { q: 'Can I choose my department?', a: 'Yes. Pick a first and a second choice from Audit, Taxation, Advisory and ERPs. We try to place you in your first choice.' },
     { q: 'What file types can I upload?', a: 'PDF, Word (DOC, DOCX) or images (JPG, PNG). Keep all your files together under 8 MB.' },
     { q: 'What is the last date to apply?', a: 'Applications close on 15 January 2027.' },

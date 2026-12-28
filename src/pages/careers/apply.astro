@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { trainee } from '../../data/careers.js';
 import '../../styles/careers.css';
-const homeCities = ['Faisalabad', 'Multan', 'Bahawalpur', 'Sargodha', 'Jhang', 'Toba Tek Singh', 'Chiniot', 'Sahiwal', 'Okara', 'Pakpattan', 'Vehari', 'Khanewal', 'Lodhran', 'Bahawalnagar', 'Rahim Yar Khan', 'Dera Ghazi Khan', 'Muzaffargarh', 'Layyah', 'Bhakkar', 'Mianwali', 'Khushab', 'Lahore', 'Kasur', 'Sheikhupura', 'Gujranwala', 'Hafizabad', 'Mandi Bahauddin', 'Gujrat', 'Sialkot', 'Islamabad', 'Rawalpindi', 'Attock', 'Jhelum', 'Chakwal', 'Karachi', 'Hyderabad', 'Peshawar', 'Mardan', 'Abbottabad', 'Quetta', 'Other'];
+const homeCities = ['Abbottabad', 'Attock', 'Bahawalnagar', 'Bahawalpur', 'Bhakkar', 'Chakwal', 'Chiniot', 'Dera Ghazi Khan', 'Dera Ismail Khan', 'Faisalabad', 'Gilgit', 'Gujranwala', 'Gujrat', 'Hafizabad', 'Hyderabad', 'Islamabad', 'Jhang', 'Jhelum', 'Karachi', 'Kasur', 'Khanewal', 'Khushab', 'Kohat', 'Lahore', 'Larkana', 'Layyah', 'Lodhran', 'Mandi Bahauddin', 'Mardan', 'Mianwali', 'Mirpur', 'Multan', 'Muzaffarabad', 'Muzaffargarh', 'Okara', 'Pakpattan', 'Peshawar', 'Quetta', 'Rahim Yar Khan', 'Rawalpindi', 'Sahiwal', 'Sargodha', 'Sheikhupura', 'Sialkot', 'Sukkur', 'Swat', 'Toba Tek Singh', 'Vehari', 'Wah Cantt', 'Other'];
 const steps = ['Personal details', 'CAF and education', 'Preferences', 'Documents', 'Review and submit'];
 const depts = trainee.departments.map((d) => d.key);
 ---
@@ -51,7 +51,7 @@ const depts = trainee.departments.map((d) => d.key);
               <div class="field"><label for="mobile">Mobile number <span class="req">*</span></label><input id="mobile" name="mobile" type="tel" required autocomplete="tel" placeholder="03XX-XXXXXXX" /><div class="msg">Please enter your mobile number.</div></div>
               <div class="field"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" placeholder="If different from mobile" /></div>
               <div class="field"><label for="home_city">City you live in <span class="req">*</span></label><select id="home_city" name="home_city" required><option value="">Select</option>{homeCities.map((c) => <option>{c}</option>)}</select><div class="msg">Please choose your city.</div></div>
-              <div class="field"><label for="region">Region <span class="req">*</span></label><select id="region" name="region" required><option value="">Select</option><option>Central Punjab</option><option>South Punjab</option><option>North Punjab / Islamabad</option><option>Other province</option></select><div class="msg">Please choose your region.</div></div>
+              <div class="field"><label for="region">Province / region <span class="req">*</span></label><select id="region" name="region" required><option value="">Select</option><option>Punjab (Central)</option><option>Punjab (South)</option><option>Punjab (North)</option><option>Islamabad Capital Territory</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Gilgit-Baltistan / AJK</option></select><div class="msg">Please choose your province or region.</div></div>
               <div class="field"><label for="home_city_other">If other, which city?</label><input id="home_city_other" name="home_city_other" /></div>
               <div class="field full"><label for="address">Current address</label><input id="address" name="address" autocomplete="street-address" /></div>
             </div>

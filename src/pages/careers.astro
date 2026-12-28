@@ -11,17 +11,8 @@ const why = [
   { icon: 'BookOpen', t: 'Learning beyond the syllabus', d: 'Sessions from UCG Academy in ESG, accounting and finance systems, alongside your CA studies.' },
   { icon: 'Building2', t: 'A modern workplace', d: 'A dedicated office building in Bahria Town, Rawalpindi / Islamabad, with a full workstation for every team member.' }
 ];
-const jobSchema = {
-  '@context': 'https://schema.org', '@type': 'JobPosting',
-  title: 'CA Trainee (Audit, Taxation, Advisory, ERPs)',
-  description: '<p>Ali Irfan &amp; Co. Chartered Accountants (Umbrella Consulting Group) is accepting applications from CAF qualified students for CA training in Audit, Taxation, Advisory and ERPs. FTS 44 and above; earlier FTS can also apply. Stipend and exam leave as per ICAP rules.</p>',
-  datePosted: '2026-12-24', validThrough: trainee.deadline, employmentType: ['INTERN', 'FULL_TIME'],
-  hiringOrganization: { '@type': 'Organization', name: 'Ali Irfan & Co. Chartered Accountants (Umbrella Consulting Group)', sameAs: 'https://umbrellacg.com/', logo: 'https://umbrellacg.com/images/ucg-logo.png' },
-  jobLocation: trainee.cities.map((c) => ({ '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: c, addressCountry: 'PK' } })),
-  directApply: true, url: 'https://umbrellacg.com/careers/ca-trainee.html'
-};
 ---
-<Base seoTitle="Careers at Umbrella Consulting Group | CA Trainee Induction 2027" description="Build your career at Umbrella Consulting Group and Ali Irfan & Co. Chartered Accountants. CA trainee induction 2027 is open for CAF qualified students at our Islamabad and Faisalabad offices. Candidates from Central and South Punjab especially welcome." schema={jobSchema}>
+<Base seoTitle="Careers at Umbrella Consulting Group | CA Trainee Induction 2027" description="Build your career at Umbrella Consulting Group and Ali Irfan & Co. Chartered Accountants. CA Trainee Induction 2027 is open to CAF qualified students from all over Pakistan.">
   <section class="cr-hero">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a> › Careers</div>
@@ -60,7 +51,7 @@ const jobSchema = {
           <p style="margin:0 0 8px">CA training contracts for CAF qualified students in Audit, Taxation, Advisory and ERPs, with {trainee.firm}.</p>
           <div class="meta">
             <span><Icon name="MapPin" size={16} /> {trainee.offices} offices</span>
-            <span><Icon name="Users" size={16} /> Central and South Punjab candidates welcome</span>
+            <span><Icon name="Users" size={16} /> Open to candidates across Pakistan</span>
             <span><Icon name="GraduationCap" size={16} /> CAF qualified, FTS 44 and above</span>
             <span><Icon name="CalendarClock" size={16} /> Closes {trainee.deadlineLabel}</span>
           </div>
@@ -87,16 +78,6 @@ const jobSchema = {
       <div class="grid g3" style="margin-top:30px">
         {why.map((w, i) => <div class="card rv" style={`--d:${(i % 3) * 90}ms`}><div class="dept"><div class="ic"><Icon name={w.icon} /></div></div><h3>{w.t}</h3><p style="margin:0">{w.d}</p></div>)}
       </div>
-    </div>
-  </section>
-
-  <section class="section dark">
-    <div class="wrap">
-      <div class="center"><span class="eyebrow">How we hire</span><h2>From application to <em class="gold">training contract</em></h2></div>
-      <ol class="tl" style="margin-top:40px;padding:0">
-        {trainee.steps.map((s) => <li><b>{s.t}</b><p>{s.d}</p></li>)}
-      </ol>
-      <div class="center btns" style="justify-content:center;margin-top:40px"><a class="btn btn-gold" href="/careers/apply.html">Start your application</a></div>
     </div>
   </section>
 
