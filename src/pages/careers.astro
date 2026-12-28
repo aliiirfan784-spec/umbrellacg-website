@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { trainee } from '../data/careers.js';
+import '../styles/careers.css';
+const why = [
+  { icon: 'Briefcase', t: 'Real client work from week one', d: 'Audit, tax, advisory and ERP engagements for businesses in Pakistan and the Gulf, under the guidance of qualified chartered accountants.' },
+  { icon: 'Monitor', t: 'Technology-led practice', d: 'Work with Odoo and SAP, and with our own Umbrella ERP and UCG Audit software, built in-house.' },
+  { icon: 'Globe', t: 'Pakistan and the Gulf', d: 'A firm with offices in Islamabad and Doha, serving clients across Pakistan, Qatar and the GCC, and US CPA firms.' },
+  { icon: 'GraduationCap', t: 'ICAP training organisation', d: 'Ali Irfan & Co. is an ICAP-authorised Training Organisation. Stipend and exam leave are as per ICAP rules.' },
+  { icon: 'BookOpen', t: 'Learning beyond the syllabus', d: 'Sessions from UCG Academy in ESG, accounting and finance systems, alongside your CA studies.' },
+  { icon: 'Building2', t: 'A modern workplace', d: 'A dedicated office building in Bahria Town, Rawalpindi / Islamabad, with a full workstation for every team member.' }
+];
+const jobSchema = {
+  '@context': 'https://schema.org', '@type': 'JobPosting',
+  title: 'CA Trainee (Audit, Taxation, Advisory, ERPs)',
+  description: '<p>Ali Irfan &amp; Co. Chartered Accountants (Umbrella Consulting Group) is accepting applications from CAF qualified students for CA training in Audit, Taxation, Advisory and ERPs. FTS 44 and above; earlier FTS can also apply. Stipend and exam leave as per ICAP rules.</p>',
+  datePosted: '2026-12-24', validThrough: trainee.deadline, employmentType: ['INTERN', 'FULL_TIME'],
+  hiringOrganization: { '@type': 'Organization', name: 'Ali Irfan & Co. Chartered Accountants (Umbrella Consulting Group)', sameAs: 'https://umbrellacg.com/', logo: 'https://umbrellacg.com/images/ucg-logo.png' },
+  jobLocation: trainee.cities.map((c) => ({ '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: c, addressCountry: 'PK' } })),
+  directApply: true, url: 'https://umbrellacg.com/careers/ca-trainee.html'
+};
+---
+<Base seoTitle="Careers at Umbrella Consulting Group | CA Trainee Induction 2027" description="Build your career at Umbrella Consulting Group and Ali Irfan & Co. Chartered Accountants. CA trainee induction 2027 is open for CAF qualified students in Islamabad, Rawalpindi and Faisalabad." schema={jobSchema}>
+  <section class="cr-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> › Careers</div>
+      <div class="cr-hero-grid">
+        <div>
+          <span class="badge-open" data-open><i></i> <span data-open-text>Now hiring: CA trainees</span></span>
+          <h1 style="margin-top:16px">Start your career where the <em class="shine">work is real.</em></h1>
+          <p class="lead">Join a growing firm of chartered accountants working across audit, tax, advisory and ERP, for clients in Pakistan, the Gulf and the United States.</p>
+          <div class="btns">
+            <a class="btn btn-gold" href="/careers/apply.html">Apply as a CA trainee <Icon name="ArrowRight" size={18} /></a>
+            <a class="btn btn-ghost" href="#open">See open programmes</a>
+          </div>
+        </div>
+        <div class="steps-art" aria-hidden="true">
+          <svg class="line" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M40 150 L140 112 L240 74 L340 36 L392 14" /><circle cx="40" cy="150" r="6" style="animation-delay:1s" /><circle cx="140" cy="112" r="6" style="animation-delay:1.3s" /><circle cx="240" cy="74" r="6" style="animation-delay:1.6s" /><circle cx="340" cy="36" r="6" style="animation-delay:1.9s" /></svg>
+          {trainee.departments.map((d, i) => <div class={`bar b${i + 1}`} style={`--d:${i * 150}ms`}><Icon name={d.icon} size={22} />{d.key}</div>)}
+        </div>
+      </div>
+      <div class="facts">
+        <div><small>Training organisation</small><b>ICAP-authorised</b></div>
+        <div><small>Offices</small><b>Islamabad and Doha</b></div>
+        <div><small>Departments</small><b>Audit, Tax, Advisory, ERPs</b></div>
+        <div><small>Applications close</small><b>{trainee.deadlineLabel}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="open">
+    <div class="wrap">
+      <span class="eyebrow">Open programmes</span>
+      <h2>Opportunities <em class="gold">open now</em></h2>
+      <div class="card role rv" style="margin-top:24px">
+        <div>
+          <span class="badge-open" data-open style="background:#e9f7ef;color:#1f7a4d;border-color:#bfe6cf"><i></i> <span data-open-text>Open</span></span>
+          <h3 style="margin-top:10px">{trainee.title}</h3>
+          <p style="margin:0 0 8px">CA training contracts for CAF qualified students in Audit, Taxation, Advisory and ERPs, with {trainee.firm}.</p>
+          <div class="meta">
+            <span><Icon name="MapPin" size={16} /> {trainee.cities.join(', ')}</span>
+            <span><Icon name="GraduationCap" size={16} /> CAF qualified, FTS 44 and above</span>
+            <span><Icon name="CalendarClock" size={16} /> Closes {trainee.deadlineLabel}</span>
+          </div>
+        </div>
+        <div class="btns" style="margin-top:0">
+          <a class="btn btn-outline" href="/careers/ca-trainee.html">View programme</a>
+          <a class="btn btn-primary" href="/careers/apply.html">Apply now</a>
+        </div>
+      </div>
+      <div class="card role rv" style="margin-top:16px;--d:100ms">
+        <div>
+          <h3>Experienced professionals</h3>
+          <p style="margin:0 0 8px">Qualified or part-qualified accountants, ERP consultants and tax specialists. We are always glad to hear from good people.</p>
+          <div class="meta"><span><Icon name="MapPin" size={16} /> Islamabad and Doha</span><span><Icon name="Mail" size={16} /> Send your CV by email</span></div>
+        </div>
+        <div class="btns" style="margin-top:0"><a class="btn btn-outline" href="mailto:info@umbrellacg.com?subject=Experienced%20hire%20-%20CV">Email your CV</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">Why join us</span><h2>Grow with a firm that <em class="gold">builds things</em></h2></div>
+      <div class="grid g3" style="margin-top:30px">
+        {why.map((w, i) => <div class="card rv" style={`--d:${(i % 3) * 90}ms`}><div class="dept"><div class="ic"><Icon name={w.icon} /></div></div><h3>{w.t}</h3><p style="margin:0">{w.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">How we hire</span><h2>From application to <em class="gold">training contract</em></h2></div>
+      <ol class="tl" style="margin-top:40px;padding:0">
+        {trainee.steps.map((s) => <li><b>{s.t}</b><p>{s.d}</p></li>)}
+      </ol>
+      <div class="center btns" style="justify-content:center;margin-top:40px"><a class="btn btn-gold" href="/careers/apply.html">Start your application</a></div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap">
+      <h2>Know someone who has just cleared CAF?</h2>
+      <p class="lead">Share this page with them. Applications for the 2027 induction close on {trainee.deadlineLabel}.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn btn-primary" href="/careers/ca-trainee.html">Programme details</a>
+        <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fumbrellacg.com%2Fcareers%2Fca-trainee.html">Share on LinkedIn</a>
+        <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/?text=CA%20Trainee%20Induction%202027%20at%20Ali%20Irfan%20%26%20Co.%20Chartered%20Accountants.%20Apply%20online%3A%20https%3A%2F%2Fumbrellacg.com%2Fcareers%2Fca-trainee.html">Share on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<script is:inline define:vars={{ deadline: trainee.deadline }}>
+  if (Date.now() > Date.parse(deadline)) {
+    document.querySelectorAll('[data-open]').forEach((b) => { b.classList.add('badge-closed'); });
+    document.querySelectorAll('[data-open-text]').forEach((t) => { t.textContent = 'Applications closed'; });
+  }
+</script>

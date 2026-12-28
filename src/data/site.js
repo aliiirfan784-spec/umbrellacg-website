@@ -51,6 +51,7 @@ export const site = {
     { href: '/esg.html#academy', label: 'Academy' },
     { href: '/industries.html', label: 'Industries' },
     { href: '/insights.html', label: 'Insights' },
-    { href: '/tools.html', label: 'Free Tools' }
+    { href: '/tools.html', label: 'Free Tools' },
+    { href: '/careers.html', label: 'Careers' }
   ]
 };

@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { trainee } from '../../data/careers.js';
+import '../../styles/careers.css';
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: trainee.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+};
+const jobSchema = {
+  '@context': 'https://schema.org', '@type': 'JobPosting',
+  title: 'CA Trainee (Audit, Taxation, Advisory, ERPs)',
+  description: '<p>CA training for CAF qualified students in Audit, Taxation, Advisory and ERPs at Ali Irfan &amp; Co. Chartered Accountants, an ICAP-authorised Training Organisation working under the brand Umbrella Consulting Group. FTS 44 and above; earlier FTS can also apply. Stipend and exam leave as per ICAP rules. Locations: Islamabad, Rawalpindi and Faisalabad.</p>',
+  datePosted: '2026-12-24', validThrough: trainee.deadline, employmentType: ['INTERN', 'FULL_TIME'],
+  hiringOrganization: { '@type': 'Organization', name: 'Ali Irfan & Co. Chartered Accountants (Umbrella Consulting Group)', sameAs: 'https://umbrellacg.com/', logo: 'https://umbrellacg.com/images/ucg-logo.png' },
+  jobLocation: trainee.cities.map((c) => ({ '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: c, addressCountry: 'PK' } })),
+  directApply: true, url: 'https://umbrellacg.com/careers/ca-trainee.html'
+};
+---
+<Base seoTitle="CA Trainee Induction 2027 | Ali Irfan & Co. Chartered Accountants" description="CAF qualified? Apply online for CA training in Audit, Taxation, Advisory or ERPs at Ali Irfan & Co. Chartered Accountants. FTS 44 and above. Islamabad, Rawalpindi, Faisalabad. Closes 15 January 2027." schema={[jobSchema, faqSchema]}>
+  <section class="cr-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> › <a href="/careers.html">Careers</a> › CA Trainee Induction 2027</div>
+      <div class="cr-hero-grid">
+        <div>
+          <span class="badge-open" data-open><i></i> <span data-open-text>Applications open</span></span>
+          <h1 style="margin-top:16px">CA Trainee <em class="shine">Induction 2027</em></h1>
+          <p class="lead">Now accepting applications from <b style="color:var(--gold-l)">CAF qualified</b> students for CA training in Audit, Taxation, Advisory and ERPs at {trainee.firm}.</p>
+          <div class="btns">
+            <a class="btn btn-gold" href="/careers/apply.html">Apply online <Icon name="ArrowRight" size={18} /></a>
+            <a class="btn btn-ghost" href="#process">How selection works</a>
+          </div>
+          <div class="countdown" id="cd" aria-label="Time left to apply">
+            <div><b data-k="d">--</b><span>Days</span></div><div><b data-k="h">--</b><span>Hours</span></div><div><b data-k="m">--</b><span>Minutes</span></div>
+          </div>
+        </div>
+        <div class="steps-art" aria-hidden="true">
+          <svg class="line" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M40 150 L140 112 L240 74 L340 36 L392 14" /><circle cx="40" cy="150" r="6" style="animation-delay:1s" /><circle cx="140" cy="112" r="6" style="animation-delay:1.3s" /><circle cx="240" cy="74" r="6" style="animation-delay:1.6s" /><circle cx="340" cy="36" r="6" style="animation-delay:1.9s" /></svg>
+          {trainee.departments.map((d, i) => <div class={`bar b${i + 1}`} style={`--d:${i * 150}ms`}><Icon name={d.icon} size={22} />{d.key}</div>)}
+        </div>
+      </div>
+      <div class="facts">
+        <div><small>Eligibility</small><b>CAF qualified</b></div>
+        <div><small>Attempt</small><b>FTS 44 and above</b></div>
+        <div><small>Locations</small><b>{trainee.cities.join(', ')}</b></div>
+        <div><small>Last date</small><b>{trainee.deadlineLabel}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Choose your department</span>
+      <h2>Four departments. <em class="gold">One training contract.</em></h2>
+      <p class="lead">Pick a first and second choice when you apply. Each department gives you the client exposure ICAP training is built on.</p>
+      <div class="grid g4" style="margin-top:28px">
+        {trainee.departments.map((d, i) => (
+          <div class="card dept rv" style={`--d:${i * 90}ms`}>
+            <div class="ic"><Icon name={d.icon} /></div>
+            <h3>{d.key}</h3>
+            <p style="margin:0;font-size:15px">{d.blurb}</p>
+            <ul>{d.work.map((w) => <li>{w}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:start">
+      <div class="rv">
+        <span class="eyebrow">Who can apply</span>
+        <h2>Eligibility</h2>
+        <ul class="ticks">
+          <li>You have cleared CAF.</li>
+          <li>{trainee.fts}</li>
+          <li>You are ready to register an ICAP training contract.</li>
+          <li>You can work from Islamabad, Rawalpindi or Faisalabad.</li>
+        </ul>
+        <h3 style="margin-top:28px">What you can expect</h3>
+        <ul class="ticks">
+          <li>Stipend as per ICAP rules.</li>
+          <li>Exam leave as per ICAP rules.</li>
+          <li>Hands-on work with Odoo, SAP and our own ERP and audit software.</li>
+          <li>Engagements for clients in Pakistan and the Gulf.</li>
+        </ul>
+      </div>
+      <div class="card rv" style="--d:120ms">
+        <span class="eyebrow">Before you start</span>
+        <h3>Keep these documents ready</h3>
+        <ul class="ticks">{trainee.documents.map((d) => <li>{d}</li>)}</ul>
+        <p class="form-note" style="margin-top:14px">PDF, Word, JPG or PNG. Keep all files together under 8 MB. The application takes about 10 minutes, and your details are saved on this device as you go.</p>
+        <a class="btn btn-primary" href="/careers/apply.html" style="margin-top:8px">Start your application</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="process">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">Selection process</span><h2>Five steps to your <em class="gold">training contract</em></h2></div>
+      <ol class="tl" style="margin-top:40px;padding:0">{trainee.steps.map((s) => <li><b>{s.t}</b><p>{s.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid g2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently asked <em class="gold">questions</em></h2>
+        <p>Still unsure? Email <a href="mailto:info@umbrellacg.com?subject=CA%20Trainee%20query">info@umbrellacg.com</a> with the subject "CA Trainee query".</p>
+        <div class="card" style="margin-top:20px">
+          <h3>Visit us</h3>
+          <p style="margin:0">Islamabad office: 39 - Linear Commercial, Safari Valley, Sector E, Phase 8, Bahria Town, Rawalpindi / Islamabad</p>
+        </div>
+      </div>
+      <div class="faq">{trainee.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap">
+      <h2>Ready to <em class="gold">apply?</em></h2>
+      <p class="lead">Applications close on {trainee.deadlineLabel}. Apply early: we review applications as they arrive.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn btn-primary" href="/careers/apply.html">Apply online</a>
+        <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fumbrellacg.com%2Fcareers%2Fca-trainee.html">Share on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+  <div class="apply-bar"><div><b>CA Trainee 2027</b><br /><small>Closes {trainee.deadlineLabel}</small></div><a class="btn btn-gold" href="/careers/apply.html" style="padding:10px 16px">Apply</a></div>
+</Base>
+<script is:inline define:vars={{ deadline: trainee.deadline }}>
+  const end = Date.parse(deadline);
+  const cd = document.getElementById('cd');
+  const tick = () => {
+    const ms = end - Date.now();
+    if (ms <= 0) {
+      cd.innerHTML = '<div style="min-width:auto"><b style="font-size:20px">Applications closed</b></div>';
+      document.querySelectorAll('[data-open]').forEach((b) => b.classList.add('badge-closed'));
+      document.querySelectorAll('[data-open-text]').forEach((t) => { t.textContent = 'Applications closed'; });
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    cd.querySelector('[data-k=d]').textContent = Math.floor(s / 86400);
+    cd.querySelector('[data-k=h]').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+    cd.querySelector('[data-k=m]').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+    setTimeout(tick, 30000);
+  };
+  tick();
+</script>
