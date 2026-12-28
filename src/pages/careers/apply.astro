@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { trainee } from '../../data/careers.js';
 import '../../styles/careers.css';
-const homeCities = ['Islamabad', 'Rawalpindi', 'Faisalabad', 'Lahore', 'Karachi', 'Peshawar', 'Multan', 'Gujranwala', 'Sialkot', 'Sargodha', 'Jhang', 'Bahawalpur', 'Abbottabad', 'Attock', 'Jhelum', 'Chakwal', 'Mardan', 'Quetta', 'Hyderabad', 'Sahiwal', 'Okara', 'Toba Tek Singh', 'Other'];
+const homeCities = ['Faisalabad', 'Multan', 'Bahawalpur', 'Sargodha', 'Jhang', 'Toba Tek Singh', 'Chiniot', 'Sahiwal', 'Okara', 'Pakpattan', 'Vehari', 'Khanewal', 'Lodhran', 'Bahawalnagar', 'Rahim Yar Khan', 'Dera Ghazi Khan', 'Muzaffargarh', 'Layyah', 'Bhakkar', 'Mianwali', 'Khushab', 'Lahore', 'Kasur', 'Sheikhupura', 'Gujranwala', 'Hafizabad', 'Mandi Bahauddin', 'Gujrat', 'Sialkot', 'Islamabad', 'Rawalpindi', 'Attock', 'Jhelum', 'Chakwal', 'Karachi', 'Hyderabad', 'Peshawar', 'Mardan', 'Abbottabad', 'Quetta', 'Other'];
 const steps = ['Personal details', 'CAF and education', 'Preferences', 'Documents', 'Review and submit'];
 const depts = trainee.departments.map((d) => d.key);
 ---
@@ -51,6 +51,7 @@ const depts = trainee.departments.map((d) => d.key);
               <div class="field"><label for="mobile">Mobile number <span class="req">*</span></label><input id="mobile" name="mobile" type="tel" required autocomplete="tel" placeholder="03XX-XXXXXXX" /><div class="msg">Please enter your mobile number.</div></div>
               <div class="field"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" placeholder="If different from mobile" /></div>
               <div class="field"><label for="home_city">City you live in <span class="req">*</span></label><select id="home_city" name="home_city" required><option value="">Select</option>{homeCities.map((c) => <option>{c}</option>)}</select><div class="msg">Please choose your city.</div></div>
+              <div class="field"><label for="region">Region <span class="req">*</span></label><select id="region" name="region" required><option value="">Select</option><option>Central Punjab</option><option>South Punjab</option><option>North Punjab / Islamabad</option><option>Other province</option></select><div class="msg">Please choose your region.</div></div>
               <div class="field"><label for="home_city_other">If other, which city?</label><input id="home_city_other" name="home_city_other" /></div>
               <div class="field full"><label for="address">Current address</label><input id="address" name="address" autocomplete="street-address" /></div>
             </div>
@@ -84,8 +85,8 @@ const depts = trainee.departments.map((d) => d.key);
               <div class="choice" data-req="dept_1">{depts.map((d) => <label><input type="radio" name="dept_1" value={d} required /><span>{d}</span></label>)}</div><div class="msg">Please choose a department.</div></div>
             <div class="field"><label>Second choice department</label>
               <div class="choice">{depts.map((d) => <label><input type="radio" name="dept_2" value={d} /><span>{d}</span></label>)}<label><input type="radio" name="dept_2" value="No preference" /><span>No preference</span></label></div></div>
-            <div class="field"><label>Preferred city <span class="req">*</span></label>
-              <div class="choice" data-req="pref_city">{trainee.cities.map((c) => <label><input type="radio" name="pref_city" value={c} required /><span>{c}</span></label>)}</div><div class="msg">Please choose a city.</div></div>
+            <div class="field"><label>Preferred office <span class="req">*</span></label>
+              <div class="choice" data-req="pref_city">{trainee.cities.map((c) => <label><input type="radio" name="pref_city" value={c} required /><span>{c}</span></label>)}</div><div class="msg">Please choose an office.</div></div>
             <div class="fgrid">
               <div class="field"><label for="start">When can you start?</label><select id="start" name="start"><option value="">Select</option><option>Immediately</option><option>Within 2 weeks</option><option>Within a month</option><option>After my next exam</option></select></div>
               <div class="field"><label for="excel">MS Excel skill</label><select id="excel" name="excel"><option value="">Select</option><option>Basic</option><option>Intermediate</option><option>Advanced</option></select></div>

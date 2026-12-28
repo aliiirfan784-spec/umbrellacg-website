@@ -6,7 +6,7 @@ import '../styles/careers.css';
 const why = [
   { icon: 'Briefcase', t: 'Real client work from week one', d: 'Audit, tax, advisory and ERP engagements for businesses in Pakistan and the Gulf, under the guidance of qualified chartered accountants.' },
   { icon: 'Monitor', t: 'Technology-led practice', d: 'Work with Odoo and SAP, and with our own Umbrella ERP and UCG Audit software, built in-house.' },
-  { icon: 'Globe', t: 'Pakistan and the Gulf', d: 'A firm with offices in Islamabad and Doha, serving clients across Pakistan, Qatar and the GCC, and US CPA firms.' },
+  { icon: 'Globe', t: 'Pakistan and the Gulf', d: 'A firm with offices in Islamabad, Faisalabad and Doha, serving clients across Pakistan, Qatar and the GCC, and US CPA firms.' },
   { icon: 'GraduationCap', t: 'ICAP training organisation', d: 'Ali Irfan & Co. is an ICAP-authorised Training Organisation. Stipend and exam leave are as per ICAP rules.' },
   { icon: 'BookOpen', t: 'Learning beyond the syllabus', d: 'Sessions from UCG Academy in ESG, accounting and finance systems, alongside your CA studies.' },
   { icon: 'Building2', t: 'A modern workplace', d: 'A dedicated office building in Bahria Town, Rawalpindi / Islamabad, with a full workstation for every team member.' }
@@ -21,7 +21,7 @@ const jobSchema = {
   directApply: true, url: 'https://umbrellacg.com/careers/ca-trainee.html'
 };
 ---
-<Base seoTitle="Careers at Umbrella Consulting Group | CA Trainee Induction 2027" description="Build your career at Umbrella Consulting Group and Ali Irfan & Co. Chartered Accountants. CA trainee induction 2027 is open for CAF qualified students in Islamabad, Rawalpindi and Faisalabad." schema={jobSchema}>
+<Base seoTitle="Careers at Umbrella Consulting Group | CA Trainee Induction 2027" description="Build your career at Umbrella Consulting Group and Ali Irfan & Co. Chartered Accountants. CA trainee induction 2027 is open for CAF qualified students at our Islamabad and Faisalabad offices. Candidates from Central and South Punjab especially welcome." schema={jobSchema}>
   <section class="cr-hero">
     <div class="wrap">
       <div class="crumbs"><a href="/">Home</a> › Careers</div>
@@ -42,7 +42,7 @@ const jobSchema = {
       </div>
       <div class="facts">
         <div><small>Training organisation</small><b>ICAP-authorised</b></div>
-        <div><small>Offices</small><b>Islamabad and Doha</b></div>
+        <div><small>Pakistan offices</small><b>Islamabad and Faisalabad</b></div>
         <div><small>Departments</small><b>Audit, Tax, Advisory, ERPs</b></div>
         <div><small>Applications close</small><b>{trainee.deadlineLabel}</b></div>
       </div>
@@ -59,7 +59,8 @@ const jobSchema = {
           <h3 style="margin-top:10px">{trainee.title}</h3>
           <p style="margin:0 0 8px">CA training contracts for CAF qualified students in Audit, Taxation, Advisory and ERPs, with {trainee.firm}.</p>
           <div class="meta">
-            <span><Icon name="MapPin" size={16} /> {trainee.cities.join(', ')}</span>
+            <span><Icon name="MapPin" size={16} /> {trainee.offices} offices</span>
+            <span><Icon name="Users" size={16} /> Central and South Punjab candidates welcome</span>
             <span><Icon name="GraduationCap" size={16} /> CAF qualified, FTS 44 and above</span>
             <span><Icon name="CalendarClock" size={16} /> Closes {trainee.deadlineLabel}</span>
           </div>
@@ -73,7 +74,7 @@ const jobSchema = {
         <div>
           <h3>Experienced professionals</h3>
           <p style="margin:0 0 8px">Qualified or part-qualified accountants, ERP consultants and tax specialists. We are always glad to hear from good people.</p>
-          <div class="meta"><span><Icon name="MapPin" size={16} /> Islamabad and Doha</span><span><Icon name="Mail" size={16} /> Send your CV by email</span></div>
+          <div class="meta"><span><Icon name="MapPin" size={16} /> Islamabad, Faisalabad and Doha</span><span><Icon name="Mail" size={16} /> Send your CV by email</span></div>
         </div>
         <div class="btns" style="margin-top:0"><a class="btn btn-outline" href="mailto:info@umbrellacg.com?subject=Experienced%20hire%20-%20CV">Email your CV</a></div>
       </div>
