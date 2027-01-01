@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Gulf tax deadline checker 2027" description="Free checker for Qatar, Saudi, Oman and UAE companies. Pick your countries and year-end to see your 2027 tax return and e-invoicing dates.">
+  <PageHero crumb="Gulf tax deadlines" title='When is your <em class="gold">Gulf tax return</em> due?' lead="Pick your countries and your year-end. You'll see every date, the days left and what each authority asks for. No sign-up." />
+  <section class="section dark"><div class="wrap gd">
+    <form id="gdf" class="gd-form">
+      <fieldset><legend>Where do you have a company?</legend>
+        <div class="chips">
+          <label><input type="checkbox" value="qa" checked><span>Qatar</span></label>
+          <label><input type="checkbox" value="sa"><span>Saudi Arabia</span></label>
+          <label><input type="checkbox" value="om"><span>Oman</span></label>
+          <label><input type="checkbox" value="ae"><span>UAE</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <div><label for="gd_ye">Financial year-end</label>
+          <select id="gd_ye"><option value="2026-12-31">31 December 2026</option><option value="2026-09-30">30 September 2026</option><option value="2026-06-30">30 June 2026</option><option value="2027-03-31">31 March 2027</option></select></div>
+        <div id="gd_revw" hidden><label for="gd_rev">UAE yearly revenue</label>
+          <select id="gd_rev"><option value="lo">Below AED 50 million</option><option value="hi">AED 50 million or more</option></select></div>
+      </div>
+    </form>
+    <p id="gd_sum" class="gd-sum" aria-live="polite"></p>
+    <div id="gd_out"></div>
+    <div id="gd_act" class="gd-act">
+      <a id="gd_wa" class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/97451299385">Send my dates on WhatsApp</a>
+      <button id="gd_ics" type="button" class="btn-line">Add to my calendar</button>
+      <button id="gd_share" type="button" class="btn-line">Share with my accountant</button>
+    </div>
+    <p class="gd-note">You'll get a free 15-minute check with a chartered accountant at Umbrella for Business Consultancy W.L.L., Doha. WhatsApp +974 5129 9385 or email <a href="mailto:info@umbrellacg.com">info@umbrellacg.com</a>.</p>
+    <p class="gd-note">General information, checked on 1 January 2027. Authorities can extend or change dates. Confirm your own case before you rely on it. Sources: Qatar General Tax Authority announcement, ZATCA rules, UAE Ministry of Finance e-invoicing decisions, PwC Worldwide Tax Summaries.</p>
+  </div></section>
+</Base>
+<style is:global>
+.gd{max-width:860px;color:#f4f1ec}
+.gd fieldset{border:0;padding:0;margin:0 0 22px}.gd legend,.gd .row label{display:block;font-size:15px;margin-bottom:10px;color:#e7e2da;padding:0}
+.gd .chips{display:flex;flex-wrap:wrap;gap:10px}.gd .chips input{position:absolute;opacity:0}
+.gd .chips span{display:block;color:#f4f1ec;background:rgba(255,255,255,.05);padding:13px 22px;border:1.5px solid rgba(255,255,255,.28);border-radius:12px;font-weight:600;font-size:17px;cursor:pointer}
+.gd .chips input:checked+span{background:#e8c46e;border-color:#e8c46e;color:#14203f}
+.gd .chips input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.gd .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gd select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:#0a1736;color:#f4f1ec;font:16px "DM Sans",sans-serif}
+.gd-sum{font-size:clamp(24px,4.4vw,36px);line-height:1.25;margin:38px 0 18px;color:#fff}.gd-sum b{color:#e8c46e}
+.gd-item{display:grid;grid-template-columns:190px 1fr;gap:6px 28px;padding:24px 0;border-top:1px solid rgba(255,255,255,.18)}
+.gd-item .d{font-size:26px;font-weight:700;line-height:1.2;color:#fff}.gd-item .l{display:block;font-size:15px;font-weight:500;color:#e8c46e;margin-top:4px}.gd-item .l.soon{color:#ff9a66}
+.gd-item h3{margin:0 0 6px;font-size:19px;color:#fff}.gd-item p{margin:0;font-size:16px;line-height:1.55;color:#cfd5e3;max-width:60ch}
+.gd-act{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 26px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.gd-act a,.gd-act button{font:700 16px "DM Sans",sans-serif;padding:14px 22px;border-radius:12px;cursor:pointer;text-decoration:none}
+.gd .btn-wa{background:#f07030;color:#1a0d05;border:0}.gd .btn-line{background:none;color:#f4f1ec;border:1.5px solid rgba(255,255,255,.4)}
+.gd-note{font-size:14px;line-height:1.6;color:#a9b3c9;max-width:75ch}.gd-note a{color:#e8c46e}
+.gd [hidden]{display:none!important}
+@media(max-width:600px){.gd-item{grid-template-columns:1fr}.gd-act a,.gd-act button{width:100%;text-align:center}}
+</style>
+<script is:inline>
+(() => {
+  const $ = i => document.getElementById(i), DAY = 864e5;
+  const utc = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const addM = (d, n) => { const y = d.getUTCFullYear(), m = d.getUTCMonth() + n; const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last))); };
+  const endM = (d, n) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n + 1, 0));
+  const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const today = () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); };
+  let rows = [];
+  const build = () => {
+    const on = [...document.querySelectorAll('.gd .chips input:checked')].map(x => x.value), ye = utc($('gd_ye').value), r = [];
+    if (on.includes('qa')) r.push([addM(ye, 4), 'Qatar income tax return', 'File on Dhareeba. Exempt companies file too. Audited accounts are needed if capital is above QAR 200,000, income is above QAR 500,000 or the head office is abroad.']);
+    if (on.includes('sa')) {
+      r.push([utc('2027-02-01'), 'Saudi e-invoicing, Wave 25', 'Link your invoicing system to Fatoora if your revenue subject to VAT passed SAR 187,500 in any year from 2022 to 2025.']);
+      r.push([new Date(+ye + 120 * DAY), 'Saudi zakat or income tax return', 'Due within 120 days of your year-end, through ZATCA.']);
+    }
+    if (on.includes('om')) r.push([addM(ye, 4), 'Oman income tax return', 'Filed with audited accounts signed by an auditor registered in Oman. Small companies on the 3% rate have three months: ' + fmt(addM(ye, 3)) + '.']);
+    if (on.includes('ae')) {
+      if ($('gd_rev').value === 'lo') {
+        r.push([utc('2027-03-31'), 'UAE e-invoicing: appoint a provider', 'Choose from the Ministry of Finance accredited list. Missing it can cost AED 5,000 a month. Sales to consumers are left out for now.']);
+        r.push([utc('2027-07-01'), 'UAE e-invoicing: go live', 'Business invoices must go through your provider as structured data. A PDF no longer counts.']);
+      } else r.push([utc('2027-01-01'), 'UAE e-invoicing: go live', 'Companies at AED 50 million or more should already be issuing e-invoices. If you are not, start now.']);
+      r.push([endM(ye, 9), 'UAE corporate tax return and payment', 'Due within nine months of your year-end, on EmaraTax.']);
+    }
+    return r.sort((a, b) => a[0] - b[0]);
+  };
+  const draw = () => {
+    rows = build(); const t = today();
+    $('gd_revw').hidden = !document.querySelector('.gd .chips input[value=ae]').checked;
+    $('gd_act').hidden = !rows.length;
+    $('gd_out').innerHTML = rows.map(([d, h, p]) => { const n = Math.round((d - t) / DAY); return `<div class="gd-item"><div class="d">${fmt(d)}<span class="l${n <= 60 ? ' soon' : ''}">${n > 1 ? n + ' days left' : n === 1 ? '1 day left' : n === 0 ? 'Today' : 'Date has passed'}</span></div><div><h3>${h}</h3><p>${p}</p></div></div>`; }).join('');
+    const nx = rows.find(x => x[0] >= t);
+    $('gd_sum').innerHTML = !rows.length ? 'Pick at least one country.' : nx ? `Your next date is <b>${fmt(nx[0])}</b>.` : 'These dates have passed. Message us and we will help you catch up.';
+    $('gd_wa').href = 'https://wa.me/97451299385?text=' + encodeURIComponent('CHECK. My Gulf dates:\n' + rows.map(x => fmt(x[0]) + ': ' + x[1]).join('\n') + '\nPlease book my free 15-minute check.');
+  };
+  $('gdf').addEventListener('change', draw); $('gdf').addEventListener('submit', e => e.preventDefault());
+  $('gd_ics').onclick = () => {
+    const s = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Umbrella//Gulf deadlines//EN', ...rows.flatMap(([d, h], i) => ['BEGIN:VEVENT', `UID:gd-${s(d)}-${i}@umbrellacg.com`, `DTSTAMP:${s(new Date())}T000000Z`, `DTSTART;VALUE=DATE:${s(d)}`, `DTEND;VALUE=DATE:${s(new Date(+d + DAY))}`, `SUMMARY:${h}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${h}`, 'TRIGGER:-P30D', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'gulf-tax-deadlines-2027.ics'; a.click();
+  };
+  $('gd_share').onclick = async e => {
+    const u = location.origin + '/gulf-deadlines.html';
+    try { if (navigator.share) await navigator.share({ title: 'Gulf tax deadlines 2027', url: u }); else { await navigator.clipboard.writeText(u); e.target.textContent = 'Link copied'; } } catch (_) {}
+  };
+  const c = (new URLSearchParams(location.search).get('c') || '').split(',').filter(x => /^(qa|sa|om|ae)$/.test(x));
+  if (c.length) document.querySelectorAll('.gd .chips input').forEach(x => x.checked = c.includes(x.value));
+  draw();
+})();
+</script>
