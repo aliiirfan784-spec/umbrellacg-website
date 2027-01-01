@@ -29,6 +29,7 @@ import PageHero from '../components/PageHero.astro';
       <button id="gd_share" type="button" class="btn-line">Share with my accountant</button>
     </div>
     <p class="gd-note">You'll get a free 15-minute check with a chartered accountant at Umbrella for Business Consultancy W.L.L., Doha. WhatsApp +974 5129 9385 or email <a href="mailto:info@umbrellacg.com">info@umbrellacg.com</a>.</p>
+    <p class="gd-note">Read more: <a href="/insights/qatar-2026-tax-return-guide.html">Qatar 2026 tax return</a> · <a href="/insights/uae-e-invoicing-31-march-2027.html">UAE e-invoicing by 31 March</a> · <a href="/insights/saudi-zatca-wave-25.html">Saudi Wave 25</a></p>
     <p class="gd-note">General information, checked on 1 January 2027. Authorities can extend or change dates. Confirm your own case before you rely on it. Sources: Qatar General Tax Authority announcement, ZATCA rules, UAE Ministry of Finance e-invoicing decisions, PwC Worldwide Tax Summaries.</p>
   </div></section>
 </Base>
@@ -71,7 +72,7 @@ import PageHero from '../components/PageHero.astro';
     if (on.includes('om')) r.push([addM(ye, 4), 'Oman income tax return', 'Filed with audited accounts signed by an auditor registered in Oman. Small companies on the 3% rate have three months: ' + fmt(addM(ye, 3)) + '.']);
     if (on.includes('ae')) {
       if ($('gd_rev').value === 'lo') {
-        r.push([utc('2027-03-31'), 'UAE e-invoicing: appoint a provider', 'Choose from the Ministry of Finance accredited list. Missing it can cost AED 5,000 a month. Sales to consumers are left out for now.']);
+        r.push([utc('2027-03-31'), 'UAE e-invoicing: appoint a provider', 'Choose from the Ministry of Finance accredited list. Fines of AED 5,000 a month can apply once the date for your phase has passed. Sales to consumers are left out for now.']);
         r.push([utc('2027-07-01'), 'UAE e-invoicing: go live', 'Business invoices must go through your provider as structured data. A PDF no longer counts.']);
       } else r.push([utc('2027-01-01'), 'UAE e-invoicing: go live', 'Companies at AED 50 million or more should already be issuing e-invoices. If you are not, start now.']);
       r.push([endM(ye, 9), 'UAE corporate tax return and payment', 'Due within nine months of your year-end, on EmaraTax.']);
